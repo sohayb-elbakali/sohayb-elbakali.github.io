@@ -2,6 +2,7 @@
 
 import Link from 'next/link'
 import { useState } from 'react'
+import { motion } from 'framer-motion'
 
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
@@ -12,11 +13,12 @@ const Navigation = () => {
     { href: '#skills', label: 'Skills' },
     { href: '#projects', label: 'Projects' },
     { href: '#education', label: 'Education' },
+    { href: '#certificates', label: 'Certificates' },
     { href: '#contact', label: 'Contact' },
   ]
 
   return (
-    <nav className="fixed top-0 w-full bg-white/80 backdrop-blur-sm dark:bg-gray-900/80 z-50">
+    <nav className="fixed top-0 w-full bg-white/30 backdrop-blur-lg dark:bg-gray-900/30 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16">
           <div className="flex-shrink-0">
@@ -29,13 +31,18 @@ const Navigation = () => {
           <div className="hidden md:block">
             <div className="ml-10 flex items-baseline space-x-4">
               {menuItems.map((item) => (
-                <Link
+                <motion.div
                   key={item.href}
-                  href={item.href}
-                  className="px-3 py-2 rounded-md text-sm font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                  whileHover={{ y: -3 }}
+                  whileTap={{ scale: 0.95 }}
                 >
-                  {item.label}
-                </Link>
+                  <Link
+                    href={item.href}
+                    className="px-4 py-2 rounded-full text-sm font-medium hover:bg-gray-100/30 dark:hover:bg-gray-800/30 transition-all duration-300"
+                  >
+                    {item.label}
+                  </Link>
+                </motion.div>
               ))}
             </div>
           </div>
@@ -44,7 +51,7 @@ const Navigation = () => {
           <div className="md:hidden">
             <button
               onClick={() => setIsOpen(!isOpen)}
-              className="inline-flex items-center justify-center p-2 rounded-md hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+              className="inline-flex items-center justify-center p-2 rounded-md hover:bg-gray-100/20 dark:hover:bg-gray-800/20 transition-colors duration-300"
             >
               <span className="sr-only">Open main menu</span>
               {!isOpen ? (
@@ -69,7 +76,7 @@ const Navigation = () => {
               <Link
                 key={item.href}
                 href={item.href}
-                className="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100 dark:hover:bg-gray-800 transition-colors"
+                className="block px-3 py-2 rounded-md text-base font-medium hover:bg-gray-100/20 dark:hover:bg-gray-800/20 transition-colors duration-300"
                 onClick={() => setIsOpen(false)}
               >
                 {item.label}
