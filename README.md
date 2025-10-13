@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Interactive Portfolio
 
 A modern, interactive portfolio built with Next.js, TypeScript, and Tailwind CSS. Features smooth animations, responsive design, and a beautiful user interface.
@@ -56,3 +57,6 @@ npm start
 ## License
 
 MIT 
+=======
+# sohayb-elbakali.github.io
+>>>>>>> c66bed470e2775555807cdfb6ba36fcac8251bf7
