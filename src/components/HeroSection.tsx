@@ -8,8 +8,8 @@ const HeroSection = () => {
   const [currentTitleIndex, setCurrentTitleIndex] = React.useState(0)
   
   const titles = [
-    {
-      text: "DevOps Engineer",
+    { 
+      text: "DevOps & Cloud Enthusiast",
       subtitle: "Jenkins | Docker | AWS",
       color: "from-blue-600 to-cyan-500"
     },
