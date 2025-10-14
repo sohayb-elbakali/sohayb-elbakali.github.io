@@ -15,10 +15,13 @@ import {
   SiSpring, SiDocker, SiJenkins,
   SiFigma, SiFirebase, SiLaravel, SiExpress,
   SiAngular, SiNextdotjs, SiKotlin, SiJunit5,
-  SiSonarqube, SiFastapi, SiSupabase, SiGithubactions
+  SiSonarqube, SiFastapi, SiSupabase, SiGithubactions,
+  SiFlutter, SiRedux, SiPostman, SiSelenium, SiJest,
+  SiJira, SiTrello, SiNotion, SiSlack, SiDiscord
 } from 'react-icons/si'
 import { TbApi } from 'react-icons/tb'
-import { FaAws } from 'react-icons/fa'
+import { FaAws, FaShieldAlt } from 'react-icons/fa'
+import { RiGovernmentLine } from 'react-icons/ri'
 
 interface Skill {
   icon: IconType;
@@ -27,14 +30,16 @@ interface Skill {
 }
 
 interface SkillsData {
-  languages: Skill[];
-  frontend: Skill[];
-  mobile: Skill[];
-  backend: Skill[];
-  cloud: Skill[];
-  databases: Skill[];
-  design: Skill[];
-  testing: Skill[];
+  languages: Skill[]
+  frontend: Skill[]
+  mobile: Skill[]
+  backend: Skill[]
+  cloud: Skill[]
+  databases: Skill[]
+  design: Skill[]
+  testing: Skill[]
+  tools: Skill[]
+  security: Skill[]
 }
 
 const SkillIcon: React.FC<{ skill: Skill; index: number }> = ({ skill, index }) => {
@@ -106,6 +111,7 @@ export default function SkillsSection() {
       { icon: DiReact, name: 'React.js', color: '#61DAFB' },
       { icon: SiNextdotjs, name: 'Next.js', color: '#000000' },
       { icon: SiAngular, name: 'Angular', color: '#DD0031' },
+      { icon: SiRedux, name: 'Redux', color: '#764ABC' },
       { icon: DiHtml5, name: 'HTML5', color: '#E34F26' },
       { icon: DiCss3, name: 'CSS3', color: '#1572B6' },
       { icon: SiTailwindcss, name: 'Tailwind', color: '#06B6D4' },
@@ -114,7 +120,8 @@ export default function SkillsSection() {
     mobile: [
       { icon: DiAndroid, name: 'Android', color: '#3DDC84' },
       { icon: SiKotlin, name: 'Kotlin', color: '#7F52FF' },
-      { icon: DiReact, name: 'React Native', color: '#61DAFB' }
+      { icon: DiReact, name: 'React Native', color: '#61DAFB' },
+      { icon: SiFlutter, name: 'Flutter', color: '#02569B' }
     ],
     backend: [
       { icon: DiNodejs, name: 'Node.js', color: '#339933' },
@@ -144,7 +151,22 @@ export default function SkillsSection() {
       { icon: SiFigma, name: 'Figma', color: '#F24E1E' }
     ],
     testing: [
-      { icon: SiJunit5, name: 'JUnit', color: '#25A162' }
+      { icon: SiJunit5, name: 'JUnit', color: '#25A162' },
+      { icon: SiPostman, name: 'Postman', color: '#FF6C37' },
+      { icon: SiSelenium, name: 'Selenium', color: '#43B02A' },
+      { icon: SiJest, name: 'Jest', color: '#C21325' }
+    ],
+    tools: [
+      { icon: SiJira, name: 'Jira', color: '#0052CC' },
+      { icon: SiTrello, name: 'Trello', color: '#0079BF' },
+      { icon: SiNotion, name: 'Notion', color: '#000000' },
+      { icon: SiSlack, name: 'Slack', color: '#4A154B' },
+      { icon: SiDiscord, name: 'Discord', color: '#5865F2' }
+    ],
+    security: [
+      { icon: FaShieldAlt, name: 'JWT', color: '#000000' },
+      { icon: RiGovernmentLine, name: 'OAuth2', color: '#EB5424' },
+      { icon: FaShieldAlt, name: 'Keycloak', color: '#4D4D4D' }
     ]
   }
 
@@ -392,6 +414,62 @@ export default function SkillsSection() {
             </motion.h3>
             <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.testing.map((skill, idx) => (
+                <SkillIcon key={skill.name} skill={skill} index={idx} />
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Project & Collaboration Tools */}
+          <motion.div
+            initial={{ opacity: 0, x: -50 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.45 }}
+            whileHover={{ 
+              scale: 1.02,
+              boxShadow: "0 20px 40px rgba(59, 130, 246, 0.2)"
+            }}
+            className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-cyan-100 dark:border-cyan-900/30 transition-all duration-300"
+          >
+            <motion.h3 
+              className="text-xl font-semibold mb-6 text-cyan-600 dark:text-cyan-400"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.65 }}
+            >
+              Project & Collaboration
+            </motion.h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+              {skills.tools.map((skill, idx) => (
+                <SkillIcon key={skill.name} skill={skill} index={idx} />
+              ))}
+            </div>
+          </motion.div>
+
+          {/* Security */}
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6, delay: 0.5 }}
+            whileHover={{ 
+              scale: 1.02,
+              boxShadow: "0 20px 40px rgba(220, 38, 38, 0.2)"
+            }}
+            className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-rose-100 dark:border-rose-900/30 transition-all duration-300"
+          >
+            <motion.h3 
+              className="text-xl font-semibold mb-6 text-rose-600 dark:text-rose-400"
+              initial={{ opacity: 0 }}
+              whileInView={{ opacity: 1 }}
+              viewport={{ once: true }}
+              transition={{ delay: 0.7 }}
+            >
+              Security
+            </motion.h3>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+              {skills.security.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
             </div>
