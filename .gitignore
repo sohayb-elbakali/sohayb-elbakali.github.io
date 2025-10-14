@@ -1,1 +1,14 @@
-node_modules
+# Node / Next
+node_modules/
+.next/
+out/
+.env*
+.vercel/
+.turbo/
+coverage/node_modules/
+.next/
+out/
+.vercel/
+.turbo/
+coverage/
+.env*
