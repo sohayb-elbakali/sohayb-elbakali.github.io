@@ -5,7 +5,7 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://sohayb-elbakali.github.io'),
+  metadataBase: new URL('https://sohayb-el-bakali.me'),
   title: 'Sohayb El Bakali ',
   description: 'Sohayb El Bakali - Full Stack Software Engineer specializing in Java Spring Boot, MERN Stack, DevOps, and Cloud Technologies. Expert in Backend Development, Microservices, Docker, Kubernetes, AWS, and CI/CD.',
   keywords: [
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'en_US',
-    url: 'https://sohayb-elbakali.github.io',
+    url: 'https://sohayb-el-bakali.me',
     title: 'Sohayb El Bakali - Software Engineer | DevOps & Cloud Enthusiast',
     description: 'Full Stack Software Engineer specializing in Java Spring Boot, MERN Stack, DevOps, and Cloud Technologies.',
     siteName: 'Sohayb El Bakali Portfolio',
