@@ -5,7 +5,8 @@ import './globals.css'
 const inter = Inter({ subsets: ['latin'] })
 
 export const metadata: Metadata = {
-  title: 'Sohayb El Bakali - Software Engineer | DevOps & Cloud Enthusiast',
+  metadataBase: new URL('https://sohayb-elbakali.github.io'),
+  title: 'Sohayb El Bakali ',
   description: 'Sohayb El Bakali - Full Stack Software Engineer specializing in Java Spring Boot, MERN Stack, DevOps, and Cloud Technologies. Expert in Backend Development, Microservices, Docker, Kubernetes, AWS, and CI/CD.',
   keywords: [
     'Sohayb El Bakali',
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
     'Java Spring Boot Developer',
     'MERN Stack Developer',
     'Backend Developer',
-    'Microservices Architecture',
+    'Microservices ',
     'Docker',
     'Kubernetes',
     'AWS',
