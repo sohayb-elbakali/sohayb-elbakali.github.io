@@ -14,7 +14,7 @@ const HeroSection = () => {
       color: "from-blue-600 to-cyan-500"
     },
     {
-      text: "Backend Java / Spring Boot Developer",
+      text: "Java,Spring Boot & Microservices Developer",
       subtitle: "",
       color: "from-indigo-600 to-purple-500"
     },
