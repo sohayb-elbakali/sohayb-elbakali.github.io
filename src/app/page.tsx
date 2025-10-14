@@ -10,6 +10,7 @@ import ProjectsSection from '@/components/ProjectsSection'
 import EducationSection from '@/components/EducationSection'
 import CertificatesSection from '@/components/CertificatesSection'
 import ContactSection from '@/components/ContactSection'
+import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
@@ -24,6 +25,7 @@ export default function Home() {
       <EducationSection />
       <CertificatesSection />
       <ContactSection />
+      <Footer />
     </main>
   )
 }

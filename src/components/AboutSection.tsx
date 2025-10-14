@@ -22,7 +22,14 @@ const AboutSection = () => {
                 stiffness: 200,
                 damping: 15
               }}
-              className="relative w-48 h-48 rounded-full overflow-hidden"
+              className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden cursor-pointer"
+              whileHover={{
+                scale: 1.05,
+                rotateY: 5,
+                rotateX: 5,
+                z: 30,
+                transition: { duration: 0.3 }
+              }}
             >
               <motion.div
                 className="absolute inset-0 rounded-full"
@@ -53,7 +60,7 @@ const AboutSection = () => {
               transition={{ duration: 0.8 }}
             >
               <motion.h2 
-                className="text-4xl font-bold mb-8 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
+                className="text-3xl sm:text-4xl font-bold mb-8 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -62,8 +69,8 @@ const AboutSection = () => {
                 About Me
               </motion.h2>
               <motion.p 
-                className="text-lg text-gray-600 dark:text-gray-300 mb-4 leading-relaxed text-center"
-                initial={{ opacity: 0 }}
+                className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-4 leading-relaxed text-center px-4"
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
@@ -71,7 +78,7 @@ const AboutSection = () => {
                 I'm a passionate Software Engineering student and Full-Stack Developer with expertise in modern web technologies. With a strong foundation in both frontend and backend development, I create efficient, scalable, and user-friendly applications.
               </motion.p>
               <motion.p 
-                className="text-lg text-gray-600 dark:text-gray-300 mb-4 leading-relaxed text-center"
+                className="text-base sm:text-lg text-gray-600 dark:text-gray-300 px-4 mb-4 leading-relaxed text-center"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
@@ -80,7 +87,7 @@ const AboutSection = () => {
                 My journey in technology began with a curiosity about how things work, and evolved into a passion for building digital solutions that make a difference. I enjoy tackling complex problems and turning ideas into reality.
               </motion.p>
               <motion.p 
-                className="text-lg text-gray-600 dark:text-gray-300 text-center"
+                className="text-base sm:text-lg text-gray-600 dark:text-gray-300 px-4 text-center"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}

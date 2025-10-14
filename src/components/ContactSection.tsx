@@ -57,20 +57,20 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-20 bg-white dark:bg-gray-900">
+    <section id="contact" className="py-12 sm:py-16 md:py-20 bg-white dark:bg-gray-900">
       <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h2 
-          className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
+          className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
           Get in Touch
         </motion.h2>
-        <div className="max-w-xl mx-auto">
+        <div className="max-w-xl mx-auto px-4 sm:px-0">
           <motion.form 
             onSubmit={handleSubmit}
-            className="space-y-6"
+            className="space-y-3 sm:space-y-4"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -82,7 +82,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <label htmlFor="name" className="block text-sm font-medium mb-2">
+              <label htmlFor="name" className="block text-sm font-medium mb-1">
                 Name
               </label>
               <motion.input
@@ -96,7 +96,7 @@ export default function ContactSection() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-blue-500 dark:focus:border-blue-500 transition-all duration-300 outline-none"
+                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-blue-500 dark:focus:border-blue-500 transition-all duration-300 outline-none"
               />
             </motion.div>
             <motion.div
@@ -105,7 +105,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <label htmlFor="email" className="block text-sm font-medium mb-2">
+              <label htmlFor="email" className="block text-sm font-medium mb-1">
                 Email
               </label>
               <motion.input
@@ -119,7 +119,7 @@ export default function ContactSection() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-indigo-500 dark:focus:border-indigo-500 transition-all duration-300 outline-none"
+                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-indigo-500 dark:focus:border-indigo-500 transition-all duration-300 outline-none"
               />
             </motion.div>
             <motion.div
@@ -128,7 +128,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.25 }}
             >
-              <label htmlFor="subject" className="block text-sm font-medium mb-2">
+              <label htmlFor="subject" className="block text-sm font-medium mb-1">
                 Subject
               </label>
               <motion.input
@@ -142,7 +142,7 @@ export default function ContactSection() {
                 value={formData.subject}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500 transition-all duration-300 outline-none"
+                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500 transition-all duration-300 outline-none"
               />
             </motion.div>
             <motion.div
@@ -151,7 +151,7 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <label htmlFor="message" className="block text-sm font-medium mb-2">
+              <label htmlFor="message" className="block text-sm font-medium mb-1">
                 Message
               </label>
               <motion.textarea
@@ -164,14 +164,14 @@ export default function ContactSection() {
                 value={formData.message}
                 onChange={handleChange}
                 required
-                rows={5}
-                className="w-full px-4 py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500 transition-all duration-300 outline-none resize-none"
+                rows={3}
+                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500 transition-all duration-300 outline-none resize-none"
               ></motion.textarea>
             </motion.div>
             <motion.button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-6 py-4 rounded-xl font-semibold text-lg shadow-2xl relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-6 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg shadow-2xl relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}

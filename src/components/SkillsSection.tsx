@@ -153,7 +153,7 @@ export default function SkillsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
           <motion.h2 
-            className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-3xl sm:text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -172,7 +172,7 @@ export default function SkillsSection() {
             Technical Skills
           </motion.h2>
         </AnimatedSection>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
           {/* Languages */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -194,7 +194,7 @@ export default function SkillsSection() {
             >
               Languages
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.languages.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
@@ -222,7 +222,7 @@ export default function SkillsSection() {
             >
               Frontend
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.frontend.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
@@ -250,7 +250,7 @@ export default function SkillsSection() {
             >
               Mobile
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.mobile.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
@@ -278,7 +278,7 @@ export default function SkillsSection() {
             >
               Backend
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.backend.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
@@ -306,7 +306,7 @@ export default function SkillsSection() {
             >
               Cloud & DevOps
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.cloud.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
@@ -334,7 +334,7 @@ export default function SkillsSection() {
             >
               Databases
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.databases.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
@@ -362,7 +362,7 @@ export default function SkillsSection() {
             >
               Design
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.design.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
@@ -390,7 +390,7 @@ export default function SkillsSection() {
             >
               Testing
             </motion.h3>
-            <div className="grid grid-cols-3 gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
               {skills.testing.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}

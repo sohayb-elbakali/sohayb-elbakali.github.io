@@ -19,7 +19,7 @@ export default function EducationSection() {
     <section id="education" className="py-20">
       <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h2 
-          className="text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
+          className="text-3xl sm:text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -38,7 +38,7 @@ export default function EducationSection() {
           Education
         </motion.h2>
         <motion.div 
-          className="space-y-8"
+          className="space-y-6 sm:space-y-8"
           variants={container}
           initial="hidden"
           whileInView="show"

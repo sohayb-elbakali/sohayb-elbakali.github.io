@@ -58,7 +58,7 @@ const HeroSection = () => {
           animate={{ y: 0, opacity: 1 }}
           transition={{ delay: 0.3, duration: 0.6 }}
         >
-          <h1 className="text-4xl sm:text-6xl font-bold mb-4">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold mb-4 px-4">
             Hi, I'm{" "}
             <motion.span 
               className="bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
@@ -72,7 +72,7 @@ const HeroSection = () => {
             </motion.span>
           </h1>
           <motion.p 
-            className="text-xl sm:text-2xl text-gray-600 dark:text-gray-300 mb-2"
+            className="text-lg sm:text-xl md:text-2xl text-gray-600 dark:text-gray-300 mb-2 px-4"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 0.5 }}
@@ -81,7 +81,7 @@ const HeroSection = () => {
           </motion.p>
           
           {/* Rotating Animated Titles */}
-          <div className="h-20 sm:h-16 mb-8 flex items-center justify-center relative overflow-hidden">
+          <div className="h-24 sm:h-20 md:h-16 mb-8 flex items-center justify-center relative overflow-hidden px-4">
             {titles.map((title, index) => (
               <motion.div
                 key={index}
@@ -99,7 +99,7 @@ const HeroSection = () => {
                 className="absolute"
               >
                 <motion.h2 
-                  className={`text-2xl sm:text-3xl font-bold bg-gradient-to-r ${title.color} bg-clip-text text-transparent whitespace-nowrap`}
+                  className={`text-xl sm:text-2xl md:text-3xl font-bold bg-gradient-to-r ${title.color} bg-clip-text text-transparent whitespace-nowrap px-2`}
                   animate={{
                     backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
                   }}
@@ -136,14 +136,14 @@ const HeroSection = () => {
           </div>
           
           <motion.div 
-            className="flex justify-center gap-6 mb-8 flex-wrap"
+            className="flex justify-center gap-3 sm:gap-4 md:gap-6 mb-8 flex-wrap px-4"
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.7 }}
           >
             <motion.a 
               href="mailto:sohaybelbakali@gmail.com" 
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-blue-500/10 to-blue-600/10 backdrop-blur-sm rounded-full border border-blue-200/50 dark:border-blue-700/50 hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 shadow-lg hover:shadow-blue-500/25"
+              className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-blue-500/10 to-blue-600/10 backdrop-blur-sm rounded-full border border-blue-200/50 dark:border-blue-700/50 hover:border-blue-400 dark:hover:border-blue-500 transition-all duration-300 shadow-lg hover:shadow-blue-500/25"
               whileHover={{ 
                 scale: 1.08,
                 y: -4,
@@ -151,12 +151,12 @@ const HeroSection = () => {
               }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="text-2xl">📧</span>
-              <span className="font-medium">Email</span>
+              <span className="text-xl sm:text-2xl">📧</span>
+              <span className="font-medium text-sm sm:text-base">Email</span>
             </motion.a>
             <motion.a 
               href="tel:+212638742555" 
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-indigo-500/10 to-indigo-600/10 backdrop-blur-sm rounded-full border border-indigo-200/50 dark:border-indigo-700/50 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-300 shadow-lg hover:shadow-indigo-500/25"
+              className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-indigo-500/10 to-indigo-600/10 backdrop-blur-sm rounded-full border border-indigo-200/50 dark:border-indigo-700/50 hover:border-indigo-400 dark:hover:border-indigo-500 transition-all duration-300 shadow-lg hover:shadow-indigo-500/25"
               whileHover={{ 
                 scale: 1.08,
                 y: -4,
@@ -164,14 +164,14 @@ const HeroSection = () => {
               }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="text-2xl">📱</span>
-              <span className="font-medium">Phone</span>
+              <span className="text-xl sm:text-2xl">📱</span>
+              <span className="font-medium text-sm sm:text-base">Phone</span>
             </motion.a>
             <motion.a 
               href="https://github.com/sohayb-elbakali" 
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-gray-500/10 to-gray-600/10 backdrop-blur-sm rounded-full border border-gray-200/50 dark:border-gray-700/50 hover:border-gray-400 dark:hover:border-gray-500 transition-all duration-300 shadow-lg hover:shadow-gray-500/25"
+              className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-gray-500/10 to-gray-600/10 backdrop-blur-sm rounded-full border border-gray-200/50 dark:border-gray-700/50 hover:border-gray-400 dark:hover:border-gray-500 transition-all duration-300 shadow-lg hover:shadow-gray-500/25"
               whileHover={{ 
                 scale: 1.08,
                 y: -4,
@@ -179,14 +179,14 @@ const HeroSection = () => {
               }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="text-2xl">💻</span>
-              <span className="font-medium">GitHub</span>
+              <span className="text-xl sm:text-2xl">💻</span>
+              <span className="font-medium text-sm sm:text-base">GitHub</span>
             </motion.a>
             <motion.a 
               href="https://linkedin.com/in/sohayb-el-bakali" 
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 px-6 py-3 bg-gradient-to-r from-purple-500/10 to-purple-600/10 backdrop-blur-sm rounded-full border border-purple-200/50 dark:border-purple-700/50 hover:border-purple-400 dark:hover:border-purple-500 transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
+              className="flex items-center gap-2 px-4 sm:px-6 py-2 sm:py-3 bg-gradient-to-r from-purple-500/10 to-purple-600/10 backdrop-blur-sm rounded-full border border-purple-200/50 dark:border-purple-700/50 hover:border-purple-400 dark:hover:border-purple-500 transition-all duration-300 shadow-lg hover:shadow-purple-500/25"
               whileHover={{ 
                 scale: 1.08,
                 y: -4,
@@ -194,15 +194,15 @@ const HeroSection = () => {
               }}
               whileTap={{ scale: 0.95 }}
             >
-              <span className="text-2xl">💼</span>
-              <span className="font-medium">LinkedIn</span>
+              <span className="text-xl sm:text-2xl">💼</span>
+              <span className="font-medium text-sm sm:text-base">LinkedIn</span>
             </motion.a>
           </motion.div>
           
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center px-4">
             <motion.a
               href="#contact"
-              className="inline-block bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-10 py-4 rounded-full font-semibold text-lg shadow-2xl hover:shadow-blue-500/50 relative overflow-hidden group"
+              className="w-full sm:w-auto inline-block bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-8 sm:px-10 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg shadow-2xl hover:shadow-blue-500/50 relative overflow-hidden group text-center"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 0.9 }}
@@ -224,7 +224,7 @@ const HeroSection = () => {
             <motion.a
               href="/cv_sohayb.pdf"
               download="Sohayb_El_Bakali_CV.pdf"
-              className="inline-flex items-center gap-3 bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 px-10 py-4 rounded-full font-semibold text-lg shadow-2xl hover:shadow-indigo-500/50 border-2 border-blue-600 dark:border-blue-400 relative overflow-hidden group"
+              className="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-white dark:bg-gray-800 text-blue-600 dark:text-blue-400 px-8 sm:px-10 py-3 sm:py-4 rounded-full font-semibold text-base sm:text-lg shadow-2xl hover:shadow-indigo-500/50 border-2 border-blue-600 dark:border-blue-400 relative overflow-hidden group"
               initial={{ opacity: 0, scale: 0.8 }}
               animate={{ opacity: 1, scale: 1 }}
               transition={{ delay: 1 }}
