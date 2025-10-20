@@ -33,7 +33,7 @@ const HeroSection = () => {
   }, [])
 
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center pt-16 relative overflow-hidden">
+    <section id="home" className="min-h-screen flex items-center justify-center pt-24 relative overflow-hidden">
       {/* Floating elements in hero */}
       <motion.div
         className="absolute top-20 left-10 w-20 h-20 bg-blue-400/20 rounded-full blur-2xl"

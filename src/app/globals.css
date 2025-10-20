@@ -20,7 +20,7 @@ html {
 
 /* Ensure in-page anchors don't hide under fixed header */
 :where(section[id]) {
-  scroll-margin-top: 5rem; /* ~80px: header (64px) + spacing */
+  scroll-margin-top: 6.5rem; /* ~104px: taller header + spacing */
 }
 
 @layer base {
@@ -30,6 +30,15 @@ html {
 }
 
 @layer utilities {
+  /* Header transition helper */
+  .header-transition {
+    transition: background-color 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
+  }
+
+  /* Small helper for theme toggle */
+  .theme-toggle {
+    transition: transform 180ms ease, background-color 200ms ease;
+  }
   /* Custom gradient animations */
   @keyframes gradient-shift {
     0%, 100% {
