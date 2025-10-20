@@ -18,6 +18,11 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Ensure in-page anchors don't hide under fixed header */
+:where(section[id]) {
+  scroll-margin-top: 5rem; /* ~80px: header (64px) + spacing */
+}
+
 @layer base {
   body {
     @apply antialiased;
