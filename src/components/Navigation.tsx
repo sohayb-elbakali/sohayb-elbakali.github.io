@@ -8,14 +8,6 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('home')
   const [isScrolled, setIsScrolled] = useState(false)
-  const [theme, setTheme] = useState<'light'|'dark'>(() => {
-    if (typeof window === 'undefined') return 'dark'
-    try {
-      const v = localStorage.getItem('theme')
-      if (v === 'dark' || v === 'light') return v
-    } catch {}
-    return 'dark' // Default to dark mode
-  })
   const navRef = useRef<HTMLElement | null>(null)
   const toggleBtnRef = useRef<HTMLButtonElement | null>(null)
   const firstLinkRef = useRef<HTMLAnchorElement | null>(null)
@@ -82,17 +74,13 @@ const Navigation = () => {
   }, [])
 
   useEffect(() => {
-    const root = document.documentElement
-    if (theme === 'dark') root.classList.add('dark')
-    else root.classList.remove('dark')
-    try { localStorage.setItem('theme', theme) } catch {}
-  }, [theme])
-
-  useEffect(() => {
     const ids = menuItems.map(m => m.href.replace('#', ''))
     const sections = ids
       .map(id => document.getElementById(id))
       .filter((el): el is HTMLElement => !!el)
+    
+    console.log('Sections found:', sections.map(s => s.id))
+    
     if (sections.length === 0) return
 
     const observer = new IntersectionObserver((entries) => {
@@ -100,17 +88,19 @@ const Navigation = () => {
         .filter(en => en.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
       if (visible[0]?.target?.id) {
-        setActiveId(visible[0].target.id)
+        const newActiveId = visible[0].target.id
+        console.log('Active section changed to:', newActiveId)
+        setActiveId(newActiveId)
       }
     }, {
       root: null,
       rootMargin: `-${headerHeight + 10}px 0px -55% 0px`,
-      threshold: [0.25, 0.5, 0.75, 1],
+      threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
     })
 
     sections.forEach(sec => observer.observe(sec))
     return () => observer.disconnect()
-  }, [headerHeight])
+  }, [headerHeight, menuItems])
 
   return (
     <nav ref={navRef} className="fixed top-0 w-full bg-white/60 backdrop-blur-lg dark:bg-gray-900/50 z-[90] supports-[backdrop-filter]:bg-white/40 dark:supports-[backdrop-filter]:bg-gray-900/40 transition-all duration-300">
@@ -135,18 +125,23 @@ const Navigation = () => {
           <div className="hidden md:flex md:items-center md:gap-3">
             <div className="flex items-center gap-2 p-1.5 rounded-2xl bg-white/10 dark:bg-gray-800/20 backdrop-blur-sm border border-white/10 dark:border-gray-700/20">
               {menuItems.map((item) => {
-                const isActive = activeId === item.href.replace('#','')
+                const itemId = item.href.replace('#','')
+                const isActive = activeId === itemId
+                if (isActive) {
+                  console.log(`Button ${item.label} is active (activeId: ${activeId})`)
+                }
                 return (
                   <motion.div
                     key={item.href}
                     whileHover={{ y: -2 }}
                     whileTap={{ scale: 0.96 }}
+                    transition={{ duration: 0.1 }}
                   >
                     <Link
                       href={item.href}
                       aria-current={isActive ? 'page' : undefined}
                       onClick={(e) => onLinkClick(e, item.href)}
-                      className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${
+                      className={`px-4 py-2.5 rounded-xl text-sm font-semibold transition-all duration-75 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 ${
                         isActive 
                           ? 'bg-gradient-to-r from-cyan-400 via-cyan-500 to-blue-500 text-white shadow-lg shadow-cyan-500/40' 
                           : 'text-gray-700 dark:text-gray-300 hover:bg-cyan-400/10 dark:hover:bg-cyan-400/10 hover:text-cyan-600 dark:hover:text-cyan-400'
@@ -158,87 +153,10 @@ const Navigation = () => {
                 )
               })}
             </div>
-            
-            {/* Theme toggle */}
-            <motion.button
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
-              className="w-11 h-11 rounded-xl flex items-center justify-center bg-gradient-to-br from-cyan-400/20 to-blue-500/20 backdrop-blur-sm border border-cyan-400/30 dark:border-cyan-500/30 hover:from-cyan-400/30 hover:to-blue-500/30 transition-all shadow-lg shadow-cyan-500/20 overflow-hidden relative"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              <motion.div
-                initial={false}
-                animate={{
-                  scale: theme === 'dark' ? 1 : 0,
-                  opacity: theme === 'dark' ? 1 : 0,
-                  rotate: theme === 'dark' ? 0 : 180,
-                }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="absolute inset-0 flex items-center justify-center"
-              >
-                <svg className="w-5 h-5 text-yellow-300 drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="5"/>
-                  <path d="M12 1v6m0 6v6m9.2-9.2l-4.3 4.3m-5.7 0L6.8 9.8M23 12h-6m-6 0H1m20.2 9.2l-4.3-4.3m-5.7 0l-4.3 4.3"/>
-                </svg>
-              </motion.div>
-              <motion.div
-                initial={false}
-                animate={{
-                  scale: theme === 'light' ? 1 : 0,
-                  opacity: theme === 'light' ? 1 : 0,
-                  rotate: theme === 'light' ? 0 : -180,
-                }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="absolute inset-0 flex items-center justify-center"
-              >
-                <svg className="w-5 h-5 text-indigo-600 drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                </svg>
-              </motion.div>
-            </motion.button>
           </div>
 
-          {/* Mobile Menu Button & Theme Toggle */}
-          <div className="md:hidden flex items-center gap-2">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => setTheme(prev => prev === 'dark' ? 'light' : 'dark')}
-              className="w-11 h-11 rounded-xl flex items-center justify-center bg-gradient-to-br from-cyan-400/20 to-blue-500/20 backdrop-blur-sm border border-cyan-400/30 dark:border-cyan-500/30 overflow-hidden relative"
-              aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
-            >
-              <motion.div
-                initial={false}
-                animate={{
-                  scale: theme === 'dark' ? 1 : 0,
-                  opacity: theme === 'dark' ? 1 : 0,
-                  rotate: theme === 'dark' ? 0 : 180,
-                }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="absolute inset-0 flex items-center justify-center"
-              >
-                <svg className="w-5 h-5 text-yellow-300 drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
-                  <circle cx="12" cy="12" r="5"/>
-                  <path d="M12 1v6m0 6v6m9.2-9.2l-4.3 4.3m-5.7 0L6.8 9.8M23 12h-6m-6 0H1m20.2 9.2l-4.3-4.3m-5.7 0l-4.3 4.3"/>
-                </svg>
-              </motion.div>
-              <motion.div
-                initial={false}
-                animate={{
-                  scale: theme === 'light' ? 1 : 0,
-                  opacity: theme === 'light' ? 1 : 0,
-                  rotate: theme === 'light' ? 0 : -180,
-                }}
-                transition={{ duration: 0.3, ease: 'easeInOut' }}
-                className="absolute inset-0 flex items-center justify-center"
-              >
-                <svg className="w-5 h-5 text-indigo-600 drop-shadow-lg" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-                </svg>
-              </motion.div>
-            </motion.button>
-            
+          {/* Mobile Menu Button */}
+          <div className="md:hidden">
             <button
               ref={toggleBtnRef}
               onClick={() => setIsOpen(!isOpen)}
@@ -303,14 +221,14 @@ const Navigation = () => {
                       key={item.href}
                       initial={{ opacity: 0, y: 20 }}
                       animate={{ opacity: 1, y: 0 }}
-                      transition={{ delay: idx * 0.05 }}
+                      transition={{ delay: idx * 0.03, duration: 0.2 }}
                     >
                       <Link
                         href={item.href}
                         ref={idx === 0 ? firstLinkRef : undefined}
                         aria-current={isActive ? 'page' : undefined}
                         onClick={(e) => onLinkClick(e, item.href)}
-                        className={`block px-6 py-4 rounded-2xl text-lg font-bold text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 transition-all duration-200 ${
+                        className={`block px-6 py-4 rounded-2xl text-lg font-bold text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400/60 transition-all duration-100 ${
                           isActive 
                             ? 'bg-gradient-to-r from-cyan-400 via-cyan-500 to-blue-500 text-white shadow-2xl shadow-cyan-500/50 scale-105' 
                             : 'text-gray-800 dark:text-gray-200 bg-white/40 dark:bg-gray-800/40 hover:bg-cyan-400/20 dark:hover:bg-cyan-400/20 hover:text-cyan-600 dark:hover:text-cyan-400 hover:scale-105 backdrop-blur-sm'
