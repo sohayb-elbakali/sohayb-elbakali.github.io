@@ -9,8 +9,6 @@ const Navigation = () => {
   const [activeId, setActiveId] = useState<string>('home')
   const [isScrolled, setIsScrolled] = useState(false)
   const navRef = useRef<HTMLElement | null>(null)
-  const toggleBtnRef = useRef<HTMLButtonElement | null>(null)
-  const firstLinkRef = useRef<HTMLAnchorElement | null>(null)
 
   const menuItems = [
     { href: '#home', label: 'Home' },
@@ -30,23 +28,18 @@ const Navigation = () => {
 
   const scrollWithOffset = useCallback((targetId: string) => {
     const el = document.getElementById(targetId)
-    if (!el) {
-      console.warn(`Element with id "${targetId}" not found`)
-      return
-    }
-    
-    // Force a small delay to ensure DOM is ready
+    if (!el) return
+
     setTimeout(() => {
       const rect = el.getBoundingClientRect()
       const absoluteY = rect.top + window.scrollY
       const offset = headerHeight + 16
-      
-      window.scrollTo({ 
-        top: absoluteY - offset, 
-        behavior: 'smooth' 
+
+      window.scrollTo({
+        top: absoluteY - offset,
+        behavior: 'smooth'
       })
-      
-      // Update active state immediately for better UX
+
       setActiveId(targetId)
     }, 50)
   }, [headerHeight])
@@ -64,10 +57,8 @@ const Navigation = () => {
     const root = document.documentElement
     if (isOpen) {
       root.classList.add('overflow-hidden')
-      setTimeout(() => firstLinkRef.current?.focus(), 0)
     } else {
       root.classList.remove('overflow-hidden')
-      setTimeout(() => toggleBtnRef.current?.focus(), 0)
     }
     return () => root.classList.remove('overflow-hidden')
   }, [isOpen])
@@ -81,7 +72,7 @@ const Navigation = () => {
   }, [])
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 8)
+    const onScroll = () => setIsScrolled(window.scrollY > 20)
     onScroll()
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => window.removeEventListener('scroll', onScroll)
@@ -92,9 +83,7 @@ const Navigation = () => {
     const sections = ids
       .map(id => document.getElementById(id))
       .filter((el): el is HTMLElement => !!el)
-    
-    console.log('Sections found:', sections.map(s => s.id))
-    
+
     if (sections.length === 0) return
 
     const observer = new IntersectionObserver((entries) => {
@@ -102,9 +91,7 @@ const Navigation = () => {
         .filter(en => en.isIntersecting)
         .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
       if (visible[0]?.target?.id) {
-        const newActiveId = visible[0].target.id
-        console.log('Active section changed to:', newActiveId)
-        setActiveId(newActiveId)
+        setActiveId(visible[0].target.id)
       }
     }, {
       root: null,
@@ -117,145 +104,151 @@ const Navigation = () => {
   }, [headerHeight, menuItems])
 
   return (
-    <nav ref={navRef} className="fixed top-0 w-full bg-white/70 backdrop-blur-xl dark:bg-gray-900/70 z-[90] supports-[backdrop-filter]:bg-white/60 dark:supports-[backdrop-filter]:bg-gray-900/60 transition-all duration-200 border-b border-gray-200/50 dark:border-gray-700/50 shadow-sm">
-      <div className="w-full px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-20">
-          <div className="flex-shrink-0">
+    <>
+      <motion.nav
+        ref={navRef}
+        initial={{ y: -100 }}
+        animate={{ y: 0 }}
+        className={`fixed top-0 w-full z-[90] transition-all duration-300 ${isScrolled
+            ? 'bg-white/80 dark:bg-gray-900/80 backdrop-blur-md shadow-lg'
+            : 'bg-transparent'
+          }`}
+      >
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between h-16">
+            {/* Logo */}
             <motion.button
-              whileHover={{ scale: 1.08, rotate: -5 }}
-              whileTap={{ scale: 0.92 }}
+              whileHover={{ scale: 1.05 }}
+              whileTap={{ scale: 0.95 }}
               onClick={() => scrollWithOffset('home')}
-              className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-500 via-blue-500 to-cyan-500 flex items-center justify-center shadow-xl shadow-cyan-500/50 hover:shadow-2xl hover:shadow-cyan-500/60 transition-all duration-200 border-2 border-cyan-300/30"
+              className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent"
               aria-label="Go to home"
             >
-              <svg className="w-6 h-6 text-white drop-shadow-lg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
-                <polyline points="9 22 9 12 15 12 15 22"/>
-              </svg>
+              SE
             </motion.button>
-          </div>
-          
-          {/* Desktop Menu */}
-          <div className="hidden md:flex md:items-center md:gap-3">
-            <div className="flex items-center gap-1.5 p-1.5 rounded-2xl bg-gradient-to-r from-gray-100/80 via-white/80 to-gray-100/80 dark:from-gray-800/60 dark:via-gray-800/40 dark:to-gray-800/60 backdrop-blur-md border border-gray-200/50 dark:border-gray-700/50 shadow-lg shadow-gray-900/5 dark:shadow-black/20">
+
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-6">
               {menuItems.map((item) => {
-                const itemId = item.href.replace('#','')
+                const itemId = item.href.replace('#', '')
                 const isActive = activeId === itemId
                 return (
-                  <motion.div
+                  <Link
                     key={item.href}
-                    whileHover={{ y: -1 }}
-                    whileTap={{ scale: 0.97 }}
-                    transition={{ duration: 0.15 }}
+                    href={item.href}
+                    onClick={(e) => onLinkClick(e, item.href)}
+                    className="relative group"
                   >
-                    <Link
-                      href={item.href}
-                      aria-current={isActive ? 'page' : undefined}
-                      onClick={(e) => onLinkClick(e, item.href)}
-                      className={`relative px-4 py-2.5 rounded-xl text-sm font-bold transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 ${
-                        isActive 
-                          ? 'bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 text-white shadow-xl shadow-cyan-500/60 scale-105' 
-                          : 'text-gray-700 dark:text-gray-300 hover:bg-gradient-to-r hover:from-cyan-400/15 hover:via-blue-400/15 hover:to-cyan-400/15 hover:text-cyan-600 dark:hover:text-cyan-300 hover:scale-[1.02]'
-                      }`}
-                    >
+                    <span className={`text-sm font-semibold transition-colors duration-150 ${isActive
+                        ? 'text-blue-600 dark:text-cyan-400'
+                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
+                      }`}>
                       {item.label}
-                    </Link>
-                  </motion.div>
+                    </span>
+                    {isActive && (
+                      <motion.div
+                        layoutId="underline"
+                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-cyan-500"
+                        transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
+                      />
+                    )}
+                  </Link>
                 )
               })}
             </div>
-          </div>
 
-          {/* Mobile Menu Button */}
-          <div className="md:hidden">
-            <button
-              ref={toggleBtnRef}
+            {/* Mobile Menu Button */}
+            <motion.button
+              whileTap={{ scale: 0.95 }}
               onClick={() => setIsOpen(!isOpen)}
-              aria-controls="mobile-menu"
-              aria-expanded={isOpen}
-              aria-label={isOpen ? 'Close main menu' : 'Open main menu'}
-              className="w-12 h-12 rounded-xl flex items-center justify-center bg-gradient-to-br from-cyan-400/30 to-blue-500/30 backdrop-blur-md border-2 border-cyan-400/40 dark:border-cyan-500/40 hover:from-cyan-400/40 hover:to-blue-500/40 hover:scale-105 transition-all duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 shadow-lg shadow-cyan-500/20"
+              className="md:hidden w-10 h-10 flex items-center justify-center rounded-lg bg-white/60 dark:bg-gray-800/60 backdrop-blur-md border border-gray-200/50 dark:border-gray-700/50"
+              aria-label={isOpen ? 'Close menu' : 'Open menu'}
             >
-              <motion.div
-                animate={isOpen ? { rotate: 90 } : { rotate: 0 }}
-                transition={{ duration: 0.15 }}
+              <svg
+                className="w-6 h-6 text-gray-700 dark:text-gray-300"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
               >
-                {!isOpen ? (
-                  <svg className="w-6 h-6 text-gray-800 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 6h16M4 12h16M4 18h16" />
-                  </svg>
+                {isOpen ? (
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 ) : (
-                  <svg className="w-6 h-6 text-gray-800 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                    <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                  </svg>
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                 )}
-              </motion.div>
-            </button>
+              </svg>
+            </motion.button>
           </div>
         </div>
-      </div>
+      </motion.nav>
 
-      {/* Mobile Full Screen Menu */}
+      {/* Mobile Menu Drawer */}
       <AnimatePresence>
         {isOpen && (
-          <motion.div
-            key="mobile-menu"
-            id="mobile-menu"
-            className="fixed inset-0 bg-gradient-to-br from-white via-cyan-50/30 to-blue-50/30 dark:from-gray-900 dark:via-gray-900/95 dark:to-gray-800/95 backdrop-blur-2xl md:hidden z-[100] flex flex-col"
-            initial={{ opacity: 0, scale: 0.95 }}
-            animate={{ opacity: 1, scale: 1 }}
-            exit={{ opacity: 0, scale: 0.95 }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            aria-modal="true"
-            role="dialog"
-          >
-            {/* Close Button */}
-            <div className="absolute top-6 right-6 z-10">
-              <button
-                onClick={() => setIsOpen(false)}
-                className="w-14 h-14 rounded-full bg-gradient-to-br from-cyan-400/30 to-blue-500/30 backdrop-blur-md border-2 border-cyan-400/40 dark:border-cyan-500/40 flex items-center justify-center hover:from-cyan-400/40 hover:to-blue-500/40 hover:scale-110 transition-all duration-150 shadow-xl shadow-cyan-500/30"
-                aria-label="Close menu"
-              >
-                <svg className="w-7 h-7 text-gray-900 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
+          <>
+            {/* Backdrop */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.2 }}
+              onClick={() => setIsOpen(false)}
+              className="fixed inset-0 bg-black/50 backdrop-blur-sm z-[95] md:hidden"
+            />
 
-            {/* Centered Menu Content */}
-            <nav className="flex-1 flex items-center justify-center px-6 py-20">
-              <ul className="w-full max-w-md flex flex-col gap-3">
-                {menuItems.map((item, idx) => {
-                  const isActive = activeId === item.href.replace('#','')
-                  return (
-                    <motion.li
-                      key={item.href}
-                      initial={{ opacity: 0, x: -20 }}
-                      animate={{ opacity: 1, x: 0 }}
-                      transition={{ delay: idx * 0.04, duration: 0.25 }}
-                    >
-                      <Link
-                        href={item.href}
-                        ref={idx === 0 ? firstLinkRef : undefined}
-                        aria-current={isActive ? 'page' : undefined}
-                        onClick={(e) => onLinkClick(e, item.href)}
-                        className={`block px-8 py-5 rounded-2xl text-xl font-bold text-center focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400 transition-all duration-150 ${
-                          isActive 
-                            ? 'bg-gradient-to-r from-cyan-500 via-blue-500 to-cyan-500 text-white shadow-2xl shadow-cyan-500/70 scale-105 border-2 border-cyan-300/50' 
-                            : 'text-gray-800 dark:text-gray-100 bg-white/60 dark:bg-gray-800/60 hover:bg-gradient-to-r hover:from-cyan-400/25 hover:via-blue-400/25 hover:to-cyan-400/25 hover:text-cyan-600 dark:hover:text-cyan-300 hover:scale-[1.03] backdrop-blur-md border-2 border-transparent hover:border-cyan-400/30'
-                        }`}
+            {/* Drawer */}
+            <motion.div
+              initial={{ x: '100%' }}
+              animate={{ x: 0 }}
+              exit={{ x: '100%' }}
+              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
+              className="fixed top-0 right-0 bottom-0 w-64 bg-white dark:bg-gray-900 shadow-2xl z-[100] md:hidden"
+            >
+              <div className="flex flex-col h-full p-6">
+                {/* Close Button */}
+                <div className="flex justify-end mb-8">
+                  <motion.button
+                    whileTap={{ scale: 0.95 }}
+                    onClick={() => setIsOpen(false)}
+                    className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800"
+                    aria-label="Close menu"
+                  >
+                    <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                  </motion.button>
+                </div>
+
+                {/* Menu Items */}
+                <nav className="flex-1 flex flex-col gap-2">
+                  {menuItems.map((item, idx) => {
+                    const isActive = activeId === item.href.replace('#', '')
+                    return (
+                      <motion.div
+                        key={item.href}
+                        initial={{ opacity: 0, x: 20 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ delay: idx * 0.05 }}
                       >
-                        {item.label}
-                      </Link>
-                    </motion.li>
-                  )
-                })}
-              </ul>
-            </nav>
-          </motion.div>
+                        <Link
+                          href={item.href}
+                          onClick={(e) => onLinkClick(e, item.href)}
+                          className={`block px-4 py-3 rounded-lg text-base font-medium transition-all duration-200 ${isActive
+                              ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg'
+                              : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
+                            }`}
+                        >
+                          {item.label}
+                        </Link>
+                      </motion.div>
+                    )
+                  })}
+                </nav>
+              </div>
+            </motion.div>
+          </>
         )}
       </AnimatePresence>
-    </nav>
+    </>
   )
 }
 
