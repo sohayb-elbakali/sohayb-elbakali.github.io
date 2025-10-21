@@ -57,20 +57,65 @@ export default function ContactSection() {
   }
 
   return (
-    <section id="contact" className="py-12 sm:py-16 md:py-20 bg-white dark:bg-gray-900">
-      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.h2 
-          className="text-3xl sm:text-4xl font-bold mb-8 sm:mb-12 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
+    <section id="contact" className="py-16 sm:py-20 md:py-24 bg-gradient-to-br from-gray-50 via-blue-50/30 to-indigo-50/30 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 relative overflow-hidden">
+      {/* Animated background elements */}
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+        <motion.div
+          className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl"
+          animate={{
+            scale: [1, 1.2, 1],
+            opacity: [0.3, 0.5, 0.3],
+          }}
+          transition={{ duration: 8, repeat: Infinity }}
+        />
+        <motion.div
+          className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl"
+          animate={{
+            scale: [1.2, 1, 1.2],
+            opacity: [0.5, 0.3, 0.5],
+          }}
+          transition={{ duration: 10, repeat: Infinity }}
+        />
+      </div>
+
+      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div
+          className="text-center mb-12"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
-          Get in Touch
-        </motion.h2>
-        <div className="max-w-xl mx-auto px-4 sm:px-0">
-          <motion.form 
+          <motion.h2
+            className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
+            style={{ backgroundSize: "200% auto" }}
+            animate={{
+              backgroundPosition: ["0% center", "100% center", "0% center"],
+            }}
+            transition={{
+              backgroundPosition: {
+                duration: 5,
+                repeat: Infinity,
+                ease: "linear"
+              }
+            }}
+          >
+            Let's Work Together
+          </motion.h2>
+          <motion.p
+            className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
+            initial={{ opacity: 0, y: 10 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.2 }}
+          >
+            Have a project in mind? I'd love to hear from you. Send me a message and I'll respond as soon as possible.
+          </motion.p>
+        </motion.div>
+
+        <div className="max-w-2xl mx-auto px-4 sm:px-0">
+          <motion.form
             onSubmit={handleSubmit}
-            className="space-y-3 sm:space-y-4"
+            className="space-y-5 sm:space-y-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -82,13 +127,13 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
             >
-              <label htmlFor="name" className="block text-sm font-medium mb-1">
-                Name
+              <label htmlFor="name" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                Your Name
               </label>
               <motion.input
-                whileFocus={{ 
+                whileFocus={{
                   scale: 1.01,
-                  boxShadow: "0 0 0 3px rgba(59, 130, 246, 0.1)"
+                  boxShadow: "0 0 0 4px rgba(59, 130, 246, 0.15)"
                 }}
                 type="text"
                 id="name"
@@ -96,7 +141,8 @@ export default function ContactSection() {
                 value={formData.name}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-blue-500 dark:focus:border-blue-500 transition-all duration-300 outline-none"
+                placeholder="John Doe"
+                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
               />
             </motion.div>
             <motion.div
@@ -105,13 +151,13 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
             >
-              <label htmlFor="email" className="block text-sm font-medium mb-1">
-                Email
+              <label htmlFor="email" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                Email Address
               </label>
               <motion.input
-                whileFocus={{ 
+                whileFocus={{
                   scale: 1.01,
-                  boxShadow: "0 0 0 3px rgba(99, 102, 241, 0.1)"
+                  boxShadow: "0 0 0 4px rgba(99, 102, 241, 0.15)"
                 }}
                 type="email"
                 id="email"
@@ -119,7 +165,8 @@ export default function ContactSection() {
                 value={formData.email}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-indigo-500 dark:focus:border-indigo-500 transition-all duration-300 outline-none"
+                placeholder="john@example.com"
+                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-indigo-500 dark:focus:border-indigo-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
               />
             </motion.div>
             <motion.div
@@ -128,13 +175,13 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.25 }}
             >
-              <label htmlFor="subject" className="block text-sm font-medium mb-1">
+              <label htmlFor="subject" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
                 Subject
               </label>
               <motion.input
-                whileFocus={{ 
+                whileFocus={{
                   scale: 1.01,
-                  boxShadow: "0 0 0 3px rgba(168, 85, 247, 0.1)"
+                  boxShadow: "0 0 0 4px rgba(168, 85, 247, 0.15)"
                 }}
                 type="text"
                 id="subject"
@@ -142,7 +189,8 @@ export default function ContactSection() {
                 value={formData.subject}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500 transition-all duration-300 outline-none"
+                placeholder="Project Collaboration"
+                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-purple-500 dark:focus:border-purple-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
               />
             </motion.div>
             <motion.div
@@ -151,48 +199,64 @@ export default function ContactSection() {
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
             >
-              <label htmlFor="message" className="block text-sm font-medium mb-1">
-                Message
+              <label htmlFor="message" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
+                Your Message
               </label>
               <motion.textarea
-                whileFocus={{ 
+                whileFocus={{
                   scale: 1.01,
-                  boxShadow: "0 0 0 3px rgba(139, 92, 246, 0.1)"
+                  boxShadow: "0 0 0 4px rgba(139, 92, 246, 0.15)"
                 }}
                 id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
                 required
-                rows={3}
-                className="w-full px-4 py-2.5 sm:py-3 rounded-xl border-2 border-gray-200 dark:bg-gray-800 dark:border-gray-700 focus:border-purple-500 dark:focus:border-purple-500 transition-all duration-300 outline-none resize-none"
+                rows={5}
+                placeholder="Tell me about your project..."
+                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-purple-500 dark:focus:border-purple-400 transition-all duration-200 outline-none resize-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
               ></motion.textarea>
             </motion.div>
             <motion.button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-6 py-3 sm:py-4 rounded-xl font-semibold text-base sm:text-lg shadow-2xl relative overflow-hidden group disabled:opacity-50 disabled:cursor-not-allowed"
+              className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-8 py-4 sm:py-5 rounded-xl font-bold text-base sm:text-lg shadow-2xl relative overflow-hidden group disabled:opacity-60 disabled:cursor-not-allowed mt-2"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.45 }}
-              whileHover={{ 
+              whileHover={{
                 scale: status === 'sending' ? 1 : 1.02,
-                y: status === 'sending' ? 0 : -3,
-                boxShadow: status === 'sending' ? undefined : "0 20px 40px rgba(59, 130, 246, 0.4)"
+                y: status === 'sending' ? 0 : -4,
+                boxShadow: status === 'sending' ? undefined : "0 25px 50px rgba(59, 130, 246, 0.5)"
               }}
               whileTap={{ scale: status === 'sending' ? 1 : 0.98 }}
             >
+              {/* Animated gradient overlay */}
               <motion.div
-                className="absolute inset-0 bg-gradient-to-r from-purple-600 via-blue-600 to-indigo-600"
+                className="absolute inset-0 bg-gradient-to-r from-purple-600 via-pink-600 to-blue-600"
                 initial={{ x: "100%" }}
                 whileHover={{ x: status === 'sending' ? "100%" : "0%" }}
-                transition={{ duration: 0.5 }}
+                transition={{ duration: 0.6 }}
               />
+
+              {/* Shimmer effect */}
+              <motion.div
+                className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent"
+                animate={{
+                  x: ["-100%", "200%"],
+                }}
+                transition={{
+                  duration: 3,
+                  repeat: Infinity,
+                  ease: "linear",
+                }}
+              />
+
               <span className="relative z-10 flex items-center justify-center gap-3">
                 {status === 'idle' && (
                   <>
-                    Send Message
+                    <span>Send Message</span>
                     <motion.span
                       animate={{ x: [0, 5, 0] }}
                       transition={{ duration: 1.5, repeat: Infinity }}
@@ -209,7 +273,7 @@ export default function ContactSection() {
                     >
                       <FaSpinner className="text-xl" />
                     </motion.span>
-                    Sending your message...
+                    <span>Sending...</span>
                   </>
                 )}
               </span>
@@ -235,8 +299,8 @@ export default function ContactSection() {
                       <motion.div
                         key={i}
                         className="absolute w-2 h-2 bg-green-500 rounded-full"
-                        initial={{ 
-                          x: "50%", 
+                        initial={{
+                          x: "50%",
                           y: "50%",
                           scale: 0
                         }}
@@ -259,11 +323,11 @@ export default function ContactSection() {
                     <motion.div
                       initial={{ scale: 0, rotate: -180 }}
                       animate={{ scale: 1, rotate: 0 }}
-                      transition={{ 
-                        duration: 0.6, 
-                        type: "spring", 
+                      transition={{
+                        duration: 0.6,
+                        type: "spring",
                         bounce: 0.6,
-                        delay: 0.2 
+                        delay: 0.2
                       }}
                       className="flex-shrink-0"
                     >
@@ -320,7 +384,7 @@ export default function ContactSection() {
                   {/* Error shake animation background */}
                   <motion.div
                     className="absolute inset-0 bg-red-100 opacity-30"
-                    animate={{ 
+                    animate={{
                       x: [-5, 5, -5, 5, 0],
                     }}
                     transition={{ duration: 0.5 }}
@@ -329,11 +393,11 @@ export default function ContactSection() {
                   <div className="relative z-10 flex items-center gap-4">
                     <motion.div
                       initial={{ scale: 0 }}
-                      animate={{ 
+                      animate={{
                         scale: [1, 1.2, 1],
                         rotate: [-10, 10, -10, 10, 0]
                       }}
-                      transition={{ 
+                      transition={{
                         duration: 0.6,
                         times: [0, 0.2, 0.4, 0.6, 1]
                       }}
