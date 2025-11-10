@@ -56,12 +56,17 @@ export default function ContactSection() {
     }
   }
 
+  const [focusedField, setFocusedField] = useState<string | null>(null)
+
   return (
-    <section id="contact" className="py-16 sm:py-20 md:py-24 bg-gradient-to-br from-gray-50 via-blue-50/30 to-indigo-50/30 dark:from-gray-900 dark:via-gray-900 dark:to-gray-800 relative overflow-hidden">
+    <section id="contact" className="py-16 sm:py-20 md:py-24 bg-gradient-to-br from-white via-blue-50/20 to-indigo-50/20 dark:from-gray-950 dark:via-gray-900/50 dark:to-gray-950 relative overflow-hidden">
+      {/* Grid pattern background */}
+      <div className="absolute inset-0 bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:40px_40px]"></div>
+      
       {/* Animated background elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div
-          className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 rounded-full blur-3xl"
+          className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 dark:bg-blue-400/5 rounded-full blur-3xl"
           animate={{
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.5, 0.3],
@@ -69,24 +74,44 @@ export default function ContactSection() {
           transition={{ duration: 8, repeat: Infinity }}
         />
         <motion.div
-          className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-400/10 rounded-full blur-3xl"
+          className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-400/10 dark:bg-indigo-400/5 rounded-full blur-3xl"
           animate={{
             scale: [1.2, 1, 1.2],
             opacity: [0.5, 0.3, 0.5],
           }}
           transition={{ duration: 10, repeat: Infinity }}
         />
+        {/* Code symbols */}
+        <div className="absolute top-1/4 right-1/4 text-8xl font-mono text-blue-500/5 dark:text-blue-400/5 select-none">&lt;/&gt;</div>
+        <div className="absolute bottom-1/3 left-1/4 text-6xl font-mono text-indigo-500/5 dark:text-indigo-400/5 select-none">&#123; &#125;</div>
       </div>
 
       <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
-          className="text-center mb-12"
+          className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
         >
+          {/* Code-style header */}
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="inline-block mb-4"
+          >
+            <span className="font-mono text-sm text-gray-500 dark:text-gray-400">
+              <span className="text-blue-600 dark:text-blue-400">const</span>{' '}
+              <span className="text-purple-600 dark:text-purple-400">getInTouch</span>{' '}
+              <span className="text-gray-600 dark:text-gray-400">=</span>{' '}
+              <span className="text-orange-600 dark:text-orange-400">( )</span>{' '}
+              <span className="text-blue-600 dark:text-blue-400">=&gt;</span>{' '}
+              <span className="text-orange-600 dark:text-orange-400">&#123;</span>
+            </span>
+          </motion.div>
+          
           <motion.h2
-            className="text-4xl sm:text-5xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-4 bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
             style={{ backgroundSize: "200% auto" }}
             animate={{
               backgroundPosition: ["0% center", "100% center", "0% center"],
@@ -101,8 +126,9 @@ export default function ContactSection() {
           >
             Let's Work Together
           </motion.h2>
+          
           <motion.p
-            className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto"
+            className="text-base sm:text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-4"
             initial={{ opacity: 0, y: 10 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -110,125 +136,244 @@ export default function ContactSection() {
           >
             Have a project in mind? I'd love to hear from you. Send me a message and I'll respond as soon as possible.
           </motion.p>
+          
+          {/* Contact info cards */}
+          <motion.div
+            className="flex flex-wrap justify-center gap-4 mt-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ delay: 0.3 }}
+          >
+            <motion.a
+              href="mailto:sohaybelbakali@gmail.com"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-lg border border-gray-200 dark:border-gray-700 hover:border-blue-400 dark:hover:border-blue-500 transition-all shadow-sm"
+            >
+              <svg className="w-5 h-5 text-blue-600 dark:text-blue-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+              </svg>
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">sohaybelbakali@gmail.com</span>
+            </motion.a>
+            
+            <motion.a
+              href="tel:+212638742555"
+              whileHover={{ scale: 1.05, y: -2 }}
+              whileTap={{ scale: 0.95 }}
+              className="inline-flex items-center gap-2 px-4 py-2 bg-white/80 dark:bg-gray-800/80 backdrop-blur-sm rounded-lg border border-gray-200 dark:border-gray-700 hover:border-green-400 dark:hover:border-green-500 transition-all shadow-sm"
+            >
+              <svg className="w-5 h-5 text-green-600 dark:text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+              </svg>
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">+212 638 742 555</span>
+            </motion.a>
+          </motion.div>
         </motion.div>
 
-        <div className="max-w-2xl mx-auto px-4 sm:px-0">
+        <div className="max-w-3xl mx-auto px-4 sm:px-0">
           <motion.form
             onSubmit={handleSubmit}
-            className="space-y-5 sm:space-y-6 bg-white/80 dark:bg-gray-800/80 backdrop-blur-xl p-8 sm:p-10 rounded-3xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50"
+            className="relative space-y-6 bg-white/90 dark:bg-gray-800/90 backdrop-blur-xl p-8 sm:p-12 rounded-3xl shadow-2xl border border-gray-200/50 dark:border-gray-700/50 overflow-hidden"
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
+            {/* Terminal-style header decoration */}
+            <div className="absolute top-0 left-0 right-0 h-10 bg-gradient-to-b from-gray-100/80 to-transparent dark:from-gray-900/80 flex items-center px-4 gap-2">
+              <div className="w-3 h-3 rounded-full bg-red-400"></div>
+              <div className="w-3 h-3 rounded-full bg-yellow-400"></div>
+              <div className="w-3 h-3 rounded-full bg-green-400"></div>
+              <span className="ml-4 text-xs font-mono text-gray-500 dark:text-gray-400">contact_form.tsx</span>
+            </div>
+            
+            <div className="pt-6"></div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
+              className="relative group"
             >
-              <label htmlFor="name" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
-                Your Name
-              </label>
               <motion.input
-                whileFocus={{
-                  scale: 1.01,
-                  boxShadow: "0 0 0 4px rgba(59, 130, 246, 0.15)"
-                }}
                 type="text"
                 id="name"
                 name="name"
                 value={formData.name}
                 onChange={handleChange}
+                onFocus={() => setFocusedField('name')}
+                onBlur={() => setFocusedField(null)}
                 required
-                placeholder="John Doe"
-                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
+                placeholder=" "
+                className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-blue-500 dark:focus:border-blue-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-transparent"
+                animate={{
+                  borderColor: focusedField === 'name' ? 'rgb(59, 130, 246)' : undefined
+                }}
               />
+              <label 
+                htmlFor="name" 
+                className="absolute left-4 -top-2.5 bg-white dark:bg-gray-700/50 px-2 text-sm font-semibold text-gray-600 dark:text-gray-300 transition-all
+                  peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-4 peer-placeholder-shown:left-5
+                  peer-focus:-top-2.5 peer-focus:left-4 peer-focus:text-sm peer-focus:text-blue-600 dark:peer-focus:text-blue-400"
+              >
+                Your Name
+              </label>
+              {/* Icon indicator */}
+              <motion.div
+                className="absolute right-4 top-4 text-gray-400"
+                animate={{
+                  scale: focusedField === 'name' ? 1.2 : 1,
+                  color: focusedField === 'name' ? 'rgb(59, 130, 246)' : undefined
+                }}
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                </svg>
+              </motion.div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.2 }}
+              className="relative group"
             >
-              <label htmlFor="email" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
-                Email Address
-              </label>
               <motion.input
-                whileFocus={{
-                  scale: 1.01,
-                  boxShadow: "0 0 0 4px rgba(99, 102, 241, 0.15)"
-                }}
                 type="email"
                 id="email"
                 name="email"
                 value={formData.email}
                 onChange={handleChange}
+                onFocus={() => setFocusedField('email')}
+                onBlur={() => setFocusedField(null)}
                 required
-                placeholder="john@example.com"
-                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-indigo-500 dark:focus:border-indigo-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
+                placeholder=" "
+                className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-indigo-500 dark:focus:border-indigo-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-transparent"
+                animate={{
+                  borderColor: focusedField === 'email' ? 'rgb(99, 102, 241)' : undefined
+                }}
               />
+              <label 
+                htmlFor="email" 
+                className="absolute left-4 -top-2.5 bg-white dark:bg-gray-700/50 px-2 text-sm font-semibold text-gray-600 dark:text-gray-300 transition-all
+                  peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-4 peer-placeholder-shown:left-5
+                  peer-focus:-top-2.5 peer-focus:left-4 peer-focus:text-sm peer-focus:text-indigo-600 dark:peer-focus:text-indigo-400"
+              >
+                Email Address
+              </label>
+              <motion.div
+                className="absolute right-4 top-4 text-gray-400"
+                animate={{
+                  scale: focusedField === 'email' ? 1.2 : 1,
+                  color: focusedField === 'email' ? 'rgb(99, 102, 241)' : undefined
+                }}
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+                </svg>
+              </motion.div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.25 }}
+              className="relative group"
             >
-              <label htmlFor="subject" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
-                Subject
-              </label>
               <motion.input
-                whileFocus={{
-                  scale: 1.01,
-                  boxShadow: "0 0 0 4px rgba(168, 85, 247, 0.15)"
-                }}
                 type="text"
                 id="subject"
                 name="subject"
                 value={formData.subject}
                 onChange={handleChange}
+                onFocus={() => setFocusedField('subject')}
+                onBlur={() => setFocusedField(null)}
                 required
-                placeholder="Project Collaboration"
-                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-purple-500 dark:focus:border-purple-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
+                placeholder=" "
+                className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-purple-500 dark:focus:border-purple-400 transition-all duration-200 outline-none text-gray-900 dark:text-white placeholder-transparent"
+                animate={{
+                  borderColor: focusedField === 'subject' ? 'rgb(168, 85, 247)' : undefined
+                }}
               />
+              <label 
+                htmlFor="subject" 
+                className="absolute left-4 -top-2.5 bg-white dark:bg-gray-700/50 px-2 text-sm font-semibold text-gray-600 dark:text-gray-300 transition-all
+                  peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-4 peer-placeholder-shown:left-5
+                  peer-focus:-top-2.5 peer-focus:left-4 peer-focus:text-sm peer-focus:text-purple-600 dark:peer-focus:text-purple-400"
+              >
+                Subject
+              </label>
+              <motion.div
+                className="absolute right-4 top-4 text-gray-400"
+                animate={{
+                  scale: focusedField === 'subject' ? 1.2 : 1,
+                  color: focusedField === 'subject' ? 'rgb(168, 85, 247)' : undefined
+                }}
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
+                </svg>
+              </motion.div>
             </motion.div>
             <motion.div
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.3 }}
+              className="relative group"
             >
-              <label htmlFor="message" className="block text-sm font-semibold mb-2 text-gray-700 dark:text-gray-300">
-                Your Message
-              </label>
               <motion.textarea
-                whileFocus={{
-                  scale: 1.01,
-                  boxShadow: "0 0 0 4px rgba(139, 92, 246, 0.15)"
-                }}
                 id="message"
                 name="message"
                 value={formData.message}
                 onChange={handleChange}
+                onFocus={() => setFocusedField('message')}
+                onBlur={() => setFocusedField(null)}
                 required
                 rows={5}
-                placeholder="Tell me about your project..."
-                className="w-full px-5 py-3.5 sm:py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-purple-500 dark:focus:border-purple-400 transition-all duration-200 outline-none resize-none text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500"
+                placeholder=" "
+                className="peer w-full px-5 py-4 rounded-xl border-2 border-gray-200 dark:bg-gray-700/50 dark:border-gray-600 focus:border-purple-500 dark:focus:border-purple-400 transition-all duration-200 outline-none resize-none text-gray-900 dark:text-white placeholder-transparent"
+                animate={{
+                  borderColor: focusedField === 'message' ? 'rgb(139, 92, 246)' : undefined
+                }}
               ></motion.textarea>
+              <label 
+                htmlFor="message" 
+                className="absolute left-4 -top-2.5 bg-white dark:bg-gray-700/50 px-2 text-sm font-semibold text-gray-600 dark:text-gray-300 transition-all
+                  peer-placeholder-shown:text-base peer-placeholder-shown:text-gray-400 peer-placeholder-shown:top-4 peer-placeholder-shown:left-5
+                  peer-focus:-top-2.5 peer-focus:left-4 peer-focus:text-sm peer-focus:text-purple-600 dark:peer-focus:text-purple-400"
+              >
+                Your Message
+              </label>
+              <motion.div
+                className="absolute right-4 top-4 text-gray-400"
+                animate={{
+                  scale: focusedField === 'message' ? 1.2 : 1,
+                  color: focusedField === 'message' ? 'rgb(139, 92, 246)' : undefined
+                }}
+              >
+                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
+                </svg>
+              </motion.div>
+              {/* Character count */}
+              <div className="absolute bottom-3 right-4 text-xs text-gray-400 dark:text-gray-500">
+                {formData.message.length} characters
+              </div>
             </motion.div>
             <motion.button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-8 py-4 sm:py-5 rounded-xl font-bold text-base sm:text-lg shadow-2xl relative overflow-hidden group disabled:opacity-60 disabled:cursor-not-allowed mt-2"
+              className="w-full bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 text-white px-8 py-5 rounded-xl font-bold text-lg shadow-2xl relative overflow-hidden group disabled:opacity-60 disabled:cursor-not-allowed mt-4"
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.45 }}
               whileHover={{
                 scale: status === 'sending' ? 1 : 1.02,
-                y: status === 'sending' ? 0 : -4,
-                boxShadow: status === 'sending' ? undefined : "0 25px 50px rgba(59, 130, 246, 0.5)"
+                y: status === 'sending' ? 0 : -3,
+                boxShadow: status === 'sending' ? undefined : "0 20px 40px rgba(59, 130, 246, 0.4)"
               }}
               whileTap={{ scale: status === 'sending' ? 1 : 0.98 }}
             >
@@ -252,6 +397,12 @@ export default function ContactSection() {
                   ease: "linear",
                 }}
               />
+              
+              {/* Corner decorations */}
+              <div className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-white/30 rounded-tl-xl"></div>
+              <div className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-white/30 rounded-tr-xl"></div>
+              <div className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-white/30 rounded-bl-xl"></div>
+              <div className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-white/30 rounded-br-xl"></div>
 
               <span className="relative z-10 flex items-center justify-center gap-3">
                 {status === 'idle' && (
@@ -437,6 +588,18 @@ export default function ContactSection() {
               )}
             </AnimatePresence>
           </motion.form>
+          
+          {/* Closing bracket decoration */}
+          <motion.div
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mt-6"
+          >
+            <span className="font-mono text-sm text-gray-500 dark:text-gray-400">
+              <span className="text-orange-600 dark:text-orange-400">&#125;</span>
+            </span>
+          </motion.div>
         </div>
       </AnimatedSection>
     </section>

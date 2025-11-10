@@ -54,6 +54,29 @@ body {
   .theme-toggle {
     transition: transform 180ms ease, background-color 200ms ease;
   }
+  
+  /* Navigation link styles - CSS transitions for performance */
+  .nav-link {
+    color: rgb(75, 85, 99); /* gray-600 */
+    transition: color 150ms ease-out;
+  }
+  
+  .dark .nav-link {
+    color: rgb(156, 163, 175); /* gray-400 */
+  }
+  
+  .nav-link:hover {
+    color: rgb(17, 24, 39); /* gray-900 */
+  }
+  
+  .dark .nav-link:hover {
+    color: rgb(229, 231, 235); /* gray-200 */
+  }
+  
+  .nav-link.active {
+    color: white;
+  }
+  
   /* Custom gradient animations */
   @keyframes gradient-shift {
     0%, 100% {
@@ -68,6 +91,8 @@ body {
     background-size: 200% 200%;
     animation: gradient-shift 8s ease infinite;
   }
+  
+
   
   /* Smooth hover transitions */
   .transition-smooth {

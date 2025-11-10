@@ -8,13 +8,16 @@ const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('home')
   const [isScrolled, setIsScrolled] = useState(false)
+  const [ballPosition, setBallPosition] = useState({ left: 0, width: 0 })
   const navRef = useRef<HTMLElement | null>(null)
+  const linksRef = useRef<{ [key: string]: HTMLElement | null }>({})
 
   const menuItems = [
     { href: '#home', label: 'Home' },
     { href: '#about', label: 'About' },
     { href: '#skills', label: 'Skills' },
     { href: '#projects', label: 'Projects' },
+    { href: '#experience', label: 'Experience' },
     { href: '#education', label: 'Education' },
     { href: '#certificates', label: 'Certificates' },
     { href: '#contact', label: 'Contact' },
@@ -78,6 +81,27 @@ const Navigation = () => {
     return () => window.removeEventListener('scroll', onScroll)
   }, [])
 
+  // Update ball position when activeId changes
+  useEffect(() => {
+    const updateBallPosition = () => {
+      const activeLink = linksRef.current[activeId]
+      if (activeLink) {
+        const rect = activeLink.getBoundingClientRect()
+        const parentRect = activeLink.parentElement?.getBoundingClientRect()
+        if (parentRect) {
+          setBallPosition({
+            left: rect.left - parentRect.left,
+            width: rect.width
+          })
+        }
+      }
+    }
+
+    updateBallPosition()
+    window.addEventListener('resize', updateBallPosition)
+    return () => window.removeEventListener('resize', updateBallPosition)
+  }, [activeId])
+
   useEffect(() => {
     const ids = menuItems.map(m => m.href.replace('#', ''))
     const sections = ids
@@ -128,7 +152,28 @@ const Navigation = () => {
             </motion.button>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center gap-6">
+            <div className="hidden md:flex items-center gap-1 bg-white/40 dark:bg-gray-800/40 backdrop-blur-sm rounded-full px-2 py-2 border border-gray-200/50 dark:border-gray-700/50 shadow-lg relative">
+              {/* Single sliding ball - absolutely positioned, only animates transform */}
+              <motion.div
+                className="absolute h-[calc(100%-16px)] rounded-full bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 pointer-events-none"
+                style={{
+                  top: '8px',
+                  left: 0,
+                  zIndex: 0,
+                  boxShadow: '0 0 15px rgba(59, 130, 246, 0.25), 0 0 30px rgba(99, 102, 241, 0.1)'
+                }}
+                animate={{
+                  x: ballPosition.left,
+                  width: ballPosition.width,
+                  opacity: ballPosition.width > 0 ? 1 : 0
+                }}
+                transition={{ 
+                  type: "tween",
+                  duration: 0.3,
+                  ease: "easeOut"
+                }}
+              />
+              
               {menuItems.map((item) => {
                 const itemId = item.href.replace('#', '')
                 const isActive = activeId === itemId
@@ -137,21 +182,12 @@ const Navigation = () => {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => onLinkClick(e, item.href)}
-                    className="relative group"
+                    ref={(el) => { linksRef.current[itemId] = el }}
+                    className="relative z-10 px-4 py-2 rounded-full transition-transform hover:scale-105 active:scale-95"
                   >
-                    <span className={`text-sm font-semibold transition-colors duration-150 ${isActive
-                        ? 'text-blue-600 dark:text-cyan-400'
-                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-gray-200'
-                      }`}>
+                    <span className={`text-sm font-semibold nav-link ${isActive ? 'active' : ''}`}>
                       {item.label}
                     </span>
-                    {isActive && (
-                      <motion.div
-                        layoutId="underline"
-                        className="absolute -bottom-1 left-0 right-0 h-0.5 bg-gradient-to-r from-blue-600 to-cyan-500"
-                        transition={{ type: "spring", bounce: 0.25, duration: 0.5 }}
-                      />
-                    )}
                   </Link>
                 )
               })}
