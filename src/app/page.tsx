@@ -7,6 +7,7 @@ import HeroSection from '@/components/HeroSection'
 import AboutSection from '@/components/AboutSection'
 import SkillsSection from '@/components/SkillsSection'
 import ProjectsSection from '@/components/ProjectsSection'
+import ExperienceSection from '@/components/ExperienceSection'
 import EducationSection from '@/components/EducationSection'
 import CertificatesSection from '@/components/CertificatesSection'
 import ContactSection from '@/components/ContactSection'
@@ -22,6 +23,7 @@ export default function Home() {
       <AboutSection />
       <SkillsSection />
       <ProjectsSection />
+      <ExperienceSection />
       <EducationSection />
       <CertificatesSection />
       <ContactSection />
