@@ -7,10 +7,10 @@ import AnimatedSection from './AnimatedSection'
 
 const AboutSection = () => {
   return (
-    <section id="about" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="about" className="py-12 sm:py-16">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
-          <div className="flex flex-col items-center gap-8">
+          <div className="flex flex-col items-center gap-6">
             {/* Profile Picture */}
             <motion.div
               initial={{ scale: 0.8, opacity: 0 }}
@@ -22,7 +22,7 @@ const AboutSection = () => {
                 stiffness: 200,
                 damping: 15
               }}
-              className="relative w-32 h-32 sm:w-40 sm:h-40 md:w-48 md:h-48 rounded-full overflow-hidden cursor-pointer"
+              className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full overflow-hidden cursor-pointer"
               whileHover={{
                 scale: 1.05,
                 rotateY: 5,
@@ -60,7 +60,7 @@ const AboutSection = () => {
               transition={{ duration: 0.8 }}
             >
               <motion.h2 
-                className="text-3xl sm:text-4xl font-bold mb-8 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
+                className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
@@ -69,7 +69,7 @@ const AboutSection = () => {
                 About Me
               </motion.h2>
               <motion.p 
-                className="text-base sm:text-lg text-gray-600 dark:text-gray-300 mb-4 leading-relaxed text-center px-4"
+                className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-3 leading-relaxed text-center px-4"
                 initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
@@ -78,7 +78,7 @@ const AboutSection = () => {
                 I'm a passionate Software Engineering student and Full-Stack Developer with expertise in modern web technologies. With a strong foundation in both frontend and backend development, I create efficient, scalable, and user-friendly applications.
               </motion.p>
               <motion.p 
-                className="text-base sm:text-lg text-gray-600 dark:text-gray-300 px-4 mb-4 leading-relaxed text-center"
+                className="text-sm sm:text-base text-gray-600 dark:text-gray-300 px-4 mb-3 leading-relaxed text-center"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}
@@ -87,7 +87,7 @@ const AboutSection = () => {
                 My journey in technology began with a curiosity about how things work, and evolved into a passion for building digital solutions that make a difference. I enjoy tackling complex problems and turning ideas into reality.
               </motion.p>
               <motion.p 
-                className="text-base sm:text-lg text-gray-600 dark:text-gray-300 px-4 text-center"
+                className="text-sm sm:text-base text-gray-600 dark:text-gray-300 px-4 text-center"
                 initial={{ opacity: 0 }}
                 whileInView={{ opacity: 1 }}
                 viewport={{ once: true }}

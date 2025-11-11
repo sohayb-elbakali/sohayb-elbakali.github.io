@@ -19,10 +19,10 @@ export default function CertificatesSection() {
   }
 
   return (
-    <section id="certificates" className="py-20 bg-gray-50 dark:bg-gray-800/50">
-      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="certificates" className="py-12 sm:py-16 bg-gray-50 dark:bg-gray-800/50">
+      <AnimatedSection className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h2 
-          className="text-3xl sm:text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
+          className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-8 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -41,7 +41,7 @@ export default function CertificatesSection() {
           Certificates
         </motion.h2>
         <motion.div 
-          className="grid grid-cols-1 sm:grid-cols-2 gap-6"
+          className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -53,20 +53,20 @@ export default function CertificatesSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg overflow-hidden group border-l-4 border-orange-500"
+            className="relative bg-white dark:bg-gray-800 p-4 sm:p-5 rounded-xl shadow-md overflow-hidden group border-l-4 border-orange-500"
             whileHover={{ 
-              scale: 1.02,
-              y: -5,
-              boxShadow: "0 20px 40px rgba(249, 115, 22, 0.2)"
+              scale: 1.01,
+              y: -3,
+              boxShadow: "0 15px 30px rgba(249, 115, 22, 0.15)"
             }}
           >
-            <div className="flex items-start gap-4">
-              <div className="flex-shrink-0 w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
-                <FaAws className="w-10 h-10 text-white" />
+            <div className="flex items-start gap-3">
+              <div className="flex-shrink-0 w-12 h-12 sm:w-14 sm:h-14 bg-gradient-to-br from-orange-500 to-orange-600 rounded-lg flex items-center justify-center">
+                <FaAws className="w-7 h-7 sm:w-8 sm:h-8 text-white" />
               </div>
               <div className="flex-1 min-w-0">
                 <motion.h3 
-                  className="text-xl font-semibold mb-1 text-orange-600 dark:text-orange-400"
+                  className="text-base sm:text-lg font-semibold mb-1 text-orange-600 dark:text-orange-400"
                   whileHover={{ x: 5 }}
                   transition={{ duration: 0.2 }}
                 >

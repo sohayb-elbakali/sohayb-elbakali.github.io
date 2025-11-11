@@ -16,10 +16,10 @@ export default function EducationSection() {
   }
 
   return (
-    <section id="education" className="py-20">
-      <AnimatedSection className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="education" className="py-12 sm:py-16">
+      <AnimatedSection className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <motion.h2 
-          className="text-3xl sm:text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
+          className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-8 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
@@ -38,7 +38,7 @@ export default function EducationSection() {
           Education
         </motion.h2>
         <motion.div 
-          className="space-y-6 sm:space-y-8"
+          className="space-y-4 sm:space-y-5"
           variants={container}
           initial="hidden"
           whileInView="show"
@@ -49,11 +49,11 @@ export default function EducationSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
-            className="relative bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg overflow-hidden group border border-blue-100 dark:border-blue-900/30"
+            className="relative bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl shadow-md overflow-hidden group border border-blue-100 dark:border-blue-900/30"
             whileHover={{ 
-              scale: 1.02,
-              y: -5,
-              boxShadow: "0 20px 40px rgba(59, 130, 246, 0.2)"
+              scale: 1.01,
+              y: -3,
+              boxShadow: "0 15px 30px rgba(59, 130, 246, 0.15)"
             }}
           >
             {/* Animated gradient background */}
@@ -74,13 +74,13 @@ export default function EducationSection() {
             
             <div className="relative z-10">
               <motion.h3 
-                className="text-2xl font-semibold mb-2 text-blue-600 dark:text-blue-400"
+                className="text-lg sm:text-xl font-semibold mb-1.5 text-blue-600 dark:text-blue-400"
                 whileHover={{ x: 5 }}
                 transition={{ duration: 0.2 }}
               >
                 School of Information Sciences (ESI)
               </motion.h3>
-              <p className="text-lg text-gray-600 dark:text-gray-300 mb-1">
+              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-1">
                 Engineering Degree in Information Systems and Digital Transformation
               </p>
               <p className="text-gray-500 dark:text-gray-400 flex items-center gap-2">
@@ -95,11 +95,11 @@ export default function EducationSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="relative bg-white dark:bg-gray-800 p-8 rounded-2xl shadow-lg overflow-hidden group border border-indigo-100 dark:border-indigo-900/30"
+            className="relative bg-white dark:bg-gray-800 p-5 sm:p-6 rounded-xl shadow-md overflow-hidden group border border-indigo-100 dark:border-indigo-900/30"
             whileHover={{ 
-              scale: 1.02,
-              y: -5,
-              boxShadow: "0 20px 40px rgba(99, 102, 241, 0.2)"
+              scale: 1.01,
+              y: -3,
+              boxShadow: "0 15px 30px rgba(99, 102, 241, 0.15)"
             }}
           >
             {/* Animated gradient background */}
@@ -120,13 +120,13 @@ export default function EducationSection() {
             
             <div className="relative z-10">
               <motion.h3 
-                className="text-2xl font-semibold mb-2 text-indigo-600 dark:text-indigo-400"
+                className="text-lg sm:text-xl font-semibold mb-1.5 text-indigo-600 dark:text-indigo-400"
                 whileHover={{ x: 5 }}
                 transition={{ duration: 0.2 }}
               >
                 Moulay Alhassan Center
               </motion.h3>
-              <p className="text-lg text-gray-600 dark:text-gray-300 mb-1">
+              <p className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-1">
                 Preparatory Classes for Engineering Schools (CPGE)
               </p>
               <p className="text-gray-500 dark:text-gray-400 flex items-center gap-2">
