@@ -171,11 +171,11 @@ export default function SkillsSection() {
   }
 
   return (
-    <section id="skills" className="py-20">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <section id="skills" className="py-12 sm:py-16">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
         <AnimatedSection>
           <motion.h2 
-            className="text-3xl sm:text-4xl font-bold mb-12 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
+            className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-8 text-center bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent"
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
@@ -194,7 +194,7 @@ export default function SkillsSection() {
             Technical Skills
           </motion.h2>
         </AnimatedSection>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {/* Languages */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
@@ -205,10 +205,10 @@ export default function SkillsSection() {
               scale: 1.02,
               boxShadow: "0 20px 40px rgba(59, 130, 246, 0.2)"
             }}
-            className="bg-white dark:bg-gray-800 p-6 rounded-2xl shadow-lg border border-blue-100 dark:border-blue-900/30 transition-all duration-300"
+            className="bg-white dark:bg-gray-800 p-4 rounded-xl shadow-md border border-blue-100 dark:border-blue-900/30 transition-all duration-300"
           >
             <motion.h3 
-              className="text-xl font-semibold mb-6 text-blue-600 dark:text-blue-400"
+              className="text-lg font-semibold mb-4 text-blue-600 dark:text-blue-400"
               initial={{ opacity: 0 }}
               whileInView={{ opacity: 1 }}
               viewport={{ once: true }}
@@ -216,7 +216,7 @@ export default function SkillsSection() {
             >
               Languages
             </motion.h3>
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-4 sm:gap-6">
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4">
               {skills.languages.map((skill, idx) => (
                 <SkillIcon key={skill.name} skill={skill} index={idx} />
               ))}
