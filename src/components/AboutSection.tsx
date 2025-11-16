@@ -75,7 +75,7 @@ const AboutSection = () => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.3 }}
               >
-                I'm a passionate Software Engineering student and Full-Stack Developer with expertise in modern web technologies. With a strong foundation in both frontend and backend development, I create efficient, scalable, and user-friendly applications.
+                Software engineering student with solid experience in full-stack development, backend engineering, and cloud-native systems. I design and build scalable applications using modern frameworks such as Spring Boot, Angular, and the MERN stack, with a strong focus on clean architecture, API design, authentication, and database modeling.
               </motion.p>
               <motion.p 
                 className="text-sm sm:text-base text-gray-600 dark:text-gray-300 px-4 mb-3 leading-relaxed text-center"
@@ -84,7 +84,7 @@ const AboutSection = () => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.4 }}
               >
-                My journey in technology began with a curiosity about how things work, and evolved into a passion for building digital solutions that make a difference. I enjoy tackling complex problems and turning ideas into reality.
+                Passionate about DevOps culture, cloud technologies, and AI-enhanced development workflows. I am driven to contribute to innovative, high-impact engineering projects and bring value through problem-solving, technical rigor, and continuous learning.
               </motion.p>
               <motion.p 
                 className="text-sm sm:text-base text-gray-600 dark:text-gray-300 px-4 text-center"
@@ -93,7 +93,7 @@ const AboutSection = () => {
                 viewport={{ once: true }}
                 transition={{ delay: 0.5 }}
               >
-                Beyond coding, I'm AWS Certified, have a strong interest in DevOps practices, and enjoy creating beautiful user experiences through thoughtful UI/UX design.
+                With hands-on experience from internships at Marketing Confort and Amendis (Veolia Group), I've contributed to real-world enterprise applications, participated in Agile Scrum teams, and delivered production-ready solutions using microservices architecture, CI/CD pipelines, and modern cloud platforms.
               </motion.p>
             </motion.div>
           </div>

@@ -157,51 +157,51 @@ const ProjectCard: React.FC<{
 export default function ProjectsSection() {
   const projects: Project[] = [
     {
-      title: "TalentBrains - AI-Powered Matching Platform",
-      description: "Full-stack development of an intelligent recruitment platform using React.js and FastAPI. Engineered an advanced matching engine based on vector embeddings and FAISS for intelligent, high-speed search and candidate matching.",
-      technologies: ["React.js", "FastAPI", "Python", "Supabase", "FAISS"],
+      title: "TalentBrains – AI Talent Matching Platform",
+      description: "Designed an AI-based matching engine using vector embeddings and scoring algorithms. Built multi-role authentication, messaging, candidate profiles, and analytics dashboards. Developed a modern UI using React + Tailwind with reusable components.",
+      technologies: ["React.js", "Supabase", "FastAPI", "Vector Embeddings", "Tailwind CSS", "AI/ML"],
       color: "#0ea5e9" 
     },
     {
-      title: "Vehicle Rental Microservices Platform",
-      description: "Developed during an internship at Marketing Confort, this platform features a backend with a Spring Boot microservices architecture secured by Keycloak, a Next.js web back-office, and a React Native mobile application.",
-      technologies: ["Spring Boot", "Microservices", "Next.js", "React Native", "Keycloak"],
+      title: "Roxana Connect – Internship Tracking & Community",
+      description: "Implemented an internship tracking system with Kanban boards, activity logs, and project analytics. Added community features including posts, comments, notifications, and user interactions. Secured APIs with JWT, RBAC, rate limiting, and email verification.",
+      technologies: ["MongoDB", "Express.js", "React", "Node.js", "Redux", "JWT", "RBAC"],
       color: "#10b981" 
     },
     {
-      title: "Roxana Connect - Professional Networking Platform",
-      description: "Complete MERN stack application connecting professionals. Implemented a secure REST API with JWT authentication, advanced filtering, profile management, and a real-time messaging system, all deployed to the cloud.",
-      technologies: ["MongoDB", "Express.js", "React.js", "Node.js", "JWT"],
+      title: "Driving License Community App",
+      description: "Developed profiles, chat functionalities, and media sharing using Firebase backend services. Integrated Firebase Auth, push notifications, and real-time updates. Built a secure REST backend with Spring Boot and repository-pattern design.",
+      technologies: ["React Native", "Firebase", "Spring Boot", "Java", "REST API"],
       color: "#f97316"
     },
     {
-      title: "Driving License Community App",
-      description: "Mobile application developed with React Native and a Spring Boot backend, featuring real-time chat between driving instructors and learners. Integrated Firebase for authentication, notifications, and cloud file storage.",
-      technologies: ["React Native", "Spring Boot", "Java", "Firebase", "Android"],
+      title: "Transport Management System",
+      description: "Developed CRUD modules using standalone Angular components and reactive forms. Integrated Leaflet for dynamic route and map visualization. Designed a scalable Angular architecture with reusable services and modular structure.",
+      technologies: ["Angular", "TypeScript", "Leaflet", "Standalone Components", "Reactive Forms"],
       color: "#3b82f6" 
     },
     {
-      title: "FutureMoms Health App (UI/UX)",
-      description: "Led the UI/UX design process and front-end development. Conducted user research, created high-fidelity mockups in Figma, and built a responsive front-end in React.js with a focus on accessibility standards.",
-      technologies: ["Figma", "React.js", "UI/UX", "User Research"],
+      title: "E-Commerce Platform with CI/CD Pipeline",
+      description: "Built backend modules (orders, products, payments, users) with clean layered architecture. Integrated Spring Security, validation layers, and automated unit testing reaching 85%. Delivered an automated CI/CD pipeline (Jenkins → SonarQube → Docker → AWS).",
+      technologies: ["Spring Boot", "MySQL", "Jenkins", "Docker", "AWS EC2", "SonarQube", "CI/CD"],
       color: "#8b5cf6" 
     },
     {
-      title: "AI-Enhanced SaaS Platform",
-      description: "Full-stack application with React.js frontend and Node.js/Express backend. Integrated OpenAI API for content generation and Stripe for subscription billing.",
-      technologies: ["React.js", "Node.js", "OpenAI API", "Stripe"],
+      title: "Vehicle Rental Microservices Platform",
+      description: "Developed during internship at Marketing Confort, this platform features a Spring Boot microservices architecture secured by Keycloak, a Next.js web back-office, and a React Native mobile application. Implemented secure authentication flows, RBAC, and optimized high-traffic REST APIs.",
+      technologies: ["Spring Boot", "Microservices", "Next.js", "React Native", "Keycloak"],
       color: "#ec4899"
     },
     {
       title: "Hospital Management System",
-      description: "Desktop application developed using Java Swing with MVC architecture for efficient hospital management and patient tracking.",
+      description: "Desktop application developed using Java Swing with MVC architecture for efficient hospital management and patient tracking. Implemented comprehensive modules for patient records, appointments, and medical staff coordination.",
       technologies: ["Java", "Swing", "MVC"],
       color: "#06b6d4"
     },
     {
       title: "Complaint Management System",
-      description: "Developed during internship at Amendis (Veolia Group), featuring PHP/MySQL backend with Bootstrap UI and role-based access control.",
-      technologies: ["PHP", "MySQL", "Bootstrap"],
+      description: "Developed during internship at Amendis (Veolia Group). Complete complaint management web platform using PHP/MySQL with role-based access control (RBAC), dashboards, and workflow automation. Designed secure backend modules and optimized database access layers.",
+      technologies: ["PHP", "MySQL", "Bootstrap", "RBAC"],
       color: "#14b8a6"
     }
   ]
