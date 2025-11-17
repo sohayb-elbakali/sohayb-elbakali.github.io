@@ -193,7 +193,7 @@ const HeroSection = () => {
 
               <motion.button
                 onClick={() => setShowCVModal(true)}
-                className="inline-flex items-center justify-center gap-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-semibold border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 transition-colors text-sm sm:text-base"
+                className="hidden inline-flex items-center justify-center gap-2 bg-white dark:bg-gray-900 text-gray-900 dark:text-white px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-semibold border border-gray-200 dark:border-gray-800 hover:border-gray-300 dark:hover:border-gray-700 transition-colors text-sm sm:text-base"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
