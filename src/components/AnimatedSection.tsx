@@ -12,22 +12,21 @@ interface AnimatedSectionProps {
 const AnimatedSection = ({ children, className = '' }: AnimatedSectionProps) => {
   const [ref, inView] = useInView({
     triggerOnce: true,
-    threshold: 0.1,
+    threshold: 0.05,
+    rootMargin: '0px 0px -50px 0px'
   })
 
   const variants: Variants = {
     hidden: { 
       opacity: 0, 
-      y: 50,
-      scale: 0.95
+      y: 30
     },
     visible: { 
       opacity: 1, 
       y: 0,
-      scale: 1,
       transition: {
-        duration: 0.6,
-        ease: [0.6, -0.05, 0.01, 0.99]
+        duration: 0.5,
+        ease: [0.25, 0.1, 0.25, 1]
       }
     }
   }

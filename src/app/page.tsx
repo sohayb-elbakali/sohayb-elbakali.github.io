@@ -3,6 +3,7 @@
 import React from 'react'
 import { ThemeProvider } from '@/components/ThemeProvider'
 import Navigation from '@/components/Navigation'
+import ScrollProgress from '@/components/ScrollProgress'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import HeroSection from '@/components/HeroSection'
 import AboutSection from '@/components/AboutSection'
@@ -18,6 +19,7 @@ export default function Home() {
   return (
     <ThemeProvider>
       <main className="min-h-screen relative overflow-x-hidden w-full">
+        <ScrollProgress />
         <AnimatedBackground />
         <Navigation />
         

@@ -1,6 +1,8 @@
+/* stylelint-disable at-rule-no-unknown */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+/* stylelint-enable at-rule-no-unknown */
 
 :root {
   --foreground-rgb: 0, 0, 0;
@@ -15,8 +17,7 @@
 }
 
 html {
-  /* Removed scroll-behavior: smooth to allow instant JS-controlled navigation */
-  /* Prevent horizontal scrolling on mobile */
+  scroll-behavior: smooth;
   overflow-x: hidden;
   width: 100%;
   scroll-padding-top: 6.5rem;
@@ -46,6 +47,21 @@ body {
     max-width: 100%;
   }
   
+  /* Performance optimizations */
+  * {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* GPU acceleration for animations */
+  .will-change-transform {
+    will-change: transform;
+  }
+  
+  .will-change-opacity {
+    will-change: opacity;
+  }
+  
   /* Header transition helper */
   .header-transition {
     transition: background-color 220ms ease, box-shadow 220ms ease, backdrop-filter 220ms ease;
@@ -70,8 +86,6 @@ body {
     background-size: 200% 200%;
     animation: gradient-shift 8s ease infinite;
   }
-  
-
   
   /* Smooth hover transitions */
   .transition-smooth {
@@ -105,6 +119,13 @@ body {
       transparent 100%
     );
     background-size: 1000px 100%;
+  }
+  
+  /* Smooth scroll snap for sections */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
   }
 } 
  

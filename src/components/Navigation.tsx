@@ -2,25 +2,23 @@
 
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
 import { useTheme } from './ThemeProvider'
 
 const Navigation = () => {
   const { theme, toggleTheme, mounted } = useTheme()
   const [isOpen, setIsOpen] = useState(false)
   const [activeId, setActiveId] = useState<string>('home')
-  const [isScrolled, setIsScrolled] = useState(false)
   const navRef = useRef<HTMLElement | null>(null)
 
   const menuItems = [
-    { href: '#home', label: 'Home', icon: '🏠' },
-    { href: '#about', label: 'About', icon: '👤' },
-    { href: '#skills', label: 'Skills', icon: '⚡' },
-    { href: '#projects', label: 'Projects', icon: '💼' },
-    { href: '#experience', label: 'Experience', icon: '🚀' },
-    { href: '#education', label: 'Education', icon: '🎓' },
-    { href: '#certificates', label: 'Certificates', icon: '📜' },
-    { href: '#contact', label: 'Contact', icon: '📧' },
+    { href: '#home', label: 'Home' },
+    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#education', label: 'Education' },
+    { href: '#certificates', label: 'Certificates' },
+    { href: '#contact', label: 'Contact' },
   ]
 
   const headerHeight = useMemo(() => {
@@ -39,7 +37,7 @@ const Navigation = () => {
 
     window.scrollTo({
       top: absoluteY - offset,
-      behavior: 'instant'
+      behavior: 'smooth'
     })
 
     setActiveId(targetId)
@@ -73,13 +71,6 @@ const Navigation = () => {
   }, [])
 
   useEffect(() => {
-    const onScroll = () => setIsScrolled(window.scrollY > 20)
-    onScroll()
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
-
-  useEffect(() => {
     const ids = menuItems.map(m => m.href.replace('#', ''))
     const sections = ids
       .map(id => document.getElementById(id))
@@ -88,53 +79,44 @@ const Navigation = () => {
     if (sections.length === 0) return
 
     const observer = new IntersectionObserver((entries) => {
-      const visible = entries
-        .filter(en => en.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)
-      if (visible[0]?.target?.id) {
-        setActiveId(visible[0].target.id)
-      }
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.intersectionRatio > 0.3) {
+          setActiveId(entry.target.id)
+        }
+      })
     }, {
       root: null,
-      rootMargin: `-${headerHeight + 10}px 0px -55% 0px`,
-      threshold: [0, 0.5, 1],
+      rootMargin: `-${headerHeight + 20}px 0px -60% 0px`,
+      threshold: [0, 0.3, 0.5, 0.7, 1],
     })
 
     sections.forEach(sec => observer.observe(sec))
     return () => observer.disconnect()
   }, [headerHeight, menuItems])
 
-  // Prevent rendering until theme is mounted to avoid hydration mismatch
   if (!mounted) {
     return null
   }
 
   return (
     <>
-      <motion.nav
+      <nav
         ref={navRef}
-        initial={{ y: -100 }}
-        animate={{ y: 0 }}
-        className="fixed top-0 w-full z-[90] bg-white/95 dark:bg-gray-900/95 backdrop-blur-xl shadow-md border-b border-gray-200/20 dark:border-gray-800/20"
+        className="fixed top-0 w-full z-[90] bg-white dark:bg-gray-900 shadow-sm border-b border-gray-200 dark:border-gray-800"
       >
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
+            <button
               onClick={() => scrollWithOffset('home')}
-              className="flex items-center gap-2 text-xl sm:text-2xl font-bold"
+              className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white"
               aria-label="Go to home"
             >
-              <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                Sohayb
-              </span>
-              <span className="text-gray-800 dark:text-gray-200">EL Bakali</span>
-            </motion.button>
+              Sohayb <span className="text-blue-600">EL Bakali</span>
+            </button>
 
-            {/* Desktop Menu - Clean minimalist design with pill-style active state */}
-            <div className="hidden md:flex items-center gap-2">
+            {/* Desktop Menu */}
+            <div className="hidden md:flex items-center gap-6">
               {menuItems.map((item) => {
                 const itemId = item.href.replace('#', '')
                 const isActive = activeId === itemId
@@ -143,10 +125,10 @@ const Navigation = () => {
                     key={item.href}
                     href={item.href}
                     onClick={(e) => onLinkClick(e, item.href)}
-                    className={`px-4 py-2.5 rounded-xl text-sm font-medium transition-all duration-200 ${
+                    className={`text-sm transition-colors ${
                       isActive
-                        ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/25'
-                        : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100/80 dark:hover:bg-gray-800/80 hover:text-gray-900 dark:hover:text-gray-100'
+                        ? 'text-blue-600 font-semibold'
+                        : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
                     }`}
                   >
                     {item.label}
@@ -154,145 +136,108 @@ const Navigation = () => {
                 )
               })}
               
-              {/* Theme Toggle Button */}
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              {/* Theme Toggle */}
+              <button
                 onClick={toggleTheme}
-                className="ml-2 w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100/80 dark:bg-gray-800/80 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 shadow-sm"
+                className="ml-2 w-9 h-9 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
                 aria-label="Toggle theme"
               >
                 {theme === 'dark' ? (
-                  <svg className="w-5 h-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                   </svg>
                 ) : (
-                  <svg className="w-5 h-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                   </svg>
                 )}
-              </motion.button>
+              </button>
             </div>
 
             {/* Mobile Menu Button & Theme Toggle */}
             <div className="md:hidden flex items-center gap-2">
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 onClick={toggleTheme}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100/80 dark:bg-gray-800/80 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 shadow-sm"
+                className="w-9 h-9 flex items-center justify-center text-gray-600 dark:text-gray-400"
                 aria-label="Toggle theme"
               >
                 {theme === 'dark' ? (
-                  <svg className="w-5 h-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                   </svg>
                 ) : (
-                  <svg className="w-5 h-5 text-gray-700" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                   </svg>
                 )}
-              </motion.button>
+              </button>
               
-              <motion.button
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
+              <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="w-10 h-10 flex items-center justify-center rounded-xl bg-gray-100/80 dark:bg-gray-800/80 hover:bg-gray-200 dark:hover:bg-gray-700 transition-all duration-200 shadow-sm"
+                className="w-9 h-9 flex items-center justify-center text-gray-600 dark:text-gray-400"
                 aria-label={isOpen ? 'Close menu' : 'Open menu'}
               >
-                <svg
-                  className="w-6 h-6 text-gray-700 dark:text-gray-300"
-                  fill="none"
-                  viewBox="0 0 24 24"
-                  stroke="currentColor"
-                >
+                <svg className="w-6 h-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   {isOpen ? (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                   ) : (
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
                   )}
                 </svg>
-              </motion.button>
+              </button>
             </div>
           </div>
         </div>
-      </motion.nav>
+      </nav>
 
-      {/* Mobile Menu Drawer */}
-      <AnimatePresence>
-        {isOpen && (
-          <>
-            {/* Backdrop */}
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.2 }}
-              onClick={() => setIsOpen(false)}
-              className="fixed inset-0 bg-black/60 backdrop-blur-sm z-[95] md:hidden"
-            />
+      {/* Mobile Menu */}
+      {isOpen && (
+        <>
+          <div
+            onClick={() => setIsOpen(false)}
+            className="fixed inset-0 bg-black/50 z-[95] md:hidden"
+          />
 
-            {/* Drawer */}
-            <motion.div
-              initial={{ x: '100%' }}
-              animate={{ x: 0 }}
-              exit={{ x: '100%' }}
-              transition={{ type: 'spring', damping: 30, stiffness: 300 }}
-              className="fixed top-0 right-0 bottom-0 w-72 bg-white dark:bg-gray-900 shadow-2xl z-[100] md:hidden"
-            >
-              <div className="flex flex-col h-full">
-                {/* Header */}
-                <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-800">
-                  <span className="text-lg font-bold bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                    Menu
-                  </span>
-                  <motion.button
-                    whileTap={{ scale: 0.95 }}
-                    onClick={() => setIsOpen(false)}
-                    className="w-10 h-10 flex items-center justify-center rounded-lg bg-gray-100 dark:bg-gray-800 hover:bg-gray-200 dark:hover:bg-gray-700 transition-colors"
-                    aria-label="Close menu"
-                  >
-                    <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                    </svg>
-                  </motion.button>
-                </div>
-
-                {/* Menu Items */}
-                <nav className="flex-1 overflow-y-auto p-4">
-                  <div className="space-y-1">
-                    {menuItems.map((item, idx) => {
-                      const isActive = activeId === item.href.replace('#', '')
-                      return (
-                        <motion.div
-                          key={item.href}
-                          initial={{ opacity: 0, x: 20 }}
-                          animate={{ opacity: 1, x: 0 }}
-                          transition={{ delay: idx * 0.05 }}
-                        >
-                          <Link
-                            href={item.href}
-                            onClick={(e) => onLinkClick(e, item.href)}
-                            className={`flex items-center gap-3 px-4 py-3 rounded-xl font-medium transition-all duration-200 ${
-                              isActive
-                                ? 'bg-gradient-to-r from-blue-600 to-cyan-500 text-white shadow-lg shadow-blue-500/30'
-                                : 'text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800'
-                            }`}
-                          >
-                            <span className="text-xl">{item.icon}</span>
-                            <span>{item.label}</span>
-                          </Link>
-                        </motion.div>
-                      )
-                    })}
-                  </div>
-                </nav>
+          <div className="fixed top-0 right-0 bottom-0 w-72 bg-white dark:bg-gray-900 shadow-xl z-[100] md:hidden">
+            <div className="flex flex-col h-full">
+              <div className="flex items-center justify-between p-6 border-b border-gray-200 dark:border-gray-800">
+                <span className="text-lg font-bold text-gray-900 dark:text-white">Menu</span>
+                <button
+                  onClick={() => setIsOpen(false)}
+                  className="w-9 h-9 flex items-center justify-center text-gray-600 dark:text-gray-400"
+                  aria-label="Close menu"
+                >
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
+                  </svg>
+                </button>
               </div>
-            </motion.div>
-          </>
-        )}
-      </AnimatePresence>
+
+              <nav className="flex-1 overflow-y-auto p-4">
+                <div className="space-y-1">
+                  {menuItems.map((item) => {
+                    const isActive = activeId === item.href.replace('#', '')
+                    return (
+                      <Link
+                        key={item.href}
+                        href={item.href}
+                        onClick={(e) => onLinkClick(e, item.href)}
+                        className={`block px-4 py-3 rounded-lg transition-colors ${
+                          isActive
+                            ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 font-semibold'
+                            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    )
+                  })}
+                </div>
+              </nav>
+            </div>
+          </div>
+        </>
+      )}
     </>
   )
 }
