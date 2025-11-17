@@ -1,6 +1,7 @@
 'use client'
 
 import React from 'react'
+import { ThemeProvider } from '@/components/ThemeProvider'
 import Navigation from '@/components/Navigation'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import HeroSection from '@/components/HeroSection'
@@ -15,19 +16,21 @@ import Footer from '@/components/Footer'
 
 export default function Home() {
   return (
-    <main className="min-h-screen relative overflow-x-hidden w-full">
-      <AnimatedBackground />
-      <Navigation />
-      
-      <HeroSection />
-      <AboutSection />
-      <SkillsSection />
-      <ProjectsSection />
-      <ExperienceSection />
-      <EducationSection />
-      <CertificatesSection />
-      <ContactSection />
-      <Footer />
-    </main>
+    <ThemeProvider>
+      <main className="min-h-screen relative overflow-x-hidden w-full">
+        <AnimatedBackground />
+        <Navigation />
+        
+        <HeroSection />
+        <AboutSection />
+        <SkillsSection />
+        <ProjectsSection />
+        <ExperienceSection />
+        <EducationSection />
+        <CertificatesSection />
+        <ContactSection />
+        <Footer />
+      </main>
+    </ThemeProvider>
   )
 }

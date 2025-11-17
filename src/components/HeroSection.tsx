@@ -69,7 +69,7 @@ const HeroSection = () => {
               <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight px-2">
                 <span className="text-gray-900 dark:text-white">Hi, I'm </span>
                 <span className="bg-gradient-to-r from-blue-600 to-cyan-500 bg-clip-text text-transparent">
-                  Sohayb
+                  Sohayb EL Bakali
                 </span>
               </h1>
 
@@ -169,7 +169,19 @@ const HeroSection = () => {
             >
               <motion.a
                 href="#contact"
-                className="inline-flex items-center justify-center gap-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors text-sm sm:text-base"
+                onClick={(e) => {
+                  e.preventDefault()
+                  const contactSection = document.getElementById('contact')
+                  if (contactSection) {
+                    const navHeight = 80
+                    const targetPosition = contactSection.offsetTop - navHeight
+                    window.scrollTo({
+                      top: targetPosition,
+                      behavior: 'instant'
+                    })
+                  }
+                }}
+                className="inline-flex items-center justify-center gap-2 bg-gray-900 dark:bg-white text-white dark:text-gray-900 px-6 sm:px-8 py-3 sm:py-3.5 rounded-lg font-semibold hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors text-sm sm:text-base cursor-pointer"
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.98 }}
               >
@@ -218,13 +230,13 @@ const HeroSection = () => {
                   </svg>
                   <div>
                     <h3 className="text-xl sm:text-2xl font-bold text-white">CV Preview</h3>
-                    <p className="text-sm text-blue-100">Sohayb El Bakali</p>
+                    <p className="text-sm text-blue-100">Sohayb EL Bakali</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <motion.a
-                    href="/cv_sohayb.pdf"
-                    download="Sohayb_El_Bakali_CV.pdf"
+                    href="/sohayb-cv.pdf"
+                    download="Sohayb_EL_Bakali_CV.pdf"
                     className="hidden sm:flex items-center gap-2 bg-white/20 hover:bg-white/30 text-white px-4 py-2 rounded-lg font-semibold backdrop-blur-sm transition-all"
                     whileHover={{ scale: 1.05 }}
                     whileTap={{ scale: 0.95 }}
@@ -249,27 +261,29 @@ const HeroSection = () => {
               </div>
 
               {/* PDF Viewer */}
-              <div className="w-full h-full pt-20 sm:pt-24 pb-4">
+              <div className="w-full h-full pt-20 sm:pt-24 pb-20 sm:pb-4">
                 <iframe
-                  src="/cv_sohayb.pdf#toolbar=0"
-                  className="w-full h-full rounded-b-3xl"
+                  src="/sohayb-cv.pdf#view=FitH&toolbar=0&navpanes=0&scrollbar=1"
+                  className="w-full h-full rounded-b-3xl bg-gray-100 dark:bg-gray-800"
                   title="CV Preview"
                 />
               </div>
 
-              {/* Mobile Download Button */}
-              <motion.a
-                href="/cv_sohayb.pdf"
-                download="Sohayb_El_Bakali_CV.pdf"
-                className="sm:hidden absolute bottom-6 left-1/2 -translate-x-1/2 flex items-center gap-2 bg-gray-900 text-white px-6 py-3 rounded-lg font-semibold shadow-2xl"
-                whileHover={{ scale: 1.05 }}
-                whileTap={{ scale: 0.95 }}
-              >
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
-                </svg>
-                <span>Download CV</span>
-              </motion.a>
+              {/* Mobile Download Button - Fixed position */}
+              <div className="sm:hidden absolute bottom-0 left-0 right-0 p-4 bg-gradient-to-t from-white dark:from-gray-900 via-white/95 dark:via-gray-900/95 to-transparent pointer-events-none">
+                <motion.a
+                  href="/sohayb-cv.pdf"
+                  download="Sohayb_EL_Bakali_CV.pdf"
+                  className="flex items-center justify-center gap-2 bg-gradient-to-r from-blue-600 to-cyan-500 text-white px-6 py-3.5 rounded-xl font-semibold shadow-lg pointer-events-auto w-full"
+                  whileHover={{ scale: 1.02 }}
+                  whileTap={{ scale: 0.98 }}
+                >
+                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4" />
+                  </svg>
+                  <span>Download CV</span>
+                </motion.a>
+              </div>
             </motion.div>
           </motion.div>
         )}
