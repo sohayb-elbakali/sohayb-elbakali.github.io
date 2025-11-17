@@ -1,125 +1,101 @@
 'use client'
 
-import React from 'react'
-import AnimatedSection from './AnimatedSection'
-import { motion } from 'framer-motion'
-import { FaGraduationCap, FaUniversity, FaCalendarAlt, FaMapMarkerAlt } from 'react-icons/fa'
+import { GraduationCap, Calendar, MapPin, BookOpen, Sparkles } from 'lucide-react'
 
 export default function EducationSection() {
   const education = [
     {
-      id: 1,
       school: "School of Information Sciences (ESI)",
       degree: "Engineering Degree in Information Systems and Digital Transformation",
       period: "2023 – Present",
       location: "Rabat, Morocco",
-      color: "from-blue-600 to-cyan-500",
-      icon: FaUniversity,
-      status: "Current"
+      status: "Current",
+      gradient: "from-blue-500 to-indigo-500",
+      iconBg: "bg-gradient-to-br from-blue-500 to-indigo-500"
     },
     {
-      id: 2,
       school: "Moulay Alhassan Center",
       degree: "Preparatory Classes for Engineering Schools (CPGE)",
       period: "2021 – 2023",
       location: "Tangier, Morocco",
-      color: "from-indigo-600 to-purple-500",
-      icon: FaGraduationCap,
-      status: "Completed"
+      status: "Completed",
+      gradient: "from-purple-500 to-pink-500",
+      iconBg: "bg-gradient-to-br from-purple-500 to-pink-500"
     }
   ]
 
   return (
-    <section id="education" className="py-12 sm:py-16 bg-gradient-to-b from-white to-gray-50 dark:from-gray-950 dark:to-gray-900">
-      <AnimatedSection className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: -20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-10"
-        >
-          <motion.div className="inline-flex items-center gap-2 mb-3">
-            <FaGraduationCap className="text-3xl text-blue-600 dark:text-blue-400" />
-          </motion.div>
-          <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 bg-clip-text text-transparent">
+    <section id="education" className="py-24 px-6">
+      <div className="max-w-4xl mx-auto">
+        
+        {/* Header */}
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 mb-4">
+            <GraduationCap className="w-7 h-7 text-white" />
+          </div>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
             Education
           </h2>
-        </motion.div>
+          <p className="text-gray-600 dark:text-gray-400">
+            Academic journey and qualifications
+          </p>
+        </div>
 
-        <div className="grid md:grid-cols-2 gap-6">
+        {/* Education List */}
+        <div className="space-y-6">
           {education.map((edu, index) => (
-            <motion.div
-              key={edu.id}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: index * 0.15 }}
-              whileHover={{ y: -5, scale: 1.02 }}
-              className="relative bg-white dark:bg-gray-800 rounded-xl shadow-lg overflow-hidden group border border-gray-200 dark:border-gray-700"
+            <div
+              key={index}
+              className="relative group"
             >
-              {/* Gradient overlay */}
-              <motion.div
-                className={`absolute inset-0 bg-gradient-to-br ${edu.color} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}
-              />
-
-              {/* Decorative corner */}
-              <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${edu.color} opacity-20 rounded-bl-full`} />
-
-              {/* Status badge */}
-              <div className="absolute top-4 right-4 z-10">
-                <span className={`px-3 py-1 text-xs font-semibold rounded-full ${
-                  edu.status === 'Current' 
-                    ? 'bg-green-100 text-green-700 dark:bg-green-900/30 dark:text-green-400' 
-                    : 'bg-gray-100 text-gray-700 dark:bg-gray-700 dark:text-gray-300'
-                }`}>
-                  {edu.status}
-                </span>
-              </div>
-
-              <div className="relative z-10 p-6">
+              <div className="relative p-8 border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-all">
+                {/* Decorative corner */}
+                <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${edu.gradient} opacity-10 rounded-bl-full`} />
+                
                 {/* Icon */}
-                <motion.div
-                  whileHover={{ rotate: 5, scale: 1.1 }}
-                  className={`inline-flex items-center justify-center w-14 h-14 rounded-lg bg-gradient-to-br ${edu.color} text-white mb-4 shadow-lg`}
-                >
-                  <edu.icon className="text-2xl" />
-                </motion.div>
+                <div className={`absolute -left-3 top-8 w-12 h-12 rounded-xl ${edu.iconBg} flex items-center justify-center shadow-lg`}>
+                  <BookOpen className="w-6 h-6 text-white" />
+                </div>
 
-                {/* School name */}
-                <h3 className={`text-lg sm:text-xl font-bold mb-2 bg-gradient-to-r ${edu.color} bg-clip-text text-transparent`}>
-                  {edu.school}
-                </h3>
-
-                {/* Degree */}
-                <p className="text-sm text-gray-700 dark:text-gray-300 mb-4 leading-relaxed">
-                  {edu.degree}
-                </p>
-
-                {/* Details */}
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                    <FaCalendarAlt className="text-blue-500" />
-                    <span>{edu.period}</span>
+                <div className="pl-12">
+                  <div className="flex items-start justify-between gap-4 mb-4">
+                    <div className="flex-1">
+                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
+                        {edu.school}
+                      </h3>
+                      <p className="text-gray-700 dark:text-gray-300">
+                        {edu.degree}
+                      </p>
+                    </div>
+                    <span className={`inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full ${
+                      edu.status === 'Current'
+                        ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700'
+                    }`}>
+                      {edu.status === 'Current' && <Sparkles className="w-3 h-3" />}
+                      {edu.status}
+                    </span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                    <FaMapMarkerAlt className="text-purple-500" />
-                    <span>{edu.location}</span>
+
+                  <div className="flex flex-wrap gap-3 text-sm text-gray-600 dark:text-gray-400">
+                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                      <Calendar className="w-4 h-4 text-blue-600" />
+                      <span>{edu.period}</span>
+                    </div>
+                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
+                      <MapPin className="w-4 h-4 text-purple-600" />
+                      <span>{edu.location}</span>
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              {/* Bottom accent line */}
-              <motion.div
-                className={`h-1 bg-gradient-to-r ${edu.color}`}
-                initial={{ scaleX: 0 }}
-                whileInView={{ scaleX: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.15 + 0.3, duration: 0.5 }}
-              />
-            </motion.div>
+                {/* Bottom accent line */}
+                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${edu.gradient} rounded-b-2xl`} />
+              </div>
+            </div>
           ))}
         </div>
-      </AnimatedSection>
+      </div>
     </section>
   )
 }

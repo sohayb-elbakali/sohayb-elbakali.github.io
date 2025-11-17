@@ -1,103 +1,70 @@
 'use client'
 
-import React from 'react'
-import { motion } from 'framer-motion'
-import Image from 'next/image'
-import AnimatedSection from './AnimatedSection'
+import { User, Code2, Sparkles, Rocket, Target, Heart } from 'lucide-react'
 
 const AboutSection = () => {
-  return (
-    <section id="about" className="py-12 sm:py-16">
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
-        <AnimatedSection>
-          <div className="flex flex-col items-center gap-6">
-            {/* Profile Picture */}
-            <motion.div
-              initial={{ scale: 0.8, opacity: 0 }}
-              whileInView={{ scale: 1, opacity: 1 }}
-              viewport={{ once: true }}
-              transition={{ 
-                duration: 0.7,
-                type: "spring",
-                stiffness: 200,
-                damping: 15
-              }}
-              className="relative w-28 h-28 sm:w-32 sm:h-32 md:w-36 md:h-36 rounded-full overflow-hidden cursor-pointer"
-              whileHover={{
-                scale: 1.05,
-                rotateY: 5,
-                rotateX: 5,
-                z: 30,
-                transition: { duration: 0.3 }
-              }}
-            >
-              <motion.div
-                className="absolute inset-0 rounded-full"
-                style={{
-                  background: "linear-gradient(135deg, #3b82f6, #8b5cf6, #06b6d4, #3b82f6)",
-                  backgroundSize: "300% 300%",
-                }}
-                animate={{
-                  backgroundPosition: ["0% 50%", "100% 50%", "0% 50%"],
-                }}
-                transition={{ duration: 4, repeat: Infinity, ease: "linear" }}
-              />
-              <div className="absolute inset-1 rounded-full overflow-hidden bg-white dark:bg-gray-900">
-                <Image
-                  src="/profile-placeholder.png"
-                  alt="Sohayb El Bakali"
-                  fill
-                  className="object-cover"
-                />
-              </div>
-            </motion.div>
+  const highlights = [
+    { icon: Rocket, text: 'Full-stack development', color: 'text-blue-600' },
+    { icon: Target, text: 'Cloud-native systems', color: 'text-purple-600' },
+    { icon: Heart, text: 'Clean architecture', color: 'text-pink-600' }
+  ]
 
-            <motion.div 
-              className="w-full max-w-4xl"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.8 }}
-            >
-              <motion.h2 
-                className="text-2xl sm:text-3xl lg:text-4xl font-bold mb-6 text-center bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 }}
-              >
-                About Me
-              </motion.h2>
-              <motion.p 
-                className="text-sm sm:text-base text-gray-600 dark:text-gray-300 mb-3 leading-relaxed text-center px-4"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.3 }}
-              >
-                Software engineering student with solid experience in full-stack development, backend engineering, and cloud-native systems. I design and build scalable applications using modern frameworks such as Spring Boot, Angular, and the MERN stack, with a strong focus on clean architecture, API design, authentication, and database modeling.
-              </motion.p>
-              <motion.p 
-                className="text-sm sm:text-base text-gray-600 dark:text-gray-300 px-4 mb-3 leading-relaxed text-center"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.4 }}
-              >
-                Passionate about DevOps culture, cloud technologies, and AI-enhanced development workflows. I am driven to contribute to innovative, high-impact engineering projects and bring value through problem-solving, technical rigor, and continuous learning.
-              </motion.p>
-              <motion.p 
-                className="text-sm sm:text-base text-gray-600 dark:text-gray-300 px-4 text-center"
-                initial={{ opacity: 0 }}
-                whileInView={{ opacity: 1 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.5 }}
-              >
-                With hands-on experience from internships at Marketing Confort and Amendis (Veolia Group), I've contributed to real-world enterprise applications, participated in Agile Scrum teams, and delivered production-ready solutions using microservices architecture, CI/CD pipelines, and modern cloud platforms.
-              </motion.p>
-            </motion.div>
+  return (
+    <section id="about" className="py-24 px-6">
+      <div className="max-w-3xl mx-auto">
+        
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-blue-500 to-purple-600 mb-4">
+            <User className="w-7 h-7 text-white" />
           </div>
-        </AnimatedSection>
+          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            About Me
+          </h2>
+        </div>
+
+        {/* Highlights */}
+        <div className="flex flex-wrap justify-center gap-3 mb-12">
+          {highlights.map((item, index) => (
+            <div
+              key={index}
+              className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-800 rounded-full bg-white dark:bg-gray-900"
+            >
+              <item.icon className={`w-4 h-4 ${item.color}`} />
+              <span className="text-sm text-gray-700 dark:text-gray-300">{item.text}</span>
+            </div>
+          ))}
+        </div>
+
+        {/* Content */}
+        <div className="space-y-6 text-gray-600 dark:text-gray-400 leading-relaxed">
+          <p>
+            Software engineering student with solid experience in full-stack development, backend engineering, and cloud-native systems. I design and build scalable applications using modern frameworks such as Spring Boot, Angular, and the MERN stack, with a strong focus on clean architecture, API design, authentication, and database modeling.
+          </p>
+          
+          <p>
+            Passionate about DevOps culture, cloud technologies, and AI-enhanced development workflows. I am driven to contribute to innovative, high-impact engineering projects and bring value through problem-solving, technical rigor, and continuous learning.
+          </p>
+          
+          <p>
+            With hands-on experience from internships at Marketing Confort and Amendis (Veolia Group), I've contributed to real-world enterprise applications, participated in Agile Scrum teams, and delivered production-ready solutions using microservices architecture, CI/CD pipelines, and modern cloud platforms.
+          </p>
+        </div>
+
+        {/* Fun fact */}
+        <div className="mt-12 p-6 border-2 border-dashed border-blue-200 dark:border-blue-900 rounded-2xl bg-blue-50/50 dark:bg-blue-950/20">
+          <div className="flex items-start gap-3">
+            <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-yellow-400 to-orange-500 flex items-center justify-center flex-shrink-0">
+              <Sparkles className="w-5 h-5 text-white" />
+            </div>
+            <div>
+              <p className="text-sm font-semibold text-gray-900 dark:text-white mb-1">Fun fact</p>
+              <p className="text-sm text-gray-600 dark:text-gray-400">
+                I love turning coffee into code and building things that make a difference.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   )

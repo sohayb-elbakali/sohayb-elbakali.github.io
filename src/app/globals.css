@@ -5,14 +5,14 @@
 /* stylelint-enable at-rule-no-unknown */
 
 :root {
-  --foreground-rgb: 0, 0, 0;
+  --foreground-rgb: 17, 24, 39;
   --background-rgb: 255, 255, 255;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --foreground-rgb: 255, 255, 255;
-    --background-rgb: 0, 0, 0;
+    --foreground-rgb: 243, 244, 246;
+    --background-rgb: 3, 7, 18;
   }
 }
 
@@ -20,19 +20,19 @@ html {
   scroll-behavior: smooth;
   overflow-x: hidden;
   width: 100%;
-  scroll-padding-top: 6.5rem;
+  scroll-padding-top: 5rem;
 }
 
 body {
-  /* Ensure body doesn't overflow */
   overflow-x: hidden;
   width: 100%;
   position: relative;
+  font-feature-settings: "kern" 1, "liga" 1;
+  text-rendering: optimizeLegibility;
 }
 
-/* Ensure in-page anchors don't hide under fixed header */
 :where(section[id]) {
-  scroll-margin-top: 6.5rem; /* ~104px: taller header + spacing */
+  scroll-margin-top: 5rem;
 }
 
 @layer base {

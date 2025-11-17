@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { useTheme } from './ThemeProvider'
+import { Sparkles, User, Zap, Boxes, Briefcase, GraduationCap, Award, Send } from 'lucide-react'
 
 const Navigation = () => {
   const { theme, toggleTheme, mounted } = useTheme()
@@ -11,14 +12,14 @@ const Navigation = () => {
   const navRef = useRef<HTMLElement | null>(null)
 
   const menuItems = [
-    { href: '#home', label: 'Home' },
-    { href: '#about', label: 'About' },
-    { href: '#skills', label: 'Skills' },
-    { href: '#projects', label: 'Projects' },
-    { href: '#experience', label: 'Experience' },
-    { href: '#education', label: 'Education' },
-    { href: '#certificates', label: 'Certificates' },
-    { href: '#contact', label: 'Contact' },
+    { href: '#home', label: 'Home', icon: Sparkles },
+    { href: '#about', label: 'About', icon: User },
+    { href: '#skills', label: 'Skills', icon: Zap },
+    { href: '#projects', label: 'Projects', icon: Boxes },
+    { href: '#experience', label: 'Experience', icon: Briefcase },
+    { href: '#education', label: 'Education', icon: GraduationCap },
+    { href: '#certificates', label: 'Certificates', icon: Award },
+    { href: '#contact', label: 'Contact', icon: Send },
   ]
 
   const headerHeight = useMemo(() => {
@@ -102,36 +103,43 @@ const Navigation = () => {
     <>
       <nav
         ref={navRef}
-        className="fixed top-0 w-full z-[90] bg-white dark:bg-gray-900 shadow-sm border-b border-gray-200 dark:border-gray-800"
+        className="fixed top-0 w-full z-[90] bg-white/80 dark:bg-gray-950/80 backdrop-blur-md border-b border-gray-200/50 dark:border-gray-800/50"
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-16">
+        <div className="max-w-6xl mx-auto px-6 lg:px-8">
+          <div className="flex items-center justify-between h-20">
             {/* Logo */}
             <button
               onClick={() => scrollWithOffset('home')}
-              className="text-xl sm:text-2xl font-bold text-gray-900 dark:text-white"
+              className="group flex items-center gap-2"
               aria-label="Go to home"
             >
-              Sohayb <span className="text-blue-600">EL Bakali</span>
+              <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-500 to-purple-600 flex items-center justify-center">
+                <Sparkles className="w-5 h-5 text-white" />
+              </div>
+              <span className="text-lg font-medium text-gray-900 dark:text-white">
+                Sohayb <span className="font-light text-gray-600 dark:text-gray-400">EL Bakali</span>
+              </span>
             </button>
 
             {/* Desktop Menu */}
-            <div className="hidden md:flex items-center gap-6">
+            <div className="hidden md:flex items-center gap-8">
               {menuItems.map((item) => {
                 const itemId = item.href.replace('#', '')
                 const isActive = activeId === itemId
+                const Icon = item.icon
                 return (
                   <Link
                     key={item.href}
                     href={item.href}
                     onClick={(e) => onLinkClick(e, item.href)}
-                    className={`text-sm transition-colors ${
+                    className={`group flex items-center gap-2 text-sm transition-colors ${
                       isActive
-                        ? 'text-blue-600 font-semibold'
-                        : 'text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white'
+                        ? 'text-blue-600 dark:text-blue-500 font-medium'
+                        : 'text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white'
                     }`}
                   >
-                    {item.label}
+                    <Icon className={`w-4 h-4 transition-transform group-hover:scale-110 ${isActive ? 'rotate-12' : ''}`} />
+                    <span>{item.label}</span>
                   </Link>
                 )
               })}
@@ -139,15 +147,15 @@ const Navigation = () => {
               {/* Theme Toggle */}
               <button
                 onClick={toggleTheme}
-                className="ml-2 w-9 h-9 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-black dark:hover:text-white transition-colors"
+                className="ml-2 w-10 h-10 rounded-full border border-gray-200 dark:border-gray-800 flex items-center justify-center text-gray-600 dark:text-gray-400 hover:text-gray-900 dark:hover:text-white hover:border-gray-300 dark:hover:border-gray-700 transition-all"
                 aria-label="Toggle theme"
               >
                 {theme === 'dark' ? (
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                   </svg>
                 ) : (
-                  <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
                   </svg>
                 )}
@@ -213,22 +221,24 @@ const Navigation = () => {
                 </button>
               </div>
 
-              <nav className="flex-1 overflow-y-auto p-4">
-                <div className="space-y-1">
+              <nav className="flex-1 overflow-y-auto p-6">
+                <div className="space-y-2">
                   {menuItems.map((item) => {
                     const isActive = activeId === item.href.replace('#', '')
+                    const Icon = item.icon
                     return (
                       <Link
                         key={item.href}
                         href={item.href}
                         onClick={(e) => onLinkClick(e, item.href)}
-                        className={`block px-4 py-3 rounded-lg transition-colors ${
+                        className={`flex items-center gap-3 px-4 py-3 rounded-xl border transition-all ${
                           isActive
-                            ? 'bg-blue-50 dark:bg-blue-900/20 text-blue-600 font-semibold'
-                            : 'text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-gray-800'
+                            ? 'bg-blue-50 dark:bg-blue-900/20 border-blue-200 dark:border-blue-800 text-blue-600 dark:text-blue-500 font-medium'
+                            : 'border-transparent text-gray-600 dark:text-gray-400 hover:bg-gray-50 dark:hover:bg-gray-800/50'
                         }`}
                       >
-                        {item.label}
+                        <Icon className="w-5 h-5" />
+                        <span>{item.label}</span>
                       </Link>
                     )
                   })}
