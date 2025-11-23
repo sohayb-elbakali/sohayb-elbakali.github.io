@@ -5,6 +5,31 @@ import { Boxes, Brain, Kanban, Car, ShoppingCart, MapPin, FileText, Sparkles, Za
 const ProjectsSection = () => {
   const projects = [
     {
+      title: "Vehicle Rental Platform",
+      subtitle: "Marketing Confort Internship",
+      description: [
+        "Contributed to the development of a modular vehicle rental platform using Spring Boot (microservices), Next.js, and React Native.",
+        "Implemented secure authentication flows, RBAC, and optimized high-traffic REST APIs.",
+        "Improved service modularity, domain organization, and microservice interoperability.",
+        "Participated in Agile Scrum, including sprint planning, code reviews, and delivery iterations."
+      ],
+      tech: ["Spring Boot", "Microservices", "Next.js", "React Native", "Keycloak"],
+      icon: Car,
+      color: "violet"
+    },
+    {
+      title: "Complaint Management System",
+      subtitle: "Amendis (Veolia) Internship",
+      description: [
+        "Developed a complete complaint management web platform using PHP/MySQL.",
+        "Implemented role-based access control (RBAC), dashboards, and workflow automation.",
+        "Designed secure backend modules and optimized database access layers."
+      ],
+      tech: ["PHP", "MySQL", "Bootstrap", "RBAC"],
+      icon: FileText,
+      color: "cyan"
+    },
+    {
       title: "TalentBrains",
       subtitle: "AI Talent Matching Platform",
       description: [
@@ -18,7 +43,7 @@ const ProjectsSection = () => {
     },
     {
       title: "Roxana Connect",
-      subtitle: "Internship Tracking & Community",
+      subtitle: "Internship Tracking & Community Platform",
       description: [
         "Implemented an internship tracking system with Kanban boards, activity logs, and project analytics.",
         "Added community features including posts, comments, notifications, and user interactions.",
@@ -29,19 +54,19 @@ const ProjectsSection = () => {
       color: "emerald"
     },
     {
-      title: "Driving License",
-      subtitle: "Community App",
+      title: "PermisConnect",
+      subtitle: "Driving School Management Platform",
       description: [
-        "Developed profiles, chat functionalities, and media sharing using Firebase backend services.",
-        "Integrated Firebase Auth, push notifications, and real-time updates.",
-        "Built a secure REST backend with Spring Boot and repository-pattern design."
+        "Full digital solution designed to modernize and automate the management of driving schools.",
+        "Provides an intuitive mobile application (Expo/React Native) and a powerful Spring Boot backend.",
+        "Helps students, instructors, and administrators manage courses, tests, payments, communication, and performance tracking."
       ],
-      tech: ["React Native", "Firebase", "Spring Boot", "Android"],
+      tech: ["React Native", "Expo", "Spring Boot", "PostgreSQL"],
       icon: Users,
       color: "rose"
     },
     {
-      title: "Transport MS",
+      title: "Transport Management System",
       subtitle: "Logistics Management",
       description: [
         "Developed CRUD modules using standalone Angular components and reactive forms.",
@@ -50,10 +75,10 @@ const ProjectsSection = () => {
       ],
       tech: ["Angular", "TypeScript", "Leaflet"],
       icon: MapPin,
-      color: "cyan"
+      color: "blue"
     },
     {
-      title: "E-Commerce",
+      title: "E-Commerce Platform",
       subtitle: "CI/CD Pipeline Demo",
       description: [
         "Built backend modules (orders, products, payments, users) with clean layered architecture.",
