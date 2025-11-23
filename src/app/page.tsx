@@ -6,6 +6,7 @@ import Navigation from '@/components/Navigation'
 import ScrollProgress from '@/components/ScrollProgress'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import FloatingIcons from '@/components/FloatingIcons'
+import PerformanceOptimizer from '@/components/PerformanceOptimizer'
 import HeroSection from '@/components/HeroSection'
 import AboutSection from '@/components/AboutSection'
 import SkillsSection from '@/components/SkillsSection'
@@ -19,6 +20,7 @@ import Footer from '@/components/Footer'
 export default function Home() {
   return (
     <ThemeProvider>
+      <PerformanceOptimizer />
       <main className="min-h-screen relative overflow-x-hidden w-full">
         <ScrollProgress />
         <AnimatedBackground />

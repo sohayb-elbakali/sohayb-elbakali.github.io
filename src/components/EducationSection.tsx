@@ -26,34 +26,31 @@ export default function EducationSection() {
   ]
 
   return (
-    <section id="education" className="py-32 px-6">
+    <section id="education" className="py-20 px-6">
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
         <motion.div 
-          className="text-center mb-16"
+          className="text-center mb-10"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
           <motion.div 
-            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 mb-4"
+            className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-green-500 to-emerald-600 mb-3"
             whileHover={{ scale: 1.1, rotate: 5 }}
             transition={{ type: "spring", stiffness: 400 }}
           >
-            <GraduationCap className="w-7 h-7 text-white" />
+            <GraduationCap className="w-6 h-6 text-white" />
           </motion.div>
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
             Education
           </h2>
-          <p className="text-gray-600 dark:text-gray-400">
-            Academic journey and qualifications
-          </p>
         </motion.div>
 
         {/* Education List */}
-        <div className="space-y-6">
+        <div className="space-y-3">
           {education.map((edu, index) => (
             <motion.div
               key={index}
@@ -64,70 +61,50 @@ export default function EducationSection() {
               transition={{ duration: 0.5, delay: index * 0.1 }}
             >
               <motion.div 
-                className="relative p-8 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm hover:border-green-300 dark:hover:border-green-700 transition-all overflow-hidden group"
-                whileHover={{ y: -4, boxShadow: "0 25px 50px rgba(34, 197, 94, 0.15)" }}
+                className="relative flex items-start gap-4 p-4 border border-gray-200/50 dark:border-gray-800/50 rounded-lg bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm hover:border-blue-300 dark:hover:border-blue-700 transition-all"
+                whileHover={{ x: 4, boxShadow: "0 4px 20px rgba(59, 130, 246, 0.1)" }}
                 transition={{ type: "spring", stiffness: 300 }}
               >
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 via-transparent to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                
-                {/* Decorative corner with glow */}
-                <motion.div 
-                  className={`absolute top-0 right-0 w-28 h-28 bg-gradient-to-br ${edu.gradient} opacity-10 rounded-bl-full blur-xl`}
-                  whileHover={{ scale: 1.3, opacity: 0.2 }}
-                  transition={{ duration: 0.3 }}
-                />
-                <motion.div 
-                  className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${edu.gradient} opacity-15 rounded-bl-full`}
-                  whileHover={{ scale: 1.2 }}
-                  transition={{ duration: 0.3 }}
-                />
+                {/* Left side - Icon */}
+                <div className={`flex-shrink-0 w-12 h-12 rounded-lg ${edu.iconBg} flex items-center justify-center`}>
+                  <GraduationCap className="w-6 h-6 text-white" />
+                </div>
 
-                {/* Icon with enhanced shadow */}
-                <motion.div 
-                  className={`absolute -left-3 top-8 w-14 h-14 rounded-xl ${edu.iconBg} flex items-center justify-center shadow-xl shadow-green-500/30`}
-                  whileHover={{ scale: 1.15, rotate: 5 }}
-                  transition={{ type: "spring", stiffness: 400 }}
-                >
-                  <BookOpen className="w-7 h-7 text-white" />
-                </motion.div>
-
-                <div className="pl-12">
-                  <div className="flex items-start justify-between gap-4 mb-4">
-                    <div className="flex-1">
-                      <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2">
-                        {edu.school}
-                      </h3>
-                      <p className="text-gray-700 dark:text-gray-300">
-                        {edu.degree}
-                      </p>
-                    </div>
-                    <span className={`inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full ${edu.status === 'Current'
-                      ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
-                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700'
-                      }`}>
-                      {edu.status === 'Current' && <Sparkles className="w-3 h-3" />}
-                      {edu.status}
-                    </span>
+                {/* Right side - Content */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-2 mb-1">
+                    <h3 className="text-base font-bold text-gray-900 dark:text-white">
+                      {edu.school}
+                    </h3>
+                    {edu.status === 'Current' && (
+                      <span className="flex-shrink-0 inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-bold rounded-full bg-green-500 text-white">
+                        <Sparkles className="w-2.5 h-2.5" />
+                        NOW
+                      </span>
+                    )}
                   </div>
+                  
+                  <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">
+                    {edu.degree}
+                  </p>
 
-                  <div className="flex flex-wrap gap-3 text-sm text-gray-600 dark:text-gray-400">
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                      <Calendar className="w-4 h-4 text-blue-600" />
+                  <div className="flex items-center gap-3 text-xs text-gray-500 dark:text-gray-500">
+                    <div className="flex items-center gap-1">
+                      <Calendar className="w-3 h-3" />
                       <span>{edu.period}</span>
                     </div>
-                    <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                      <MapPin className="w-4 h-4 text-sky-600" />
+                    <div className="flex items-center gap-1">
+                      <MapPin className="w-3 h-3" />
                       <span>{edu.location}</span>
                     </div>
                   </div>
                 </div>
 
-                {/* Bottom accent line */}
+                {/* Left border accent */}
                 <motion.div 
-                  className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${edu.gradient} rounded-b-2xl`}
-                  initial={{ scaleX: 0 }}
-                  whileInView={{ scaleX: 1 }}
+                  className={`absolute left-0 top-0 bottom-0 w-1 bg-gradient-to-b ${edu.gradient} rounded-l-lg`}
+                  initial={{ scaleY: 0 }}
+                  whileInView={{ scaleY: 1 }}
                   viewport={{ once: true }}
                   transition={{ duration: 0.6, delay: index * 0.1 + 0.3 }}
                 />

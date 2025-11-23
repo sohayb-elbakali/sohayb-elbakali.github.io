@@ -21,6 +21,8 @@ html {
   overflow-x: hidden;
   width: 100%;
   scroll-padding-top: 5rem;
+  /* Mobile performance optimizations */
+  -webkit-overflow-scrolling: touch;
 }
 
 body {
@@ -29,6 +31,9 @@ body {
   position: relative;
   font-feature-settings: "kern" 1, "liga" 1;
   text-rendering: optimizeLegibility;
+  /* Mobile performance */
+  -webkit-tap-highlight-color: transparent;
+  touch-action: pan-y;
 }
 
 :where(section[id]) {
@@ -60,6 +65,21 @@ body {
   
   .will-change-opacity {
     will-change: opacity;
+  }
+  
+  /* Mobile performance optimizations */
+  @media (max-width: 768px) {
+    * {
+      /* Reduce paint complexity on mobile */
+      transform: translateZ(0);
+      -webkit-transform: translateZ(0);
+    }
+    
+    /* Disable expensive animations on mobile */
+    .reduce-motion {
+      animation: none !important;
+      transition: none !important;
+    }
   }
   
   /* Header transition helper */
@@ -125,6 +145,31 @@ body {
   @media (prefers-reduced-motion: no-preference) {
     html {
       scroll-behavior: smooth;
+    }
+  }
+  
+  /* Mobile-specific optimizations */
+  .mobile-optimized {
+    /* Improve scrolling performance */
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: none;
+  }
+  
+  .mobile-optimized * {
+    /* Reduce repaints on mobile */
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+  }
+  
+  /* Reduce motion for accessibility and performance */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
     }
   }
 

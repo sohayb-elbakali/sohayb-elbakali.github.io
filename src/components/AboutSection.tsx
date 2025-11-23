@@ -32,39 +32,122 @@ const AboutSection = () => {
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-500/5 rounded-full blur-3xl -z-10" />
       <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-sky-500/5 rounded-full blur-3xl -z-10" />
 
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-medium mb-3">
-            <span className="relative flex h-1.5 w-1.5">
+      <div className="max-w-5xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-medium mb-4">
+            <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
-              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-blue-500"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
             </span>
             Open to work
           </div>
 
-          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-3">
+          <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
             About Me
           </h2>
-
-          <p className="text-sm md:text-base text-gray-600 dark:text-gray-400 max-w-2xl mx-auto mb-4">
-            Software engineering student with experience in full-stack development, backend engineering, and cloud-native systems. Building scalable applications with Spring Boot, Angular, and MERN stack.
-          </p>
-
-          <div className="flex flex-wrap justify-center gap-2">
-            {highlights.map((item, index) => (
-              <div
-                key={index}
-                className="inline-flex items-center gap-1.5 px-3 py-1 border border-gray-200 dark:border-gray-800 rounded-full bg-white dark:bg-gray-900/50 text-xs"
-              >
-                <item.icon className={`w-3.5 h-3.5 ${item.color}`} />
-                <span className="font-medium text-gray-700 dark:text-gray-300">{item.text}</span>
-              </div>
-            ))}
-          </div>
         </div>
 
+        {/* Main Content with Profile Picture */}
+        <div className="grid md:grid-cols-[300px,1fr] gap-8 items-start">
+          {/* Profile Picture */}
+          <div className="mx-auto md:mx-0">
+            <div className="relative group">
+              {/* Decorative rings */}
+              <div className="absolute -inset-4 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full opacity-20 blur-xl group-hover:opacity-30 transition-opacity duration-300"></div>
+              <div className="absolute -inset-2 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 rounded-full opacity-40 animate-spin-slow"></div>
+              
+              {/* Profile Image */}
+              <div className="relative w-64 h-64 rounded-full overflow-hidden border-4 border-white dark:border-gray-800 shadow-2xl">
+                <img
+                  src="/profile-placeholder.png"
+                  alt="Sohayb El Bakali"
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
+              {/* Status Badge */}
+              <div className="absolute bottom-4 right-4 px-3 py-1.5 bg-green-500 text-white text-xs font-bold rounded-full shadow-lg flex items-center gap-1.5">
+                <span className="relative flex h-2 w-2">
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-2 w-2 bg-white"></span>
+                </span>
+                Available
+              </div>
+            </div>
+          </div>
+
+          {/* Description */}
+          <div className="space-y-6">
+            <div className="p-6 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-xl">
+              <div className="flex items-center gap-2 mb-4">
+                <User className="w-5 h-5 text-blue-600" />
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">Who I Am</h3>
+              </div>
+              <p className="text-sm leading-relaxed text-gray-700 dark:text-gray-300 mb-4">
+                I'm a passionate <span className="font-semibold text-blue-600 dark:text-blue-400">Software Engineering student</span> at the School of Information Sciences (ESI) in Rabat, specializing in <span className="font-semibold">Information Systems and Digital Transformation</span>. With hands-on experience in building enterprise-grade applications, I thrive on solving complex problems and creating innovative solutions.
+              </p>
+              <p className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+                My journey spans <span className="font-semibold text-purple-600 dark:text-purple-400">full-stack development</span>, <span className="font-semibold text-green-600 dark:text-green-400">cloud-native architectures</span>, and <span className="font-semibold text-orange-600 dark:text-orange-400">AI-powered systems</span>. I've worked with companies like Veolia and Marketing Confort, delivering scalable microservices, mobile applications, and intelligent platforms that make a real impact.
+              </p>
+            </div>
+
+            <div className="p-6 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-xl">
+              <div className="flex items-center gap-2 mb-4">
+                <Rocket className="w-5 h-5 text-purple-600" />
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">What I Do</h3>
+              </div>
+              <div className="grid sm:grid-cols-2 gap-3">
+                {highlights.map((item, index) => (
+                  <div
+                    key={index}
+                    className="flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/50 hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
+                  >
+                    <item.icon className={`w-4 h-4 ${item.color}`} />
+                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{item.text}</span>
+                  </div>
+                ))}
+                <div className="flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/50">
+                  <Cpu className="w-4 h-4 text-indigo-600" />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">AI/ML integration</span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/50">
+                  <GitBranch className="w-4 h-4 text-teal-600" />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">DevOps & CI/CD</span>
+                </div>
+                <div className="flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-gray-800 rounded-lg bg-gray-50 dark:bg-gray-900/50">
+                  <Terminal className="w-4 h-4 text-cyan-600" />
+                  <span className="text-sm font-medium text-gray-700 dark:text-gray-300">Microservices</span>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-6 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-950/20 dark:to-purple-950/20 backdrop-blur-sm shadow-xl">
+              <div className="flex items-center gap-2 mb-3">
+                <Zap className="w-5 h-5 text-yellow-600" />
+                <h3 className="text-lg font-bold text-gray-900 dark:text-white">Current Focus</h3>
+              </div>
+              <p className="text-sm leading-relaxed text-gray-700 dark:text-gray-300">
+                Currently working on <span className="font-semibold text-blue-600 dark:text-blue-400">TalentBrains</span>, an AI-powered talent matching platform using vector embeddings and machine learning. I'm also exploring advanced cloud architectures on AWS and building production-ready applications with modern tech stacks.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
+
+      <style jsx>{`
+        @keyframes spin-slow {
+          from {
+            transform: rotate(0deg);
+          }
+          to {
+            transform: rotate(360deg);
+          }
+        }
+        .animate-spin-slow {
+          animation: spin-slow 8s linear infinite;
+        }
+      `}</style>
     </section>
   )
 }
