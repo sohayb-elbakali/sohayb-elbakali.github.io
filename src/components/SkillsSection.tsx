@@ -1,15 +1,16 @@
 'use client'
 
-import { 
-  Code2, 
-  Palette, 
-  Zap, 
-  Smartphone, 
-  Database, 
-  Cloud, 
-  FlaskConical, 
+import {
+  Code2,
+  Palette,
+  Zap,
+  Smartphone,
+  Database,
+  Cloud,
+  FlaskConical,
   Wrench,
-  Coffee
+  Coffee,
+  Brain
 } from 'lucide-react'
 
 const SkillsSection = () => {
@@ -41,7 +42,7 @@ const SkillsSection = () => {
         { name: 'Next.js', level: 85 },
         { name: 'Angular', level: 80 },
         { name: 'Tailwind CSS', level: 90 },
-        { name: 'Redux', level: 75 }
+        { name: 'SCSS', level: 85 }
       ]
     },
     {
@@ -54,8 +55,8 @@ const SkillsSection = () => {
       skills: [
         { name: 'Spring Boot', level: 90 },
         { name: 'Node.js', level: 85 },
-        { name: 'Express', level: 85 },
-        { name: 'Laravel', level: 70 },
+        { name: 'Django', level: 75 },
+        { name: 'Microservices', level: 80 },
         { name: 'FastAPI', level: 75 }
       ]
     },
@@ -105,17 +106,19 @@ const SkillsSection = () => {
       ]
     },
     {
-      title: 'Testing',
-      icon: FlaskConical,
+      title: 'AI & Data',
+      icon: Brain,
       color: 'pink',
       bgColor: 'bg-pink-50 dark:bg-pink-950/20',
       borderColor: 'border-pink-200 dark:border-pink-900',
       iconColor: 'text-pink-600 dark:text-pink-400',
       skills: [
-        { name: 'JUnit', level: 85 },
-        { name: 'Jest', level: 80 },
-        { name: 'Postman', level: 90 },
-        { name: 'Selenium', level: 70 }
+        { name: 'Vector Embeddings', level: 80 },
+        { name: 'Python AI Stack', level: 85 },
+        { name: 'PyTorch', level: 75 },
+        { name: 'TensorFlow', level: 70 },
+        { name: 'ETL Pipelines', level: 75 },
+        { name: 'Power BI', level: 70 }
       ]
     },
     {
@@ -127,17 +130,17 @@ const SkillsSection = () => {
       iconColor: 'text-teal-600 dark:text-teal-400',
       skills: [
         { name: 'Jira', level: 85 },
-        { name: 'Trello', level: 80 },
-        { name: 'Notion', level: 85 },
-        { name: 'Figma', level: 75 }
+        { name: 'Postman', level: 90 },
+        { name: 'Figma', level: 75 },
+        { name: 'Swagger/OpenAPI', level: 80 }
       ]
     }
   ]
 
   return (
-    <section id="skills" className="py-24 px-6 bg-gradient-to-b from-white via-gray-50 to-white dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
+    <section id="skills" className="py-32 px-6 bg-gradient-to-b from-white via-gray-50 to-white dark:from-gray-950 dark:via-gray-900 dark:to-gray-950">
       <div className="max-w-6xl mx-auto">
-        
+
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-yellow-400 via-orange-500 to-red-500 mb-4 shadow-lg">
@@ -163,7 +166,7 @@ const SkillsSection = () => {
                 {/* Decorative elements */}
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-white dark:bg-gray-800 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500" />
                 <div className="absolute -bottom-10 -left-10 w-32 h-32 bg-white dark:bg-gray-800 rounded-full opacity-30 group-hover:scale-150 transition-transform duration-500" />
-                
+
                 <div className="relative p-6">
                   {/* Icon Header */}
                   <div className="flex items-center gap-3 mb-6">
@@ -189,16 +192,15 @@ const SkillsSection = () => {
                         </div>
                         <div className="h-2 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
                           <div
-                            className={`h-full bg-gradient-to-r ${
-                              category.color === 'blue' ? 'from-blue-400 to-blue-600' :
+                            className={`h-full bg-gradient-to-r ${category.color === 'blue' ? 'from-blue-400 to-blue-600' :
                               category.color === 'purple' ? 'from-purple-400 to-purple-600' :
-                              category.color === 'green' ? 'from-green-400 to-green-600' :
-                              category.color === 'orange' ? 'from-orange-400 to-orange-600' :
-                              category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
-                              category.color === 'cyan' ? 'from-cyan-400 to-cyan-600' :
-                              category.color === 'pink' ? 'from-pink-400 to-pink-600' :
-                              'from-teal-400 to-teal-600'
-                            } rounded-full transition-all duration-1000 ease-out group-hover/skill:shadow-lg`}
+                                category.color === 'green' ? 'from-green-400 to-green-600' :
+                                  category.color === 'orange' ? 'from-orange-400 to-orange-600' :
+                                    category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
+                                      category.color === 'cyan' ? 'from-cyan-400 to-cyan-600' :
+                                        category.color === 'pink' ? 'from-pink-400 to-pink-600' :
+                                          'from-teal-400 to-teal-600'
+                              } rounded-full transition-all duration-1000 ease-out group-hover/skill:shadow-lg`}
                             style={{
                               width: `${skill.level}%`,
                               animation: `growWidth 1s ease-out ${index * 0.1}s both`
@@ -211,16 +213,15 @@ const SkillsSection = () => {
                 </div>
 
                 {/* Bottom accent */}
-                <div className={`h-1 bg-gradient-to-r ${
-                  category.color === 'blue' ? 'from-blue-400 to-blue-600' :
+                <div className={`h-1 bg-gradient-to-r ${category.color === 'blue' ? 'from-blue-400 to-blue-600' :
                   category.color === 'purple' ? 'from-purple-400 to-purple-600' :
-                  category.color === 'green' ? 'from-green-400 to-green-600' :
-                  category.color === 'orange' ? 'from-orange-400 to-orange-600' :
-                  category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
-                  category.color === 'cyan' ? 'from-cyan-400 to-cyan-600' :
-                  category.color === 'pink' ? 'from-pink-400 to-pink-600' :
-                  'from-teal-400 to-teal-600'
-                }`} />
+                    category.color === 'green' ? 'from-green-400 to-green-600' :
+                      category.color === 'orange' ? 'from-orange-400 to-orange-600' :
+                        category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
+                          category.color === 'cyan' ? 'from-cyan-400 to-cyan-600' :
+                            category.color === 'pink' ? 'from-pink-400 to-pink-600' :
+                              'from-teal-400 to-teal-600'
+                  }`} />
               </div>
             )
           })}

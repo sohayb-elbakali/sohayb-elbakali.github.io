@@ -25,9 +25,9 @@ export default function EducationSection() {
   ]
 
   return (
-    <section id="education" className="py-24 px-6">
+    <section id="education" className="py-32 px-6">
       <div className="max-w-4xl mx-auto">
-        
+
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 mb-4">
@@ -51,7 +51,7 @@ export default function EducationSection() {
               <div className="relative p-8 border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-all">
                 {/* Decorative corner */}
                 <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${edu.gradient} opacity-10 rounded-bl-full`} />
-                
+
                 {/* Icon */}
                 <div className={`absolute -left-3 top-8 w-12 h-12 rounded-xl ${edu.iconBg} flex items-center justify-center shadow-lg`}>
                   <BookOpen className="w-6 h-6 text-white" />
@@ -67,11 +67,10 @@ export default function EducationSection() {
                         {edu.degree}
                       </p>
                     </div>
-                    <span className={`inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full ${
-                      edu.status === 'Current'
+                    <span className={`inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full ${edu.status === 'Current'
                         ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
                         : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700'
-                    }`}>
+                      }`}>
                       {edu.status === 'Current' && <Sparkles className="w-3 h-3" />}
                       {edu.status}
                     </span>

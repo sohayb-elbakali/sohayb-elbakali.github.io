@@ -20,44 +20,50 @@ const AnimatedBackground = () => {
 
   return (
     <div className="fixed inset-0 -z-50 overflow-hidden w-full h-full">
-      {/* Clean gradient background */}
-      <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-blue-50 via-white to-indigo-50 dark:from-gray-900 dark:via-gray-950 dark:to-indigo-950"></div>
-      
+      {/* Rich gradient background */}
+      <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-indigo-50 via-white to-blue-50 dark:from-gray-950 dark:via-slate-900 dark:to-indigo-950"></div>
+
+      {/* Noise texture overlay */}
+      <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
+        style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}>
+      </div>
+
       {/* Subtle animated mesh */}
-      <motion.div 
-        className="absolute inset-0 w-full h-full opacity-30"
+      <motion.div
+        className="absolute inset-0 w-full h-full opacity-40 dark:opacity-20"
         style={{
           background: `
-            radial-gradient(ellipse at 20% 30%, rgba(59, 130, 246, 0.08) 0%, transparent 50%),
-            radial-gradient(ellipse at 80% 70%, rgba(139, 92, 246, 0.08) 0%, transparent 50%)
+            radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
+            radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%)
           `,
         }}
         animate={{
-          scale: [1, 1.05, 1],
+          scale: [1, 1.1, 1],
+          opacity: [0.3, 0.5, 0.3],
         }}
         transition={{
-          duration: 15,
+          duration: 10,
           repeat: Infinity,
           ease: "easeInOut",
         }}
       />
-      
+
       {/* Animated programming icons/symbols */}
       {programmingIcons.map((item, index) => (
         <motion.div
           key={index}
-          className={`absolute text-4xl font-mono font-bold ${item.color}`}
+          className={`absolute text-4xl font-mono font-bold ${item.color} blur-[1px]`}
           style={{
             left: `${item.x}%`,
             top: `${item.y}%`,
           }}
           animate={{
-            y: [0, -30, 0],
-            opacity: [0.3, 0.6, 0.3],
-            rotate: [0, 10, 0],
+            y: [0, -40, 0],
+            opacity: [0.2, 0.5, 0.2],
+            rotate: [0, 15, 0],
           }}
           transition={{
-            duration: 8 + Math.random() * 4,
+            duration: 10 + Math.random() * 5,
             repeat: Infinity,
             ease: "easeInOut",
             delay: item.delay,
@@ -66,13 +72,14 @@ const AnimatedBackground = () => {
           {item.icon}
         </motion.div>
       ))}
-      
-      {/* Light floating gradient orbs - reduced blur, optimized for mobile */}
-      <motion.div 
-        className="absolute top-1/4 left-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-gradient-to-br from-blue-200/10 to-indigo-200/10 dark:from-blue-600/5 dark:to-indigo-600/5 rounded-full blur-xl"
+
+      {/* Vibrant floating gradient orbs */}
+      <motion.div
+        className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-400/20 dark:bg-blue-600/10 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
         animate={{
-          x: [0, 40, 0],
-          y: [0, -20, 0],
+          x: [-100, 100, -100],
+          y: [-50, 50, -50],
+          scale: [1, 1.2, 1],
         }}
         transition={{
           duration: 20,
@@ -80,30 +87,30 @@ const AnimatedBackground = () => {
           ease: "easeInOut",
         }}
       />
-      
-      <motion.div 
-        className="absolute bottom-1/4 right-1/4 w-64 h-64 sm:w-96 sm:h-96 bg-gradient-to-br from-purple-200/10 to-indigo-200/10 dark:from-purple-600/5 dark:to-indigo-600/5 rounded-full blur-xl"
+
+      <motion.div
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-400/20 dark:bg-purple-600/10 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
         animate={{
-          x: [0, -40, 0],
-          y: [0, 20, 0],
+          x: [100, -100, 100],
+          y: [50, -50, 50],
+          scale: [1.2, 1, 1.2],
         }}
         transition={{
           duration: 25,
           repeat: Infinity,
           ease: "easeInOut",
-          delay: 2,
         }}
       />
-      
-      {/* Subtle grid overlay - better mobile coverage */}
-      <div 
-        className="absolute inset-0 w-full h-full opacity-[0.015] dark:opacity-[0.03]"
+
+      {/* Subtle grid overlay */}
+      <div
+        className="absolute inset-0 w-full h-full opacity-[0.02] dark:opacity-[0.04]"
         style={{
           backgroundImage: `
-            linear-gradient(rgba(99, 102, 241, 0.1) 1px, transparent 1px),
-            linear-gradient(90deg, rgba(99, 102, 241, 0.1) 1px, transparent 1px)
+            linear-gradient(rgba(99, 102, 241, 0.3) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(99, 102, 241, 0.3) 1px, transparent 1px)
           `,
-          backgroundSize: '40px 40px',
+          backgroundSize: '50px 50px',
         }}
       />
     </div>

@@ -6,7 +6,7 @@ export default function CertificatesSection() {
   const certificates = [
     {
       title: "AWS Cloud Technical Essentials",
-      issuer: "Amazon Web Services (AWS)",
+      issuer: "Coursera",
       date: "Mar 2025",
       id: "EAI9ARS6F0X4",
       icon: Cloud,
@@ -14,7 +14,7 @@ export default function CertificatesSection() {
       iconBg: "bg-gradient-to-br from-orange-500 to-red-500"
     },
     {
-      title: "FullStack Web Development: Node | Express | MongoDB",
+      title: "React & Node.js Full-Stack Development",
       issuer: "Udemy",
       date: "Nov 2024",
       id: "UC-a4c25699-b118-4f7e-a08c-af48ad223a0e",
@@ -43,9 +43,9 @@ export default function CertificatesSection() {
   ]
 
   return (
-    <section id="certificates" className="py-24 px-6 bg-gray-50 dark:bg-gray-900/50">
+    <section id="certificates" className="py-32 px-6 bg-gray-50 dark:bg-gray-900/50">
       <div className="max-w-4xl mx-auto">
-        
+
         {/* Header */}
         <div className="text-center mb-16">
           <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-yellow-500 to-orange-600 mb-4">
@@ -70,7 +70,7 @@ export default function CertificatesSection() {
               >
                 {/* Decorative corner */}
                 <div className={`absolute top-0 right-0 w-20 h-20 bg-gradient-to-br ${cert.gradient} opacity-10 rounded-bl-full`} />
-                
+
                 {/* Icon badge */}
                 <div className={`inline-flex items-center justify-center w-10 h-10 rounded-xl ${cert.iconBg} mb-4`}>
                   <Icon className="w-5 h-5 text-white" />
@@ -79,18 +79,18 @@ export default function CertificatesSection() {
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-2 pr-8">
                   {cert.title}
                 </h3>
-                
+
                 <div className="flex items-center gap-2 mb-3">
                   <BadgeCheck className="w-4 h-4 text-blue-600" />
                   <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
                     {cert.issuer}
                   </p>
                 </div>
-                
+
                 <p className="text-sm text-gray-500 dark:text-gray-500 mb-3">
                   Issued {cert.date}
                 </p>
-                
+
                 <div className="p-2 bg-gray-100 dark:bg-gray-800 rounded-lg">
                   <p className="text-xs text-gray-600 dark:text-gray-400 font-mono break-all">
                     {cert.id}

@@ -1,81 +1,106 @@
 'use client'
 
-import { Sparkles, Mail, Phone, Github, Linkedin, ArrowRight } from 'lucide-react'
+import { Sparkles, Mail, Phone, Github, Linkedin, ArrowRight, Command, Terminal, Cpu } from 'lucide-react'
 
 const HeroSection = () => {
   return (
-    <section id="home" className="min-h-screen flex items-center justify-center pt-24 pb-16 px-6">
-      <div className="max-w-4xl mx-auto text-center space-y-12">
-        
-        {/* Badge */}
-        <div className="inline-flex items-center gap-2 px-4 py-2 border border-gray-200 dark:border-gray-800 rounded-full">
-          <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse" />
-          <span className="text-sm text-gray-600 dark:text-gray-400">Available for work</span>
+    <section id="home" className="min-h-screen flex items-center justify-center pt-32 pb-16 px-6 relative overflow-hidden">
+
+      {/* Floating Background Keys */}
+      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+        {/* Key 1: Command */}
+        <div className="absolute top-1/4 left-10 md:left-1/4 animate-float-slow opacity-20 dark:opacity-10">
+          <div className="w-16 h-16 rounded-2xl bg-white dark:bg-gray-800 border-b-4 border-gray-200 dark:border-gray-700 flex items-center justify-center transform -rotate-12">
+            <Command className="w-8 h-8 text-gray-400" />
+          </div>
+        </div>
+
+        {/* Key 2: Shift */}
+        <div className="absolute bottom-1/4 right-10 md:right-1/4 animate-float-medium opacity-20 dark:opacity-10">
+          <div className="w-20 h-16 rounded-2xl bg-white dark:bg-gray-800 border-b-4 border-gray-200 dark:border-gray-700 flex items-center justify-center transform rotate-6">
+            <span className="font-mono text-xl font-bold text-gray-400">⇧</span>
+          </div>
+        </div>
+
+        {/* Key 3: Code */}
+        <div className="absolute top-1/3 right-20 animate-float-fast opacity-20 dark:opacity-10">
+          <div className="w-14 h-14 rounded-2xl bg-white dark:bg-gray-800 border-b-4 border-gray-200 dark:border-gray-700 flex items-center justify-center transform -rotate-6">
+            <span className="font-mono text-lg font-bold text-gray-400">{'</>'}</span>
+          </div>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto text-center space-y-12 relative z-10">
+
+        {/* Status Badge */}
+        <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/50 dark:bg-gray-900/50 backdrop-blur-sm border border-gray-200 dark:border-gray-800 shadow-sm">
+          <span className="relative flex h-2 w-2">
+            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75"></span>
+            <span className="relative inline-flex rounded-full h-2 w-2 bg-green-500"></span>
+          </span>
+          <span className="text-sm font-medium text-gray-600 dark:text-gray-300">System Online & Available</span>
         </div>
 
         {/* Main Content */}
-        <div className="space-y-6">
+        <div className="space-y-8 relative">
+          {/* Glow effect behind text */}
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-500/20 dark:bg-blue-500/10 blur-[100px] -z-10 rounded-full" />
+
           <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white tracking-tight">
-            Hi, I'm <span className="text-blue-600">Sohayb</span>
+            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 animate-gradient-x">Sohayb</span>
           </h1>
-          
-          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-light max-w-2xl mx-auto">
-            Software Engineering Student crafting digital experiences with code
+
+          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-light max-w-2xl mx-auto leading-relaxed">
+            Software Engineering Student crafting digital experiences with <span className="font-mono text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-0.5 rounded">code</span>
           </p>
 
-          <div className="flex items-center justify-center gap-2 text-sm text-gray-500 dark:text-gray-500">
-            <Sparkles className="w-4 h-4" />
-            <span>DevOps • Spring Boot • MERN Stack</span>
+          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
+            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800">
+              <Terminal className="w-4 h-4 text-blue-500" />
+              <span>DevOps</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800">
+              <Cpu className="w-4 h-4 text-purple-500" />
+              <span>Spring Boot</span>
+            </div>
+            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800">
+              <Sparkles className="w-4 h-4 text-yellow-500" />
+              <span>MERN Stack</span>
+            </div>
           </div>
         </div>
 
         {/* Social Links */}
         <div className="flex flex-wrap justify-center gap-3">
-          <a
-            href="mailto:sohaybelbakali@gmail.com"
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-800 rounded-xl hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
-          >
-            <Mail className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-            <span className="text-sm text-gray-700 dark:text-gray-300">Email</span>
-          </a>
-          
-          <a
-            href="tel:+212638742555"
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-800 rounded-xl hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
-          >
-            <Phone className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-            <span className="text-sm text-gray-700 dark:text-gray-300">Phone</span>
-          </a>
-          
-          <a
-            href="https://github.com/sohayb-elbakali"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-800 rounded-xl hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
-          >
-            <Github className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-            <span className="text-sm text-gray-700 dark:text-gray-300">GitHub</span>
-          </a>
-          
-          <a
-            href="https://linkedin.com/in/sohayb-el-bakali"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 px-4 py-2.5 border border-gray-200 dark:border-gray-800 rounded-xl hover:border-gray-300 dark:hover:border-gray-700 transition-colors"
-          >
-            <Linkedin className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-            <span className="text-sm text-gray-700 dark:text-gray-300">LinkedIn</span>
-          </a>
+          {[
+            { icon: Mail, label: 'Email', href: 'mailto:sohaybelbakali@gmail.com' },
+            { icon: Phone, label: 'Phone', href: 'tel:+212638742555' },
+            { icon: Github, label: 'GitHub', href: 'https://github.com/sohayb-elbakali' },
+            { icon: Linkedin, label: 'LinkedIn', href: 'https://linkedin.com/in/sohayb-el-bakali' }
+          ].map((item, index) => (
+            <a
+              key={index}
+              href={item.href}
+              target={item.href.startsWith('http') ? '_blank' : undefined}
+              rel={item.href.startsWith('http') ? 'noopener noreferrer' : undefined}
+              className="group flex items-center gap-2 px-5 py-3 bg-white dark:bg-gray-900 border-b-4 border-gray-200 dark:border-gray-800 rounded-xl hover:-translate-y-1 active:translate-y-0 active:border-b-0 transition-all duration-200"
+            >
+              <item.icon className="w-4 h-4 text-gray-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors" />
+              <span className="text-sm font-medium text-gray-700 dark:text-gray-300">{item.label}</span>
+            </a>
+          ))}
         </div>
 
         {/* CTA */}
-        <div className="pt-4">
+        <div className="pt-8">
           <a
             href="#contact"
-            className="inline-flex items-center gap-2 px-8 py-4 bg-gray-900 dark:bg-white text-white dark:text-gray-900 rounded-xl font-medium hover:bg-gray-800 dark:hover:bg-gray-100 transition-colors"
+            className="group inline-flex items-center gap-3 px-8 py-4 bg-gradient-to-r from-gray-900 to-gray-800 dark:from-white dark:to-gray-100 text-white dark:text-gray-900 rounded-2xl font-medium hover:shadow-xl hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-1"
           >
-            <span>Let's talk</span>
-            <ArrowRight className="w-4 h-4" />
+            <span className="font-bold">Let's talk</span>
+            <div className="flex items-center justify-center w-6 h-6 rounded bg-white/20 dark:bg-black/10 text-xs font-mono group-hover:rotate-90 transition-transform duration-300">
+              ↵
+            </div>
           </a>
         </div>
       </div>
