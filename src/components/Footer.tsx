@@ -7,11 +7,11 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
-      <div className="max-w-6xl mx-auto px-6 py-12">
-        
+      <div className="max-w-6xl mx-auto px-6 py-12 pb-24 md:pb-12">
+
         {/* Simple centered content */}
         <div className="text-center space-y-6">
-          
+
           {/* Quirky icons */}
           <div className="flex items-center justify-center gap-4 text-gray-400 dark:text-gray-600">
             <Terminal className="w-5 h-5" />

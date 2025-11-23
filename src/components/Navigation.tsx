@@ -69,7 +69,7 @@ const Navigation = () => {
   return (
     <>
       {/* Floating Dock Container */}
-      <div className={`fixed top-6 left-1/2 -translate-x-1/2 z-[90] transition-all duration-300 ${isScrolled ? 'scale-90' : 'scale-100'
+      <div className={`fixed md:top-6 bottom-6 left-1/2 -translate-x-1/2 z-[90] transition-all duration-300 ${isScrolled ? 'scale-90' : 'scale-100'
         }`}>
         <div className="flex items-center gap-2 p-2 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-xl border border-gray-200/50 dark:border-gray-800/50 shadow-2xl shadow-blue-500/5 ring-1 ring-black/5">
 

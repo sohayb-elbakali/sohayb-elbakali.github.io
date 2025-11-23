@@ -28,9 +28,9 @@ const AnimatedBackground = () => {
         style={{ backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E")` }}>
       </div>
 
-      {/* Subtle animated mesh */}
+      {/* Subtle animated mesh - Desktop only */}
       <motion.div
-        className="absolute inset-0 w-full h-full opacity-40 dark:opacity-20"
+        className="hidden md:block absolute inset-0 w-full h-full opacity-40 dark:opacity-20"
         style={{
           background: `
             radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
@@ -48,11 +48,11 @@ const AnimatedBackground = () => {
         }}
       />
 
-      {/* Animated programming icons/symbols */}
+      {/* Animated programming icons/symbols - Desktop only */}
       {programmingIcons.map((item, index) => (
         <motion.div
           key={index}
-          className={`absolute text-4xl font-mono font-bold ${item.color} blur-[1px]`}
+          className={`hidden md:block absolute text-4xl font-mono font-bold ${item.color} blur-[1px]`}
           style={{
             left: `${item.x}%`,
             top: `${item.y}%`,

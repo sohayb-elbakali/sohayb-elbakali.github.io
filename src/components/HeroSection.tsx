@@ -6,17 +6,17 @@ const HeroSection = () => {
   return (
     <section id="home" className="min-h-screen flex items-center justify-center pt-32 pb-16 px-6 relative overflow-hidden">
 
-      {/* Floating Background Keys */}
-      <div className="absolute inset-0 pointer-events-none select-none overflow-hidden">
+      {/* Floating Background Keys - Desktop Only */}
+      <div className="hidden md:block absolute inset-0 pointer-events-none select-none overflow-hidden">
         {/* Key 1: Command */}
-        <div className="absolute top-1/4 left-10 md:left-1/4 animate-float-slow opacity-20 dark:opacity-10">
+        <div className="absolute top-1/4 left-1/4 animate-float-slow opacity-20 dark:opacity-10">
           <div className="w-16 h-16 rounded-2xl bg-white dark:bg-gray-800 border-b-4 border-gray-200 dark:border-gray-700 flex items-center justify-center transform -rotate-12">
             <Command className="w-8 h-8 text-gray-400" />
           </div>
         </div>
 
         {/* Key 2: Shift */}
-        <div className="absolute bottom-1/4 right-10 md:right-1/4 animate-float-medium opacity-20 dark:opacity-10">
+        <div className="absolute bottom-1/4 right-1/4 animate-float-medium opacity-20 dark:opacity-10">
           <div className="w-20 h-16 rounded-2xl bg-white dark:bg-gray-800 border-b-4 border-gray-200 dark:border-gray-700 flex items-center justify-center transform rotate-6">
             <span className="font-mono text-xl font-bold text-gray-400">⇧</span>
           </div>
