@@ -22,7 +22,7 @@ const AboutSection = () => {
 
   const highlights = [
     { icon: Rocket, text: 'Full-stack development', color: 'text-blue-600' },
-    { icon: Target, text: 'Cloud-native systems', color: 'text-purple-600' },
+    { icon: Target, text: 'Cloud-native systems', color: 'text-sky-600' },
     { icon: Heart, text: 'Clean architecture', color: 'text-pink-600' }
   ]
 
@@ -30,7 +30,7 @@ const AboutSection = () => {
     <section id="about" className="min-h-screen flex items-center py-32 px-6 relative overflow-hidden">
       {/* Background Elements */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-500/5 rounded-full blur-3xl -z-10" />
-      <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-purple-500/5 rounded-full blur-3xl -z-10" />
+      <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-sky-500/5 rounded-full blur-3xl -z-10" />
 
       <div className="max-w-6xl mx-auto">
 
@@ -48,7 +48,7 @@ const AboutSection = () => {
 
               <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white leading-tight">
                 Building digital <br />
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-cyan-600">
                   experiences that matter
                 </span>
               </h2>
@@ -120,9 +120,9 @@ const AboutSection = () => {
                     </div>
                     <div className="text-2xl font-bold text-gray-900 dark:text-white">100%</div>
                   </div>
-                  <div className="p-4 rounded-xl bg-purple-50 dark:bg-purple-900/10 border border-purple-100 dark:border-purple-900/30">
+                  <div className="p-4 rounded-xl bg-sky-50 dark:bg-sky-900/10 border border-sky-100 dark:border-sky-900/30">
                     <div className="flex items-center gap-3 mb-2">
-                      <div className="p-2 rounded-lg bg-purple-100 dark:bg-purple-900/30 text-purple-600">
+                      <div className="p-2 rounded-lg bg-sky-100 dark:bg-sky-900/30 text-sky-600">
                         <Coffee className="w-4 h-4" />
                       </div>
                       <span className="text-sm font-medium text-gray-600 dark:text-gray-400">Caffeine</span>

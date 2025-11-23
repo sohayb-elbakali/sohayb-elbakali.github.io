@@ -19,8 +19,8 @@ export default function EducationSection() {
       period: "2021 – 2023",
       location: "Tangier, Morocco",
       status: "Completed",
-      gradient: "from-purple-500 to-pink-500",
-      iconBg: "bg-gradient-to-br from-purple-500 to-pink-500"
+      gradient: "from-blue-500 to-sky-500",
+      iconBg: "bg-gradient-to-br from-blue-500 to-sky-500"
     }
   ]
 
@@ -68,8 +68,8 @@ export default function EducationSection() {
                       </p>
                     </div>
                     <span className={`inline-flex items-center gap-1 px-3 py-1 text-xs font-medium rounded-full ${edu.status === 'Current'
-                        ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
-                        : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700'
+                      ? 'bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800'
+                      : 'bg-gray-100 dark:bg-gray-800 text-gray-600 dark:text-gray-400 border border-gray-200 dark:border-gray-700'
                       }`}>
                       {edu.status === 'Current' && <Sparkles className="w-3 h-3" />}
                       {edu.status}
@@ -82,7 +82,7 @@ export default function EducationSection() {
                       <span>{edu.period}</span>
                     </div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                      <MapPin className="w-4 h-4 text-purple-600" />
+                      <MapPin className="w-4 h-4 text-sky-600" />
                       <span>{edu.location}</span>
                     </div>
                   </div>

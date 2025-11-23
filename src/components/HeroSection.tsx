@@ -1,6 +1,6 @@
 'use client'
 
-import { Sparkles, Mail, Phone, Github, Linkedin, ArrowRight, Command, Terminal, Cpu } from 'lucide-react'
+import { Sparkles, Mail, Phone, Github, Linkedin, ArrowRight, Command, Terminal, Cpu, Code2 } from 'lucide-react'
 
 const HeroSection = () => {
   return (
@@ -59,27 +59,34 @@ const HeroSection = () => {
           {/* Glow effect behind text */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-500/20 dark:bg-blue-500/10 blur-[100px] -z-10 rounded-full" />
 
-          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white tracking-tight">
-            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-indigo-600 animate-gradient-x">Sohayb</span>
+          <h1 className="text-5xl md:text-7xl font-bold text-gray-900 dark:text-white mb-6 tracking-tight">
+            Hi, I'm <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-sky-600 to-indigo-600 animate-gradient-x">Sohayb</span>
+            <br />
+            <span className="text-3xl md:text-5xl text-gray-600 dark:text-gray-400">
+              Software Engineer
+            </span>
           </h1>
 
-          <p className="text-xl md:text-2xl text-gray-600 dark:text-gray-400 font-light max-w-2xl mx-auto leading-relaxed">
-            Software Engineering Student crafting digital experiences with <span className="font-mono text-blue-600 dark:text-blue-400 bg-blue-50 dark:bg-blue-900/20 px-2 py-0.5 rounded">code</span>
+          <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 mb-10 max-w-2xl mx-auto leading-relaxed">
+            Building scalable applications with modern technologies.
+            Focused on performance, user experience, and clean code.
           </p>
 
-          <div className="flex flex-wrap items-center justify-center gap-4 text-sm text-gray-500 dark:text-gray-400">
-            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800">
-              <Terminal className="w-4 h-4 text-blue-500" />
-              <span>DevOps</span>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800">
-              <Cpu className="w-4 h-4 text-purple-500" />
-              <span>Spring Boot</span>
-            </div>
-            <div className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gray-50 dark:bg-gray-800/50 border border-gray-100 dark:border-gray-800">
-              <Sparkles className="w-4 h-4 text-yellow-500" />
-              <span>MERN Stack</span>
-            </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a
+              href="#projects"
+              className="px-8 py-4 rounded-full bg-blue-600 hover:bg-blue-700 text-white font-medium transition-all hover:scale-105 hover:shadow-lg hover:shadow-blue-500/30 flex items-center gap-2"
+            >
+              <Code2 className="w-5 h-5" />
+              View Projects
+            </a>
+            <a
+              href="#contact"
+              className="px-8 py-4 rounded-full bg-white dark:bg-gray-800 text-gray-900 dark:text-white border border-gray-200 dark:border-gray-700 hover:border-blue-500 dark:hover:border-blue-500 transition-all hover:scale-105 flex items-center gap-2 group"
+            >
+              <ArrowRight className="w-5 h-5 text-gray-600 dark:text-gray-400 group-hover:text-blue-600 dark:group-hover:text-blue-400" />
+              Let's Talk
+            </a>
           </div>
         </div>
 

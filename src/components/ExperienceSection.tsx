@@ -30,8 +30,8 @@ export default function ExperienceSection() {
         "Designed secure backend modules and optimized database access layers."
       ],
       tech: ["PHP", "MySQL", "Bootstrap", "RBAC"],
-      gradient: "from-purple-500 to-pink-500",
-      iconBg: "bg-gradient-to-br from-purple-500 to-pink-500"
+      gradient: "from-blue-500 to-sky-500",
+      iconBg: "bg-gradient-to-br from-blue-500 to-sky-500"
     }
   ]
 
@@ -41,7 +41,7 @@ export default function ExperienceSection() {
 
         {/* Header */}
         <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-purple-600 mb-4">
+          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-indigo-500 to-blue-600 mb-4">
             <Briefcase className="w-7 h-7 text-white" />
           </div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
@@ -92,7 +92,7 @@ export default function ExperienceSection() {
                       <span>{exp.period}</span>
                     </div>
                     <div className="inline-flex items-center gap-2 px-3 py-1 bg-gray-100 dark:bg-gray-800 rounded-lg">
-                      <MapPin className="w-4 h-4 text-purple-600" />
+                      <MapPin className="w-4 h-4 text-sky-600" />
                       <span>{exp.location}</span>
                     </div>
                   </div>

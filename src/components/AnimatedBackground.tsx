@@ -8,11 +8,11 @@ const AnimatedBackground = () => {
   const programmingIcons = [
     { icon: '</>', x: 10, y: 20, delay: 0, color: 'text-blue-400/40 dark:text-blue-500/30' },
     { icon: '{}', x: 85, y: 15, delay: 2, color: 'text-indigo-400/40 dark:text-indigo-500/30' },
-    { icon: '[]', x: 20, y: 75, delay: 4, color: 'text-purple-400/40 dark:text-purple-500/30' },
+    { icon: '[]', x: 20, y: 75, delay: 4, color: 'text-sky-400/40 dark:text-sky-500/30' },
     { icon: '<>', x: 75, y: 80, delay: 1, color: 'text-cyan-400/40 dark:text-cyan-500/30' },
     { icon: '()', x: 50, y: 40, delay: 3, color: 'text-blue-400/40 dark:text-blue-500/30' },
     { icon: '=>', x: 30, y: 50, delay: 5, color: 'text-indigo-400/40 dark:text-indigo-500/30' },
-    { icon: '!=', x: 65, y: 30, delay: 2.5, color: 'text-purple-400/40 dark:text-purple-500/30' },
+    { icon: '!=', x: 65, y: 30, delay: 2.5, color: 'text-sky-400/40 dark:text-sky-500/30' },
     { icon: '&&', x: 15, y: 45, delay: 4.5, color: 'text-cyan-400/40 dark:text-cyan-500/30' },
     { icon: '||', x: 80, y: 55, delay: 1.5, color: 'text-blue-400/40 dark:text-blue-500/30' },
     { icon: '++', x: 40, y: 70, delay: 3.5, color: 'text-indigo-400/40 dark:text-indigo-500/30' },
@@ -34,7 +34,7 @@ const AnimatedBackground = () => {
         style={{
           background: `
             radial-gradient(circle at 15% 50%, rgba(59, 130, 246, 0.15), transparent 25%),
-            radial-gradient(circle at 85% 30%, rgba(139, 92, 246, 0.15), transparent 25%)
+            radial-gradient(circle at 85% 30%, rgba(56, 189, 248, 0.15), transparent 25%)
           `,
         }}
         animate={{
@@ -89,7 +89,7 @@ const AnimatedBackground = () => {
       />
 
       <motion.div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-purple-400/20 dark:bg-purple-600/10 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
+        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-sky-400/20 dark:bg-sky-600/10 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
         animate={{
           x: [100, -100, 100],
           y: [50, -50, 50],

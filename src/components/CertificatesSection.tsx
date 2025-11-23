@@ -19,8 +19,8 @@ export default function CertificatesSection() {
       date: "Nov 2024",
       id: "UC-a4c25699-b118-4f7e-a08c-af48ad223a0e",
       icon: Code,
-      gradient: "from-purple-500 to-pink-500",
-      iconBg: "bg-gradient-to-br from-purple-500 to-pink-500"
+      gradient: "from-blue-500 to-sky-500",
+      iconBg: "bg-gradient-to-br from-blue-500 to-sky-500"
     },
     {
       title: "Agile Project Management",

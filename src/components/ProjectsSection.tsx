@@ -5,31 +5,6 @@ import { Boxes, Brain, Kanban, Car, ShoppingCart, MapPin, FileText, Sparkles, Za
 const ProjectsSection = () => {
   const projects = [
     {
-      title: "Vehicle Rental Platform",
-      subtitle: "Marketing Confort Internship",
-      description: [
-        "Contributed to the development of a modular vehicle rental platform using Spring Boot (microservices), Next.js, and React Native.",
-        "Implemented secure authentication flows, RBAC, and optimized high-traffic REST APIs.",
-        "Improved service modularity, domain organization, and microservice interoperability.",
-        "Participated in Agile Scrum, including sprint planning, code reviews, and delivery iterations."
-      ],
-      tech: ["Spring Boot", "Microservices", "Next.js", "React Native", "Keycloak"],
-      icon: Car,
-      color: "violet"
-    },
-    {
-      title: "Complaint Management System",
-      subtitle: "Amendis (Veolia) Internship",
-      description: [
-        "Developed a complete complaint management web platform using PHP/MySQL.",
-        "Implemented role-based access control (RBAC), dashboards, and workflow automation.",
-        "Designed secure backend modules and optimized database access layers."
-      ],
-      tech: ["PHP", "MySQL", "Bootstrap", "RBAC"],
-      icon: FileText,
-      color: "cyan"
-    },
-    {
       title: "TalentBrains",
       subtitle: "AI Talent Matching Platform",
       description: [
@@ -66,18 +41,6 @@ const ProjectsSection = () => {
       color: "rose"
     },
     {
-      title: "Transport Management System",
-      subtitle: "Logistics Management",
-      description: [
-        "Developed CRUD modules using standalone Angular components and reactive forms.",
-        "Integrated Leaflet for dynamic route and map visualization.",
-        "Designed a scalable Angular architecture with reusable services and modular structure."
-      ],
-      tech: ["Angular", "TypeScript", "Leaflet"],
-      icon: MapPin,
-      color: "blue"
-    },
-    {
       title: "E-Commerce Platform",
       subtitle: "CI/CD Pipeline Demo",
       description: [
@@ -88,6 +51,43 @@ const ProjectsSection = () => {
       tech: ["Spring Boot", "MySQL", "Jenkins", "Docker", "AWS", "SonarQube"],
       icon: ShoppingCart,
       color: "amber"
+    },
+    {
+      title: "Vehicle Rental Platform",
+      subtitle: "Marketing Confort Internship",
+      description: [
+        "Contributed to the development of a modular vehicle rental platform using Spring Boot (microservices), Next.js, and React Native.",
+        "Implemented secure authentication flows, RBAC, and optimized high-traffic REST APIs.",
+        "Improved service modularity, domain organization, and microservice interoperability.",
+        "Participated in Agile Scrum, including sprint planning, code reviews, and delivery iterations."
+      ],
+      tech: ["Spring Boot", "Microservices", "Next.js", "React Native", "Keycloak"],
+      icon: Car,
+      color: "blue"
+    },
+    {
+      title: "Complaint Management System",
+      subtitle: "Amendis (Veolia) Internship",
+      description: [
+        "Developed a complete complaint management web platform using PHP/MySQL.",
+        "Implemented role-based access control (RBAC), dashboards, and workflow automation.",
+        "Designed secure backend modules and optimized database access layers."
+      ],
+      tech: ["PHP", "MySQL", "Bootstrap", "RBAC"],
+      icon: FileText,
+      color: "cyan"
+    },
+    {
+      title: "Transport Management System",
+      subtitle: "Logistics Management",
+      description: [
+        "Developed CRUD modules using standalone Angular components and reactive forms.",
+        "Integrated Leaflet for dynamic route and map visualization.",
+        "Designed a scalable Angular architecture with reusable services and modular structure."
+      ],
+      tech: ["Angular", "TypeScript", "Leaflet"],
+      icon: MapPin,
+      color: "blue"
     }
   ]
 
@@ -97,7 +97,7 @@ const ProjectsSection = () => {
 
         {/* Header */}
         <div className="text-center mb-20">
-          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-violet-600 mb-6 shadow-lg shadow-blue-500/20 ring-1 ring-white/10">
+          <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-blue-600 to-blue-400 mb-6 shadow-lg shadow-blue-500/20 ring-1 ring-white/10">
             <Folder className="w-8 h-8 text-white" />
           </div>
           <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 tracking-tight">

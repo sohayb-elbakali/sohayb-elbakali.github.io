@@ -33,10 +33,10 @@ const SkillsSection = () => {
     {
       title: 'Frontend',
       icon: Palette,
-      color: 'purple',
-      bgColor: 'bg-purple-50 dark:bg-purple-950/20',
-      borderColor: 'border-purple-200 dark:border-purple-900',
-      iconColor: 'text-purple-600 dark:text-purple-400',
+      color: 'sky',
+      bgColor: 'bg-sky-50 dark:bg-sky-950/20',
+      borderColor: 'border-sky-200 dark:border-sky-900',
+      iconColor: 'text-sky-600 dark:text-sky-400',
       skills: [
         { name: 'React', level: 90 },
         { name: 'Next.js', level: 85 },
@@ -193,7 +193,7 @@ const SkillsSection = () => {
                         <div className="h-2 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
                           <div
                             className={`h-full bg-gradient-to-r ${category.color === 'blue' ? 'from-blue-400 to-blue-600' :
-                              category.color === 'purple' ? 'from-purple-400 to-purple-600' :
+                              category.color === 'sky' ? 'from-sky-400 to-sky-600' :
                                 category.color === 'green' ? 'from-green-400 to-green-600' :
                                   category.color === 'orange' ? 'from-orange-400 to-orange-600' :
                                     category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
@@ -214,7 +214,7 @@ const SkillsSection = () => {
 
                 {/* Bottom accent */}
                 <div className={`h-1 bg-gradient-to-r ${category.color === 'blue' ? 'from-blue-400 to-blue-600' :
-                  category.color === 'purple' ? 'from-purple-400 to-purple-600' :
+                  category.color === 'sky' ? 'from-sky-400 to-sky-600' :
                     category.color === 'green' ? 'from-green-400 to-green-600' :
                       category.color === 'orange' ? 'from-orange-400 to-orange-600' :
                         category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
