@@ -17,41 +17,37 @@ export default function PerformanceOptimizer() {
         document.body.classList.add('reduce-motion')
       }
       
-      // Passive event listeners for better scroll performance
-      const passiveSupported = (() => {
-        let passive = false
-        try {
-          const options = {
-            get passive() {
-              passive = true
-              return false
-            }
+      // Check for passive event listener support
+      let passiveSupported = false
+      try {
+        const options = Object.defineProperty({}, 'passive', {
+          get: function() {
+            passiveSupported = true
+            return false
           }
-          window.addEventListener('test', null as any, options)
-          window.removeEventListener('test', null as any, options)
-        } catch (err) {
-          passive = false
-        }
-        return passive
-      })()
+        })
+        const noop = () => {}
+        window.addEventListener('testPassive', noop, options)
+        window.removeEventListener('testPassive', noop)
+      } catch (err) {
+        passiveSupported = false
+      }
       
-      if (passiveSupported) {
-        // Optimize scroll events
-        let ticking = false
-        const handleScroll = () => {
-          if (!ticking) {
-            window.requestAnimationFrame(() => {
-              ticking = false
-            })
-            ticking = true
-          }
+      // Optimize scroll events with passive listeners
+      let ticking = false
+      const handleScroll = () => {
+        if (!ticking) {
+          window.requestAnimationFrame(() => {
+            ticking = false
+          })
+          ticking = true
         }
-        
-        window.addEventListener('scroll', handleScroll, { passive: true })
-        
-        return () => {
-          window.removeEventListener('scroll', handleScroll)
-        }
+      }
+      
+      window.addEventListener('scroll', handleScroll, passiveSupported ? { passive: true } : false)
+      
+      return () => {
+        window.removeEventListener('scroll', handleScroll)
       }
     }
   }, [])
