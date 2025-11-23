@@ -43,19 +43,6 @@ const HeroSection = () => {
 
         {/* Main Content */}
         <div className="space-y-8 relative">
-          {/* Profile Picture */}
-          <div className="relative w-32 h-32 mx-auto mb-8">
-            <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-600 to-purple-600 blur-lg opacity-50 animate-pulse" />
-            <img
-              src="/profile-placeholder.png"
-              alt="Sohayb El Bakali"
-              className="relative w-full h-full object-cover rounded-full border-4 border-white dark:border-gray-900 shadow-xl"
-            />
-            <div className="absolute bottom-1 right-1 w-8 h-8 bg-white dark:bg-gray-900 rounded-full flex items-center justify-center border-2 border-gray-100 dark:border-gray-800">
-              <span className="text-lg">👋</span>
-            </div>
-          </div>
-
           {/* Glow effect behind text */}
           <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[120%] h-[120%] bg-blue-500/20 dark:bg-blue-500/10 blur-[100px] -z-10 rounded-full" />
 

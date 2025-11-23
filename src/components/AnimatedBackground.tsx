@@ -19,7 +19,7 @@ const AnimatedBackground = () => {
   ];
 
   return (
-    <div className="fixed inset-0 -z-50 overflow-hidden w-full h-full">
+    <div className="fixed inset-0 -z-50 overflow-hidden w-full h-full pointer-events-none">
       {/* Rich gradient background */}
       <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-indigo-50 via-white to-blue-50 dark:from-gray-950 dark:via-slate-900 dark:to-indigo-950"></div>
 
