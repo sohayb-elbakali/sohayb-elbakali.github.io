@@ -20,8 +20,8 @@ const AnimatedBackground = () => {
 
   return (
     <div className="fixed inset-0 -z-50 overflow-hidden w-full h-full pointer-events-none">
-      {/* Rich gradient background */}
-      <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-indigo-50 via-white to-blue-50 dark:from-gray-950 dark:via-slate-900 dark:to-indigo-950"></div>
+      {/* Rich gradient background with mesh */}
+      <div className="absolute inset-0 w-full h-full bg-gradient-to-br from-indigo-50 via-white via-purple-50/30 to-blue-50 dark:from-gray-950 dark:via-slate-900 dark:via-purple-950/20 dark:to-indigo-950"></div>
 
       {/* Noise texture overlay */}
       <div className="absolute inset-0 opacity-[0.03] dark:opacity-[0.05] pointer-events-none"
@@ -75,11 +75,11 @@ const AnimatedBackground = () => {
 
       {/* Vibrant floating gradient orbs */}
       <motion.div
-        className="absolute top-0 left-0 w-[500px] h-[500px] bg-blue-400/20 dark:bg-blue-600/10 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
+        className="absolute top-0 left-0 w-[600px] h-[600px] bg-gradient-to-br from-blue-400/20 to-indigo-400/20 dark:from-blue-600/10 dark:to-indigo-600/10 rounded-full blur-[120px] mix-blend-multiply dark:mix-blend-screen"
         animate={{
-          x: [-100, 100, -100],
-          y: [-50, 50, -50],
-          scale: [1, 1.2, 1],
+          x: [-100, 150, -100],
+          y: [-50, 80, -50],
+          scale: [1, 1.3, 1],
         }}
         transition={{
           duration: 20,
@@ -89,14 +89,28 @@ const AnimatedBackground = () => {
       />
 
       <motion.div
-        className="absolute bottom-0 right-0 w-[500px] h-[500px] bg-sky-400/20 dark:bg-sky-600/10 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
+        className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-gradient-to-br from-sky-400/20 to-cyan-400/20 dark:from-sky-600/10 dark:to-cyan-600/10 rounded-full blur-[120px] mix-blend-multiply dark:mix-blend-screen"
         animate={{
-          x: [100, -100, 100],
-          y: [50, -50, 50],
+          x: [100, -150, 100],
+          y: [50, -80, 50],
           scale: [1.2, 1, 1.2],
         }}
         transition={{
           duration: 25,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+      
+      <motion.div
+        className="absolute top-1/2 left-1/2 w-[500px] h-[500px] bg-gradient-to-br from-purple-400/15 to-pink-400/15 dark:from-purple-600/8 dark:to-pink-600/8 rounded-full blur-[100px] mix-blend-multiply dark:mix-blend-screen"
+        animate={{
+          x: [-50, 50, -50],
+          y: [-80, 80, -80],
+          scale: [1.1, 1.3, 1.1],
+        }}
+        transition={{
+          duration: 22,
           repeat: Infinity,
           ease: "easeInOut",
         }}

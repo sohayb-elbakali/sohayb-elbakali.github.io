@@ -1,6 +1,7 @@
 'use client'
 
 import { GraduationCap, Calendar, MapPin, BookOpen, Sparkles } from 'lucide-react'
+import { motion } from 'framer-motion'
 
 export default function EducationSection() {
   const education = [
@@ -29,33 +30,67 @@ export default function EducationSection() {
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
-        <div className="text-center mb-16">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 mb-4">
+        <motion.div 
+          className="text-center mb-16"
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.5 }}
+        >
+          <motion.div 
+            className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-br from-green-500 to-emerald-600 mb-4"
+            whileHover={{ scale: 1.1, rotate: 5 }}
+            transition={{ type: "spring", stiffness: 400 }}
+          >
             <GraduationCap className="w-7 h-7 text-white" />
-          </div>
+          </motion.div>
           <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-3">
             Education
           </h2>
           <p className="text-gray-600 dark:text-gray-400">
             Academic journey and qualifications
           </p>
-        </div>
+        </motion.div>
 
         {/* Education List */}
         <div className="space-y-6">
           {education.map((edu, index) => (
-            <div
+            <motion.div
               key={index}
               className="relative group"
+              initial={{ opacity: 0, x: -20 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
             >
-              <div className="relative p-8 border-2 border-gray-200 dark:border-gray-800 rounded-2xl bg-white dark:bg-gray-900 hover:border-gray-300 dark:hover:border-gray-700 transition-all">
-                {/* Decorative corner */}
-                <div className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${edu.gradient} opacity-10 rounded-bl-full`} />
+              <motion.div 
+                className="relative p-8 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm hover:border-green-300 dark:hover:border-green-700 transition-all overflow-hidden group"
+                whileHover={{ y: -4, boxShadow: "0 25px 50px rgba(34, 197, 94, 0.15)" }}
+                transition={{ type: "spring", stiffness: 300 }}
+              >
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-br from-green-500/5 via-transparent to-emerald-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                
+                {/* Decorative corner with glow */}
+                <motion.div 
+                  className={`absolute top-0 right-0 w-28 h-28 bg-gradient-to-br ${edu.gradient} opacity-10 rounded-bl-full blur-xl`}
+                  whileHover={{ scale: 1.3, opacity: 0.2 }}
+                  transition={{ duration: 0.3 }}
+                />
+                <motion.div 
+                  className={`absolute top-0 right-0 w-24 h-24 bg-gradient-to-br ${edu.gradient} opacity-15 rounded-bl-full`}
+                  whileHover={{ scale: 1.2 }}
+                  transition={{ duration: 0.3 }}
+                />
 
-                {/* Icon */}
-                <div className={`absolute -left-3 top-8 w-12 h-12 rounded-xl ${edu.iconBg} flex items-center justify-center shadow-lg`}>
-                  <BookOpen className="w-6 h-6 text-white" />
-                </div>
+                {/* Icon with enhanced shadow */}
+                <motion.div 
+                  className={`absolute -left-3 top-8 w-14 h-14 rounded-xl ${edu.iconBg} flex items-center justify-center shadow-xl shadow-green-500/30`}
+                  whileHover={{ scale: 1.15, rotate: 5 }}
+                  transition={{ type: "spring", stiffness: 400 }}
+                >
+                  <BookOpen className="w-7 h-7 text-white" />
+                </motion.div>
 
                 <div className="pl-12">
                   <div className="flex items-start justify-between gap-4 mb-4">
@@ -89,9 +124,15 @@ export default function EducationSection() {
                 </div>
 
                 {/* Bottom accent line */}
-                <div className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${edu.gradient} rounded-b-2xl`} />
-              </div>
-            </div>
+                <motion.div 
+                  className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r ${edu.gradient} rounded-b-2xl`}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
+                  viewport={{ once: true }}
+                  transition={{ duration: 0.6, delay: index * 0.1 + 0.3 }}
+                />
+              </motion.div>
+            </motion.div>
           ))}
         </div>
       </div>
