@@ -65,9 +65,7 @@ export default function CertificatesSection() {
 
         {/* Certificates Grid */}
         <div className="grid md:grid-cols-2 gap-4">
-          {certificates.map((cert, index) => {
-            const Icon = cert.icon
-            return (
+          {certificates.map((cert, index) => (
               <motion.div
                 key={index}
                 className="relative group p-5 border-2 border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-lg hover:shadow-xl transition-all"
@@ -108,8 +106,7 @@ export default function CertificatesSection() {
                   </div>
                 </div>
               </motion.div>
-            )
-          })}
+          ))}
         </div>
       </div>
     </section>
