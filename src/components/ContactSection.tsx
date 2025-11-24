@@ -52,25 +52,25 @@ export default function ContactSection() {
     <section id="contact" className="py-20 px-6 relative z-10 overflow-hidden bg-gradient-to-b from-white to-gray-50 dark:from-gray-950 dark:to-gray-900">
       {/* Section Separator */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-800 to-transparent" />
-      
-      {/* Decorative background elements */}
+
+      {/* Decorative background elements - Simplified */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-400/10 dark:bg-blue-600/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-20 right-10 w-72 h-72 bg-purple-400/10 dark:bg-purple-600/5 rounded-full blur-3xl" />
+        <div className="absolute top-20 left-10 w-72 h-72 bg-blue-500/5 rounded-full blur-3xl" />
+        <div className="absolute bottom-20 right-10 w-72 h-72 bg-indigo-500/5 rounded-full blur-3xl" />
       </div>
-      
+
       <div className="max-w-xl mx-auto relative z-10">
-        
+
         {/* Header */}
-        <motion.div 
+        <motion.div
           className="text-center mb-10"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <motion.div 
-            className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-cyan-600 mb-4 shadow-lg shadow-blue-500/30"
+          <motion.div
+            className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 mb-4 shadow-lg shadow-blue-500/30"
             whileHover={{ scale: 1.1, rotate: 5 }}
             transition={{ type: "spring", stiffness: 400 }}
           >
@@ -85,7 +85,7 @@ export default function ContactSection() {
         </motion.div>
 
         {/* Contact Info Cards */}
-        <motion.div 
+        <motion.div
           className="flex flex-wrap justify-center gap-3 mb-6"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -101,20 +101,20 @@ export default function ContactSection() {
             <Mail className="w-4 h-4 text-blue-600" />
             <span className="text-xs font-medium text-gray-700 dark:text-gray-300">sohaybelbakali@gmail.com</span>
           </motion.a>
-          
+
           <motion.a
             href="tel:+212638742555"
-            className="inline-flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-green-500 dark:hover:border-green-500 transition-colors bg-white dark:bg-gray-900"
+            className="inline-flex items-center gap-2 px-3 py-2 border border-gray-200 dark:border-gray-800 rounded-lg hover:border-indigo-500 dark:hover:border-indigo-500 transition-colors bg-white dark:bg-gray-900"
             whileHover={{ scale: 1.05, y: -2 }}
             transition={{ type: "spring", stiffness: 400 }}
           >
-            <Phone className="w-4 h-4 text-green-600" />
+            <Phone className="w-4 h-4 text-indigo-600" />
             <span className="text-xs font-medium text-gray-700 dark:text-gray-300">+212 638 742 555</span>
           </motion.a>
         </motion.div>
 
         {/* Simple Form */}
-        <motion.div 
+        <motion.div
           className="p-6 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm shadow-2xl shadow-blue-500/10 dark:shadow-blue-500/20 relative z-20 overflow-hidden group"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -122,9 +122,9 @@ export default function ContactSection() {
           transition={{ duration: 0.5, delay: 0.3 }}
         >
           {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-purple-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+          <div className="absolute inset-0 bg-gradient-to-br from-blue-500/5 via-transparent to-indigo-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
           <form onSubmit={handleSubmit} className="space-y-4 relative z-20">
-            
+
             {/* Name & Email Row */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
@@ -198,7 +198,7 @@ export default function ContactSection() {
             <motion.button
               type="submit"
               disabled={status === 'sending'}
-              className="w-full px-5 py-2.5 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white text-sm rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
+              className="w-full px-5 py-2.5 bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white text-sm rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center justify-center gap-2 cursor-pointer"
               whileHover={{ scale: 1.02 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -218,7 +218,7 @@ export default function ContactSection() {
 
             {/* Status Messages */}
             {status === 'success' && (
-              <motion.div 
+              <motion.div
                 className="p-3 border border-green-200 dark:border-green-800 bg-green-50 dark:bg-green-900/20 rounded-lg flex items-center gap-2"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}
@@ -232,7 +232,7 @@ export default function ContactSection() {
             )}
 
             {status === 'error' && (
-              <motion.div 
+              <motion.div
                 className="p-3 border border-red-200 dark:border-red-800 bg-red-50 dark:bg-red-900/20 rounded-lg flex items-center gap-2"
                 initial={{ opacity: 0, scale: 0.9 }}
                 animate={{ opacity: 1, scale: 1 }}

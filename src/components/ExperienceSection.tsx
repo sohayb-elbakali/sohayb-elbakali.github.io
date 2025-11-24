@@ -1,6 +1,7 @@
 'use client'
 
-import { Briefcase, Calendar, MapPin, Building2, Sparkles } from 'lucide-react'
+import { Briefcase, Calendar, MapPin } from 'lucide-react'
+import { motion } from 'framer-motion'
 
 export default function ExperienceSection() {
   const experiences = [
@@ -14,8 +15,7 @@ export default function ExperienceSection() {
         "Implemented secure authentication, RBAC, and optimized REST APIs"
       ],
       tech: ["Spring Boot", "Microservices", "Next.js", "React Native"],
-      gradient: "from-blue-500 to-cyan-500",
-      iconBg: "bg-gradient-to-br from-blue-500 to-cyan-500"
+      current: true
     },
     {
       title: "Software Development Intern",
@@ -27,8 +27,7 @@ export default function ExperienceSection() {
         "Implemented RBAC, dashboards, and workflow automation"
       ],
       tech: ["PHP", "MySQL", "Bootstrap"],
-      gradient: "from-blue-500 to-sky-500",
-      iconBg: "bg-gradient-to-br from-blue-500 to-sky-500"
+      current: false
     }
   ]
 
@@ -36,12 +35,12 @@ export default function ExperienceSection() {
     <section id="experience" className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900/50 dark:to-gray-950 relative">
       {/* Section Separator */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-800 to-transparent" />
-      
+
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
-        <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 mb-4 shadow-lg shadow-indigo-500/30">
+        <div className="text-center mb-16">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 mb-4 shadow-lg shadow-blue-500/30">
             <Briefcase className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -50,60 +49,83 @@ export default function ExperienceSection() {
           <p className="text-sm text-gray-600 dark:text-gray-400">Professional journey and achievements</p>
         </div>
 
-        {/* Experience List */}
-        <div className="space-y-4">
+        {/* Timeline */}
+        <div className="relative space-y-12">
+          {/* Vertical Line */}
+          <div className="absolute left-4 md:left-1/2 top-4 bottom-4 w-0.5 bg-gradient-to-b from-blue-200 via-indigo-200 to-transparent dark:from-blue-900 dark:via-indigo-900 md:-translate-x-1/2" />
+
           {experiences.map((exp, index) => (
-            <div
+            <motion.div
               key={index}
-              className="relative p-5 border-2 border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
+              className={`relative flex flex-col md:flex-row gap-8 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''
+                }`}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.2 }}
             >
-              <div className="flex items-start justify-between gap-2 mb-2">
-                <div className="flex-1">
-                  <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-1">
-                    {exp.title}
-                  </h3>
-                  <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                    {exp.company}
-                  </p>
-                </div>
-                {index === 0 && (
-                  <span className="inline-flex items-center gap-1 px-2 py-0.5 text-[10px] font-medium bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-400 border border-green-200 dark:border-green-800 rounded-full">
-                    Latest
-                  </span>
+              {/* Timeline Dot */}
+              <div className="absolute left-4 md:left-1/2 w-4 h-4 rounded-full border-4 border-white dark:border-gray-950 bg-blue-600 dark:bg-blue-500 shadow-lg md:-translate-x-1/2 mt-1.5 z-10">
+                {exp.current && (
+                  <span className="absolute -inset-2 rounded-full bg-blue-500/20 animate-ping" />
                 )}
               </div>
 
-              <div className="flex flex-wrap gap-2 mb-3 text-xs text-gray-600 dark:text-gray-400">
-                <div className="inline-flex items-center gap-1">
-                  <Calendar className="w-3 h-3" />
-                  <span>{exp.period}</span>
-                </div>
-                <div className="inline-flex items-center gap-1">
-                  <MapPin className="w-3 h-3" />
-                  <span>{exp.location}</span>
+              {/* Content Card */}
+              <div className="ml-12 md:ml-0 md:w-1/2">
+                <div className={`p-6 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 group ${index % 2 === 0 ? 'md:mr-8' : 'md:ml-8'
+                  }`}>
+                  <div className="flex flex-col gap-1 mb-4">
+                    <div className="flex items-center justify-between gap-2">
+                      <h3 className="text-lg font-bold text-gray-900 dark:text-white group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                        {exp.title}
+                      </h3>
+                      {exp.current && (
+                        <span className="px-2 py-0.5 text-[10px] font-bold bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-full">
+                          LATEST
+                        </span>
+                      )}
+                    </div>
+                    <p className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                      {exp.company}
+                    </p>
+                    <div className="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mt-1">
+                      <div className="flex items-center gap-1">
+                        <Calendar className="w-3.5 h-3.5" />
+                        <span>{exp.period}</span>
+                      </div>
+                      <div className="flex items-center gap-1">
+                        <MapPin className="w-3.5 h-3.5" />
+                        <span>{exp.location}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <ul className="space-y-2 mb-4">
+                    {exp.description.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
+                        <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-400/60 flex-shrink-0" />
+                        <span>{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="flex flex-wrap gap-2">
+                    {exp.tech.map((tech) => (
+                      <span
+                        key={tech}
+                        className="px-2.5 py-1 text-xs font-medium bg-gray-50 dark:bg-gray-800 text-gray-600 dark:text-gray-300 rounded-lg border border-gray-100 dark:border-gray-700"
+                      >
+                        {tech}
+                      </span>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              <ul className="space-y-1 mb-3">
-                {exp.description.map((item, i) => (
-                  <li key={i} className="flex items-start gap-1.5 text-xs text-gray-600 dark:text-gray-400">
-                    <span className="mt-1.5 w-1 h-1 rounded-full bg-gray-400 flex-shrink-0" />
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-1.5">
-                {exp.tech.map((tech) => (
-                  <span
-                    key={tech}
-                    className="px-2 py-0.5 text-[10px] font-medium border border-gray-300 dark:border-gray-700 rounded text-gray-700 dark:text-gray-300"
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-            </div>
+              {/* Empty space for the other side of timeline */}
+              <div className="hidden md:block md:w-1/2" />
+            </motion.div>
           ))}
         </div>
       </div>

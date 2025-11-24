@@ -1,6 +1,6 @@
 'use client'
 
-import { Award, BadgeCheck } from 'lucide-react'
+import { Award, BadgeCheck, ExternalLink } from 'lucide-react'
 import { motion } from 'framer-motion'
 
 export default function CertificatesSection() {
@@ -39,19 +39,19 @@ export default function CertificatesSection() {
     <section id="certificates" className="py-20 px-6 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900/50 dark:to-gray-950 relative">
       {/* Section Separator */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-800 to-transparent" />
-      
-      <div className="max-w-4xl mx-auto">
+
+      <div className="max-w-5xl mx-auto">
 
         {/* Header */}
-        <motion.div 
-          className="text-center mb-12"
+        <motion.div
+          className="text-center mb-16"
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.5 }}
         >
-          <motion.div 
-            className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-amber-500 to-orange-600 mb-4 shadow-lg shadow-amber-500/30"
+          <motion.div
+            className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 mb-4 shadow-lg shadow-blue-500/30"
             whileHover={{ scale: 1.1, rotate: 5 }}
             transition={{ type: "spring", stiffness: 400 }}
           >
@@ -64,48 +64,52 @@ export default function CertificatesSection() {
         </motion.div>
 
         {/* Certificates Grid */}
-        <div className="grid md:grid-cols-2 gap-4">
+        <div className="grid md:grid-cols-2 gap-6">
           {certificates.map((cert, index) => (
-              <motion.div
-                key={index}
-                className="relative group p-5 border-2 border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-lg hover:shadow-xl transition-all"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: index * 0.1 }}
-                whileHover={{ y: -4 }}
-              >
-                <div className="flex items-start gap-4">
-                  {/* Icon */}
-                  <div className="flex-shrink-0 w-12 h-12 rounded-lg bg-gray-100 dark:bg-gray-800 flex items-center justify-center text-2xl">
-                    {cert.emoji}
-                  </div>
+            <motion.div
+              key={index}
+              className="group relative p-6 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl shadow-sm hover:shadow-xl transition-all duration-300"
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.5, delay: index * 0.1 }}
+              whileHover={{ y: -4 }}
+            >
+              <div className="flex items-start gap-5">
+                {/* Icon */}
+                <div className="flex-shrink-0 w-14 h-14 rounded-2xl bg-blue-50 dark:bg-blue-900/20 flex items-center justify-center text-3xl group-hover:scale-110 transition-transform duration-300">
+                  {cert.emoji}
+                </div>
 
-                  {/* Content */}
-                  <div className="flex-1 min-w-0">
-                    <h3 className="text-base font-bold text-gray-900 dark:text-white mb-2 line-clamp-2">
+                {/* Content */}
+                <div className="flex-1 min-w-0">
+                  <div className="flex items-start justify-between gap-2">
+                    <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1 line-clamp-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
                       {cert.title}
                     </h3>
+                    <ExternalLink className="w-4 h-4 text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity" />
+                  </div>
 
-                    <div className="flex items-center gap-2 mb-2">
-                      <BadgeCheck className="w-4 h-4 text-blue-600 dark:text-blue-400 flex-shrink-0" />
-                      <p className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">
-                        {cert.issuer}
-                      </p>
-                    </div>
-
-                    <p className="text-xs text-gray-500 dark:text-gray-500 mb-3">
-                      Issued {cert.date}
+                  <div className="flex items-center gap-2 mb-3">
+                    <BadgeCheck className="w-4 h-4 text-blue-500 dark:text-blue-400 flex-shrink-0" />
+                    <p className="text-sm font-medium text-gray-700 dark:text-gray-300 truncate">
+                      {cert.issuer}
                     </p>
+                    <span className="text-gray-300 dark:text-gray-700">•</span>
+                    <p className="text-sm text-gray-500 dark:text-gray-400">
+                      {cert.date}
+                    </p>
+                  </div>
 
-                    <div className="px-3 py-1.5 bg-gray-50 dark:bg-gray-800 rounded-lg border border-gray-200 dark:border-gray-700">
-                      <p className="text-[10px] text-gray-600 dark:text-gray-400 font-mono truncate">
-                        ID: {cert.id}
-                      </p>
-                    </div>
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-gray-50 dark:bg-gray-800 rounded-md border border-gray-100 dark:border-gray-700">
+                    <span className="text-[10px] uppercase tracking-wider text-gray-500 dark:text-gray-400 font-semibold">ID</span>
+                    <span className="text-[10px] font-mono text-gray-700 dark:text-gray-300">
+                      {cert.id}
+                    </span>
                   </div>
                 </div>
-              </motion.div>
+              </div>
+            </motion.div>
           ))}
         </div>
       </div>

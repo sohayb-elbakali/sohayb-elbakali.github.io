@@ -76,12 +76,12 @@ const ProjectsSection = () => {
     <section id="projects" className="py-20 px-4 bg-gradient-to-b from-gray-50/50 to-white dark:from-gray-900/50 dark:to-gray-950 relative">
       {/* Section Separator */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-800 to-transparent" />
-      
+
       <div className="max-w-6xl mx-auto">
 
         {/* Header */}
         <div className="text-center mb-12">
-          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-purple-600 to-blue-600 mb-4 shadow-lg shadow-purple-500/30">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-blue-600 to-indigo-600 mb-4 shadow-lg shadow-blue-500/30">
             <Rocket className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
@@ -99,7 +99,7 @@ const ProjectsSection = () => {
             >
               {/* Top gradient bar */}
               <div className={`h-1.5 bg-gradient-to-r ${project.gradient}`} />
-              
+
               {/* Content */}
               <div className="relative p-6 flex flex-col flex-grow">
                 {/* Icon */}
