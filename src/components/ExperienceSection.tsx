@@ -33,17 +33,21 @@ export default function ExperienceSection() {
   ]
 
   return (
-    <section id="experience" className="py-16 px-4 bg-gray-50 dark:bg-gray-900/50">
+    <section id="experience" className="py-20 px-4 bg-gradient-to-b from-gray-50 to-white dark:from-gray-900/50 dark:to-gray-950 relative">
+      {/* Section Separator */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-800 to-transparent" />
+      
       <div className="max-w-4xl mx-auto">
 
         {/* Header */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-blue-600 mb-3">
-            <Briefcase className="w-5 h-5 text-white" />
+        <div className="text-center mb-12">
+          <div className="inline-flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-br from-indigo-600 to-purple-600 mb-4 shadow-lg shadow-indigo-500/30">
+            <Briefcase className="w-6 h-6 text-white" />
           </div>
           <h2 className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white mb-2">
-            Experience
+            Work Experience
           </h2>
+          <p className="text-sm text-gray-600 dark:text-gray-400">Professional journey and achievements</p>
         </div>
 
         {/* Experience List */}
@@ -51,12 +55,9 @@ export default function ExperienceSection() {
           {experiences.map((exp, index) => (
             <div
               key={index}
-              className="relative p-5 border border-gray-200/50 dark:border-gray-800/50 rounded-2xl bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm hover:border-indigo-300 dark:hover:border-indigo-700 hover:shadow-2xl hover:shadow-indigo-500/10 dark:hover:shadow-indigo-500/20 transition-all duration-300 hover:-translate-y-1 overflow-hidden group"
+              className="relative p-5 border-2 border-gray-200 dark:border-gray-800 rounded-xl bg-white dark:bg-gray-900 shadow-lg hover:shadow-xl transition-all duration-300 hover:-translate-y-1"
             >
-              {/* Gradient overlay */}
-              <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/5 via-transparent to-blue-500/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-              
-              <div className="relative flex items-start justify-between gap-2 mb-2">
+              <div className="flex items-start justify-between gap-2 mb-2">
                 <div className="flex-1">
                   <h3 className="text-base md:text-lg font-bold text-gray-900 dark:text-white mb-1">
                     {exp.title}

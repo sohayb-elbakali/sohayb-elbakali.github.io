@@ -62,8 +62,8 @@ const Navigation = () => {
 
   return (
     <>
-      {/* Classic Top Navigation */}
-      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/90 dark:bg-gray-950/90 backdrop-blur-md border-b border-gray-200 dark:border-gray-800">
+      {/* Classic Top Navigation - Always visible on mobile */}
+      <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 dark:bg-gray-950/95 backdrop-blur-md border-b border-gray-200 dark:border-gray-800 shadow-sm">
         <div className="max-w-7xl mx-auto px-6">
           <div className="flex items-center justify-between h-16">
             
@@ -139,7 +139,7 @@ const Navigation = () => {
 
         {/* Mobile Menu */}
         {isOpen && (
-          <div className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950">
+          <div className="md:hidden border-t border-gray-200 dark:border-gray-800 bg-white/95 dark:bg-gray-950/95 backdrop-blur-md max-h-[calc(100vh-4rem)] overflow-y-auto">
             <div className="px-6 py-4 space-y-2">
               {menuItems.map((item) => {
                 const isActive = activeId === item.href.replace('#', '')

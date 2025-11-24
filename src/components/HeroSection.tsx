@@ -9,14 +9,19 @@ const HeroSection = () => {
       {/* Decorative elements */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         <motion.div 
-          className="absolute top-20 left-10 w-96 h-96 bg-blue-500/10 dark:bg-blue-600/5 rounded-full blur-3xl"
-          animate={{ scale: [1, 1.2, 1], opacity: [0.3, 0.5, 0.3] }}
+          className="absolute top-20 left-10 w-96 h-96 bg-sky-400/20 dark:bg-sky-500/10 rounded-full blur-3xl"
+          animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.7, 0.5] }}
           transition={{ duration: 8, repeat: Infinity }}
         />
         <motion.div 
-          className="absolute bottom-20 right-10 w-96 h-96 bg-cyan-500/10 dark:bg-cyan-600/5 rounded-full blur-3xl"
-          animate={{ scale: [1.2, 1, 1.2], opacity: [0.5, 0.3, 0.5] }}
+          className="absolute bottom-20 right-10 w-96 h-96 bg-indigo-400/20 dark:bg-indigo-500/10 rounded-full blur-3xl"
+          animate={{ scale: [1.2, 1, 1.2], opacity: [0.7, 0.5, 0.7] }}
           transition={{ duration: 8, repeat: Infinity }}
+        />
+        <motion.div 
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-violet-400/15 dark:bg-violet-500/8 rounded-full blur-3xl"
+          animate={{ scale: [1.1, 1.3, 1.1], opacity: [0.4, 0.6, 0.4] }}
+          transition={{ duration: 10, repeat: Infinity }}
         />
       </div>
 
@@ -48,11 +53,11 @@ const HeroSection = () => {
             <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold text-gray-900 dark:text-white tracking-tight leading-tight">
               Hi, I'm{' '}
               <span className="relative inline-block">
-                <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 animate-gradient">
+                <span className="text-transparent bg-clip-text bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-600 animate-gradient">
                   Sohayb
                 </span>
                 <motion.span
-                  className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-blue-600 via-cyan-600 to-teal-600 rounded-full"
+                  className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-sky-500 via-blue-500 to-indigo-600 rounded-full"
                   initial={{ scaleX: 0 }}
                   animate={{ scaleX: 1 }}
                   transition={{ duration: 0.8, delay: 0.8 }}
@@ -62,7 +67,7 @@ const HeroSection = () => {
             
             <div className="flex items-center justify-center gap-3 flex-wrap">
               <motion.div
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-blue-600 to-cyan-600 rounded-full text-white font-bold text-lg md:text-xl shadow-lg"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-sky-500 to-blue-500 rounded-full text-white font-bold text-lg md:text-xl shadow-lg shadow-sky-500/30"
                 whileHover={{ scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >
@@ -70,7 +75,7 @@ const HeroSection = () => {
                 Software Engineer
               </motion.div>
               <motion.div
-                className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-cyan-600 to-teal-600 rounded-full text-white font-bold text-lg md:text-xl shadow-lg"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full text-white font-bold text-lg md:text-xl shadow-lg shadow-indigo-500/30"
                 whileHover={{ scale: 1.05 }}
                 transition={{ type: "spring", stiffness: 400 }}
               >
@@ -81,14 +86,14 @@ const HeroSection = () => {
           </div>
 
           <p className="text-lg md:text-xl text-gray-600 dark:text-gray-400 max-w-3xl mx-auto leading-relaxed">
-            Passionate about building <span className="font-semibold text-blue-600 dark:text-blue-400">scalable applications</span> and <span className="font-semibold text-cyan-600 dark:text-cyan-400">cloud-native systems</span> with modern technologies. Specializing in <span className="font-semibold text-teal-600 dark:text-teal-400">AI integration</span> and microservices architecture.
+            Passionate about building <span className="font-semibold text-sky-600 dark:text-sky-400">scalable applications</span> and <span className="font-semibold text-indigo-600 dark:text-indigo-400">cloud-native systems</span> with modern technologies. Specializing in <span className="font-semibold text-violet-600 dark:text-violet-400">AI integration</span> and microservices architecture.
           </p>
 
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row items-center justify-center gap-4 pt-4">
             <motion.a
               href="#projects"
-              className="group px-8 py-4 rounded-2xl bg-gradient-to-r from-blue-600 to-cyan-600 hover:from-blue-700 hover:to-cyan-700 text-white text-base font-bold transition-all shadow-xl shadow-blue-500/30 hover:shadow-2xl hover:shadow-blue-500/40 flex items-center gap-3"
+              className="group px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-blue-500 hover:from-sky-600 hover:to-blue-600 text-white text-base font-bold transition-all shadow-xl shadow-sky-500/30 hover:shadow-2xl hover:shadow-sky-500/40 flex items-center gap-3"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -98,7 +103,7 @@ const HeroSection = () => {
             
             <motion.a
               href="#contact"
-              className="group px-8 py-4 rounded-2xl bg-white dark:bg-gray-900 text-gray-900 dark:text-white border-2 border-gray-200 dark:border-gray-800 hover:border-cyan-500 dark:hover:border-cyan-500 text-base font-bold transition-all shadow-xl flex items-center gap-3"
+              className="group px-8 py-4 rounded-2xl bg-gradient-to-r from-indigo-500 to-violet-500 hover:from-indigo-600 hover:to-violet-600 text-white text-base font-bold transition-all shadow-xl shadow-indigo-500/30 hover:shadow-2xl hover:shadow-indigo-500/40 flex items-center gap-3"
               whileHover={{ scale: 1.05, y: -2 }}
               whileTap={{ scale: 0.98 }}
             >
@@ -125,7 +130,7 @@ const HeroSection = () => {
               className="p-4 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border border-gray-200/50 dark:border-gray-800/50 rounded-xl shadow-lg hover:shadow-xl transition-all"
               whileHover={{ y: -4 }}
             >
-              <stat.icon className="w-6 h-6 text-blue-600 dark:text-blue-400 mx-auto mb-2" />
+              <stat.icon className="w-6 h-6 text-sky-600 dark:text-sky-400 mx-auto mb-2" />
               <div className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{stat.value}</div>
               <div className="text-xs md:text-sm text-gray-600 dark:text-gray-400">{stat.label}</div>
             </motion.div>
@@ -141,7 +146,7 @@ const HeroSection = () => {
         >
           <motion.a
             href="mailto:sohaybelbakali@gmail.com"
-            className="group flex items-center gap-2 px-5 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-800 rounded-xl transition-all text-sm font-semibold hover:border-blue-500 hover:text-blue-600"
+            className="group flex items-center gap-2 px-5 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-800 rounded-xl transition-all text-sm font-semibold hover:border-sky-500 hover:text-sky-600"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -151,7 +156,7 @@ const HeroSection = () => {
 
           <motion.a
             href="tel:+212638742555"
-            className="group flex items-center gap-2 px-5 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-800 rounded-xl transition-all text-sm font-semibold hover:border-cyan-500 hover:text-cyan-600"
+            className="group flex items-center gap-2 px-5 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-800 rounded-xl transition-all text-sm font-semibold hover:border-indigo-500 hover:text-indigo-600"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -177,7 +182,7 @@ const HeroSection = () => {
             href="https://linkedin.com/in/sohayb-el-bakali"
             target="_blank"
             rel="noopener noreferrer"
-            className="group flex items-center gap-2 px-5 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-800 rounded-xl transition-all text-sm font-semibold hover:border-blue-600 hover:text-blue-700"
+            className="group flex items-center gap-2 px-5 py-3 bg-white/80 dark:bg-gray-900/80 backdrop-blur-sm border-2 border-gray-200 dark:border-gray-800 rounded-xl transition-all text-sm font-semibold hover:border-violet-500 hover:text-violet-600"
             whileHover={{ scale: 1.05, y: -2 }}
             whileTap={{ scale: 0.98 }}
           >

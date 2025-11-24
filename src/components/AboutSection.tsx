@@ -27,7 +27,10 @@ const AboutSection = () => {
   ]
 
   return (
-    <section id="about" className="py-16 px-4 relative overflow-hidden">
+    <section id="about" className="py-20 px-4 relative overflow-hidden bg-gradient-to-b from-white to-gray-50/50 dark:from-gray-950 dark:to-gray-900/50">
+      {/* Section Separator */}
+      <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-800 to-transparent" />
+      
       {/* Background Elements */}
       <div className="absolute top-0 right-0 w-1/3 h-1/3 bg-blue-500/5 rounded-full blur-3xl -z-10" />
       <div className="absolute bottom-0 left-0 w-1/3 h-1/3 bg-sky-500/5 rounded-full blur-3xl -z-10" />
