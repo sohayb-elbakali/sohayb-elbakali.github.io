@@ -1,8 +1,32 @@
 'use client'
 
-import { Rocket } from 'lucide-react'
+import { Rocket, Brain, Globe, Smartphone, Server, Database, Layout } from 'lucide-react'
+import {
+  SiReact, SiSupabase, SiFastapi, SiRedux, SiJsonwebtokens,
+  SiSpringboot, SiPostgresql, SiMysql, SiJenkins, SiDocker,
+  SiNextdotjs, SiPhp, SiBootstrap, SiNodedotjs
+} from 'react-icons/si'
 
 const ProjectsSection = () => {
+  const techIcons: { [key: string]: any } = {
+    "React": SiReact,
+    "Supabase": SiSupabase,
+    "FastAPI": SiFastapi,
+    "AI/ML": Brain,
+    "MERN": SiNodedotjs,
+    "Redux": SiRedux,
+    "JWT": SiJsonwebtokens,
+    "React Native": SiReact,
+    "Spring Boot": SiSpringboot,
+    "PostgreSQL": SiPostgresql,
+    "MySQL": SiMysql,
+    "Jenkins": SiJenkins,
+    "Docker": SiDocker,
+    "Next.js": SiNextdotjs,
+    "PHP": SiPhp,
+    "Bootstrap": SiBootstrap
+  }
+
   const projects = [
     {
       title: "TalentBrains",
@@ -12,7 +36,7 @@ const ProjectsSection = () => {
         "Multi-role auth, messaging, and analytics"
       ],
       tech: ["React", "Supabase", "FastAPI", "AI/ML"],
-      emoji: "🧠",
+      icon: Brain,
       gradient: "from-purple-500 to-indigo-600"
     },
     {
@@ -23,7 +47,7 @@ const ProjectsSection = () => {
         "Community features with posts and notifications"
       ],
       tech: ["MERN", "Redux", "JWT"],
-      emoji: "📋",
+      icon: Layout,
       gradient: "from-emerald-500 to-teal-600"
     },
     {
@@ -34,7 +58,7 @@ const ProjectsSection = () => {
         "Course, test, and payment management"
       ],
       tech: ["React Native", "Spring Boot", "PostgreSQL"],
-      emoji: "🚗",
+      icon: Smartphone,
       gradient: "from-rose-500 to-pink-600"
     },
     {
@@ -45,7 +69,7 @@ const ProjectsSection = () => {
         "Automated CI/CD: Jenkins → Docker → AWS"
       ],
       tech: ["Spring Boot", "MySQL", "Jenkins", "Docker"],
-      emoji: "🛒",
+      icon: Server,
       gradient: "from-amber-500 to-orange-600"
     },
     {
@@ -56,7 +80,7 @@ const ProjectsSection = () => {
         "Secure auth and optimized APIs"
       ],
       tech: ["Spring Boot", "Next.js", "React Native"],
-      emoji: "🚙",
+      icon: Globe,
       gradient: "from-blue-500 to-cyan-600"
     },
     {
@@ -67,7 +91,7 @@ const ProjectsSection = () => {
         "RBAC and workflow automation"
       ],
       tech: ["PHP", "MySQL", "Bootstrap"],
-      emoji: "📝",
+      icon: Database,
       gradient: "from-cyan-500 to-blue-600"
     }
   ]
@@ -91,56 +115,65 @@ const ProjectsSection = () => {
         </div>
 
         {/* Projects Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-5">
-          {projects.map((project, index) => (
-            <div
-              key={index}
-              className="group relative flex flex-col bg-white dark:bg-gray-900 border-2 border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden hover:border-blue-400 dark:hover:border-blue-600 hover:shadow-2xl hover:shadow-blue-500/20 dark:hover:shadow-blue-500/30 transition-all duration-300 hover:-translate-y-2"
-            >
-              {/* Top gradient bar */}
-              <div className={`h-1.5 bg-gradient-to-r ${project.gradient}`} />
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {projects.map((project, index) => {
+            const ProjectIcon = project.icon
+            return (
+              <div
+                key={index}
+                className="group relative flex flex-col bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded-2xl overflow-hidden shadow-lg shadow-gray-200/50 dark:shadow-none hover:shadow-2xl hover:shadow-blue-500/20 dark:hover:shadow-blue-900/20 transition-all duration-300 hover:-translate-y-2"
+              >
+                {/* Top gradient bar */}
+                <div className={`h-2 bg-gradient-to-r ${project.gradient}`} />
 
-              {/* Content */}
-              <div className="relative p-6 flex flex-col flex-grow">
-                {/* Icon */}
-                <div className="flex items-center justify-between mb-4">
-                  <div className={`w-14 h-14 rounded-xl bg-gradient-to-br ${project.gradient} flex items-center justify-center text-3xl shadow-lg group-hover:scale-110 transition-transform duration-300`}>
-                    {project.emoji}
+                {/* Content */}
+                <div className="relative p-6 flex flex-col flex-grow">
+                  {/* Icon */}
+                  <div className="flex items-center justify-between mb-6">
+                    <div className={`w-14 h-14 rounded-2xl bg-gradient-to-br ${project.gradient} flex items-center justify-center text-3xl shadow-lg shadow-blue-500/20 group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
+                      <ProjectIcon className="w-7 h-7 text-white" />
+                    </div>
+                    <div className="px-3 py-1 bg-gray-50 dark:bg-gray-800 rounded-full border border-gray-100 dark:border-gray-700">
+                      <span className="text-[10px] font-bold text-gray-500 dark:text-gray-400">0{index + 1}</span>
+                    </div>
                   </div>
-                  <div className="px-2 py-1 bg-gray-100 dark:bg-gray-800 rounded-full">
-                    <span className="text-[10px] font-bold text-gray-600 dark:text-gray-400">#{index + 1}</span>
+
+                  <h3 className="text-xl font-bold text-gray-900 dark:text-white mb-2 group-hover:text-blue-600 dark:group-hover:text-blue-400 transition-colors">
+                    {project.title}
+                  </h3>
+                  <p className="text-xs font-bold text-blue-600 dark:text-blue-400 mb-4 uppercase tracking-wider">
+                    {project.subtitle}
+                  </p>
+
+                  <ul className="space-y-3 mb-6 flex-grow">
+                    {project.description.map((item, i) => (
+                      <li key={i} className="flex items-start gap-2.5 text-sm text-gray-600 dark:text-gray-300">
+                        <span className={`mt-1.5 w-1.5 h-1.5 rounded-full bg-gradient-to-r ${project.gradient} flex-shrink-0`} />
+                        <span className="leading-relaxed">{item}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <div className="pt-6 mt-auto border-t border-gray-100 dark:border-gray-800">
+                    <div className="flex flex-wrap gap-2">
+                      {project.tech.map((tech) => {
+                        const Icon = techIcons[tech]
+                        return (
+                          <span
+                            key={tech}
+                            className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-semibold bg-gray-50 dark:bg-gray-800/50 text-gray-600 dark:text-gray-300 rounded-lg border border-gray-100 dark:border-gray-700 group-hover:border-blue-100 dark:group-hover:border-blue-900/50 transition-colors"
+                          >
+                            {Icon && <Icon className="w-3.5 h-3.5 opacity-70" />}
+                            {tech}
+                          </span>
+                        )
+                      })}
+                    </div>
                   </div>
-                </div>
-
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">
-                  {project.title}
-                </h3>
-                <p className="text-xs font-semibold text-gray-500 dark:text-gray-400 mb-4 uppercase tracking-wide">
-                  {project.subtitle}
-                </p>
-
-                <ul className="space-y-2 mb-4 flex-grow">
-                  {project.description.map((item, i) => (
-                    <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-400">
-                      <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-blue-500 flex-shrink-0" />
-                      <span>{item}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <div className="flex flex-wrap gap-2">
-                  {project.tech.map((tech) => (
-                    <span
-                      key={tech}
-                      className="px-2.5 py-1 text-xs font-medium bg-gray-100 dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg"
-                    >
-                      {tech}
-                    </span>
-                  ))}
                 </div>
               </div>
-            </div>
-          ))}
+            )
+          })}
         </div>
       </div>
     </section>

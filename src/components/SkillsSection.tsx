@@ -7,11 +7,23 @@ import {
   Smartphone,
   Database,
   Cloud,
-  FlaskConical,
   Wrench,
-  Coffee,
-  Brain
+  Brain,
+  Share2,
+  Binary,
+  Workflow
 } from 'lucide-react'
+import {
+  SiJavascript, SiTypescript, SiPython, SiPhp,
+  SiReact, SiNextdotjs, SiAngular, SiTailwindcss, SiSass,
+  SiSpringboot, SiNodedotjs, SiDjango, SiFastapi,
+  SiAndroid, SiKotlin, SiFlutter,
+  SiMongodb, SiMysql, SiPostgresql, SiFirebase, SiSupabase,
+  SiAmazonaws, SiDocker, SiJenkins, SiGit, SiGithubactions, SiSonarqube,
+  SiPytorch, SiTensorflow, SiPowerbi,
+  SiJira, SiPostman, SiFigma, SiSwagger
+} from 'react-icons/si'
+import { FaJava } from 'react-icons/fa'
 
 const SkillsSection = () => {
   const skillCategories = [
@@ -23,11 +35,11 @@ const SkillsSection = () => {
       borderColor: 'border-blue-200 dark:border-blue-900',
       iconColor: 'text-blue-600 dark:text-blue-400',
       skills: [
-        { name: 'Java', level: 90 },
-        { name: 'JavaScript', level: 85 },
-        { name: 'TypeScript', level: 85 },
-        { name: 'Python', level: 75 },
-        { name: 'PHP', level: 70 }
+        { name: 'Java', icon: FaJava },
+        { name: 'JavaScript', icon: SiJavascript },
+        { name: 'TypeScript', icon: SiTypescript },
+        { name: 'Python', icon: SiPython },
+        { name: 'PHP', icon: SiPhp }
       ]
     },
     {
@@ -38,11 +50,11 @@ const SkillsSection = () => {
       borderColor: 'border-sky-200 dark:border-sky-900',
       iconColor: 'text-sky-600 dark:text-sky-400',
       skills: [
-        { name: 'React', level: 90 },
-        { name: 'Next.js', level: 85 },
-        { name: 'Angular', level: 80 },
-        { name: 'Tailwind CSS', level: 90 },
-        { name: 'SCSS', level: 85 }
+        { name: 'React', icon: SiReact },
+        { name: 'Next.js', icon: SiNextdotjs },
+        { name: 'Angular', icon: SiAngular },
+        { name: 'Tailwind CSS', icon: SiTailwindcss },
+        { name: 'SCSS', icon: SiSass }
       ]
     },
     {
@@ -53,11 +65,11 @@ const SkillsSection = () => {
       borderColor: 'border-green-200 dark:border-green-900',
       iconColor: 'text-green-600 dark:text-green-400',
       skills: [
-        { name: 'Spring Boot', level: 90 },
-        { name: 'Node.js', level: 85 },
-        { name: 'Django', level: 75 },
-        { name: 'Microservices', level: 80 },
-        { name: 'FastAPI', level: 75 }
+        { name: 'Spring Boot', icon: SiSpringboot },
+        { name: 'Node.js', icon: SiNodedotjs },
+        { name: 'Django', icon: SiDjango },
+        { name: 'Microservices', icon: Share2 },
+        { name: 'FastAPI', icon: SiFastapi }
       ]
     },
     {
@@ -68,10 +80,10 @@ const SkillsSection = () => {
       borderColor: 'border-orange-200 dark:border-orange-900',
       iconColor: 'text-orange-600 dark:text-orange-400',
       skills: [
-        { name: 'React Native', level: 85 },
-        { name: 'Android', level: 80 },
-        { name: 'Kotlin', level: 75 },
-        { name: 'Flutter', level: 70 }
+        { name: 'React Native', icon: SiReact },
+        { name: 'Android', icon: SiAndroid },
+        { name: 'Kotlin', icon: SiKotlin },
+        { name: 'Flutter', icon: SiFlutter }
       ]
     },
     {
@@ -82,11 +94,11 @@ const SkillsSection = () => {
       borderColor: 'border-indigo-200 dark:border-indigo-900',
       iconColor: 'text-indigo-600 dark:text-indigo-400',
       skills: [
-        { name: 'MongoDB', level: 85 },
-        { name: 'MySQL', level: 85 },
-        { name: 'PostgreSQL', level: 80 },
-        { name: 'Firebase', level: 80 },
-        { name: 'Supabase', level: 75 }
+        { name: 'MongoDB', icon: SiMongodb },
+        { name: 'MySQL', icon: SiMysql },
+        { name: 'PostgreSQL', icon: SiPostgresql },
+        { name: 'Firebase', icon: SiFirebase },
+        { name: 'Supabase', icon: SiSupabase }
       ]
     },
     {
@@ -97,12 +109,12 @@ const SkillsSection = () => {
       borderColor: 'border-cyan-200 dark:border-cyan-900',
       iconColor: 'text-cyan-600 dark:text-cyan-400',
       skills: [
-        { name: 'AWS', level: 80 },
-        { name: 'Docker', level: 85 },
-        { name: 'Jenkins', level: 80 },
-        { name: 'Git', level: 90 },
-        { name: 'GitHub Actions', level: 75 },
-        { name: 'SonarQube', level: 70 }
+        { name: 'AWS', icon: SiAmazonaws },
+        { name: 'Docker', icon: SiDocker },
+        { name: 'Jenkins', icon: SiJenkins },
+        { name: 'Git', icon: SiGit },
+        { name: 'GitHub Actions', icon: SiGithubactions },
+        { name: 'SonarQube', icon: SiSonarqube }
       ]
     },
     {
@@ -113,12 +125,12 @@ const SkillsSection = () => {
       borderColor: 'border-pink-200 dark:border-pink-900',
       iconColor: 'text-pink-600 dark:text-pink-400',
       skills: [
-        { name: 'Vector Embeddings', level: 80 },
-        { name: 'Python AI Stack', level: 85 },
-        { name: 'PyTorch', level: 75 },
-        { name: 'TensorFlow', level: 70 },
-        { name: 'ETL Pipelines', level: 75 },
-        { name: 'Power BI', level: 70 }
+        { name: 'Vector Embeddings', icon: Binary },
+        { name: 'Python AI Stack', icon: SiPython },
+        { name: 'PyTorch', icon: SiPytorch },
+        { name: 'TensorFlow', icon: SiTensorflow },
+        { name: 'ETL Pipelines', icon: Workflow },
+        { name: 'Power BI', icon: SiPowerbi }
       ]
     },
     {
@@ -129,10 +141,10 @@ const SkillsSection = () => {
       borderColor: 'border-teal-200 dark:border-teal-900',
       iconColor: 'text-teal-600 dark:text-teal-400',
       skills: [
-        { name: 'Jira', level: 85 },
-        { name: 'Postman', level: 90 },
-        { name: 'Figma', level: 75 },
-        { name: 'Swagger/OpenAPI', level: 80 }
+        { name: 'Jira', icon: SiJira },
+        { name: 'Postman', icon: SiPostman },
+        { name: 'Figma', icon: SiFigma },
+        { name: 'Swagger/OpenAPI', icon: SiSwagger }
       ]
     }
   ]
@@ -156,13 +168,13 @@ const SkillsSection = () => {
         </div>
 
         {/* Skills Grid */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {skillCategories.map((category) => {
             const Icon = category.icon
             return (
               <div
                 key={category.title}
-                className={`group relative overflow-hidden rounded-2xl border-2 ${category.borderColor} ${category.bgColor} hover:shadow-2xl transition-all duration-300`}
+                className={`group relative overflow-hidden rounded-2xl border ${category.borderColor} ${category.bgColor} hover:shadow-xl transition-all duration-300`}
               >
                 {/* Decorative elements */}
                 <div className="absolute -top-10 -right-10 w-32 h-32 bg-white dark:bg-gray-800 rounded-full opacity-50 group-hover:scale-150 transition-transform duration-500" />
@@ -171,71 +183,34 @@ const SkillsSection = () => {
                 <div className="relative p-6">
                   {/* Icon Header */}
                   <div className="flex items-center gap-3 mb-6">
-                    <div className={`w-12 h-12 rounded-xl ${category.bgColor} border-2 ${category.borderColor} flex items-center justify-center group-hover:scale-110 group-hover:rotate-6 transition-all duration-300`}>
-                      <Icon className={`w-6 h-6 ${category.iconColor}`} />
+                    <div className={`w-10 h-10 rounded-lg ${category.bgColor} border ${category.borderColor} flex items-center justify-center group-hover:scale-110 group-hover:rotate-3 transition-all duration-300`}>
+                      <Icon className={`w-5 h-5 ${category.iconColor}`} />
                     </div>
                     <h3 className="text-lg font-bold text-gray-900 dark:text-white">
                       {category.title}
                     </h3>
                   </div>
 
-                  {/* Skills with progress bars */}
-                  <div className="space-y-3">
-                    {category.skills.map((skill, index) => (
-                      <div key={skill.name} className="group/skill">
-                        <div className="flex items-center justify-between mb-1">
-                          <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                            {skill.name}
-                          </span>
-                          <span className={`text-xs font-semibold ${category.iconColor}`}>
-                            {skill.level}%
-                          </span>
-                        </div>
-                        <div className="h-2 bg-gray-200 dark:bg-gray-800 rounded-full overflow-hidden">
-                          <div
-                            className={`h-full bg-gradient-to-r ${category.color === 'blue' ? 'from-blue-400 to-blue-600' :
-                              category.color === 'sky' ? 'from-sky-400 to-sky-600' :
-                                category.color === 'green' ? 'from-green-400 to-green-600' :
-                                  category.color === 'orange' ? 'from-orange-400 to-orange-600' :
-                                    category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
-                                      category.color === 'cyan' ? 'from-cyan-400 to-cyan-600' :
-                                        category.color === 'pink' ? 'from-pink-400 to-pink-600' :
-                                          'from-teal-400 to-teal-600'
-                              } rounded-full transition-all duration-1000 ease-out group-hover/skill:shadow-lg`}
-                            style={{
-                              width: `${skill.level}%`,
-                              animation: `growWidth 1s ease-out ${index * 0.1}s both`
-                            }}
-                          />
-                        </div>
+                  {/* Skills Chips */}
+                  <div className="flex flex-wrap gap-2">
+                    {category.skills.map((skill) => (
+                      <div
+                        key={skill.name}
+                        className="flex items-center gap-2 px-3 py-2 bg-white/50 dark:bg-gray-800/50 backdrop-blur-sm rounded-lg border border-gray-100 dark:border-gray-700 hover:border-gray-300 dark:hover:border-gray-600 hover:shadow-sm transition-all duration-200 group/skill"
+                      >
+                        <skill.icon className={`w-4 h-4 ${category.iconColor} group-hover/skill:scale-110 transition-transform`} />
+                        <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
+                          {skill.name}
+                        </span>
                       </div>
                     ))}
                   </div>
                 </div>
-
-                {/* Bottom accent */}
-                <div className={`h-1 bg-gradient-to-r ${category.color === 'blue' ? 'from-blue-400 to-blue-600' :
-                  category.color === 'sky' ? 'from-sky-400 to-sky-600' :
-                    category.color === 'green' ? 'from-green-400 to-green-600' :
-                      category.color === 'orange' ? 'from-orange-400 to-orange-600' :
-                        category.color === 'indigo' ? 'from-indigo-400 to-indigo-600' :
-                          category.color === 'cyan' ? 'from-cyan-400 to-cyan-600' :
-                            category.color === 'pink' ? 'from-pink-400 to-pink-600' :
-                              'from-teal-400 to-teal-600'
-                  }`} />
               </div>
             )
           })}
         </div>
       </div>
-
-      <style jsx>{`
-        @keyframes growWidth {
-          from {
-            width: 0%;
-          }
-        }
-      `}</style>
     </section>
   )
 }

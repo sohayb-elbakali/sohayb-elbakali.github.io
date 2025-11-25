@@ -17,6 +17,8 @@ import CertificatesSection from '@/components/CertificatesSection'
 import ContactSection from '@/components/ContactSection'
 import Footer from '@/components/Footer'
 
+import MobileNavigation from '@/components/MobileNavigation'
+
 export default function Home() {
   return (
     <ThemeProvider>
@@ -26,7 +28,8 @@ export default function Home() {
         <AnimatedBackground />
         <FloatingIcons />
         <Navigation />
-        
+        <MobileNavigation />
+
         <HeroSection />
         <AboutSection />
         <SkillsSection />
