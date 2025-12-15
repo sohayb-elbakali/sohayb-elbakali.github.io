@@ -1,11 +1,11 @@
 'use client'
 
-import { Rocket, Brain, Globe, Smartphone, Server, Database, Layout, ListTodo, Map, Handshake } from 'lucide-react'
+import { Rocket, Brain, Globe, Smartphone, Server, Database, Layout, ListTodo, Map, Handshake, Cloud } from 'lucide-react'
 import {
   SiReact, SiSupabase, SiFastapi, SiRedux, SiJsonwebtokens,
   SiSpringboot, SiPostgresql, SiMysql, SiJenkins, SiDocker,
   SiNextdotjs, SiPhp, SiBootstrap, SiNodedotjs,
-  SiTailwindcss, SiTypescript, SiExpo, SiStripe, SiCloudinary,
+  SiTailwindcss, SiTypescript, SiExpo, SiStripe,
   SiVite, SiMongodb, SiMicrosoftsqlserver, SiSonarqube,
   SiFlutter, SiDart, SiFirebase, SiAngular, SiApachekafka, SiRedis
 } from 'react-icons/si'
@@ -38,7 +38,7 @@ const ProjectsSection = () => {
     "Tailwind": SiTailwindcss,
     "TypeScript": SiTypescript,
     "Stripe": SiStripe,
-    "Cloudinary": SiCloudinary,
+    "Cloudinary": Cloud,
     "Vite": SiVite,
     "SonarQube": SiSonarqube,
     "Flutter": SiFlutter,
@@ -135,7 +135,7 @@ const ProjectsSection = () => {
       title: "Green Wings",
       subtitle: "Enterprise E-Commerce",
       description: [
-        "Full-Stack Agile Scrum project: Spring Boot, Thymeleaf & SQL Server",
+        "Full-Stack Agile Scrum project: Spring Boot, Thymeleaf & PostgreSQL",
         "Advanced CI/CD: Jenkins Pipelines, Dockerization, SonarQube & Nexus",
         "High-performance architecture: MVC, Role-based Auth & <2s Response time"
       ],
