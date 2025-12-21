@@ -1,4 +1,3 @@
-
 'use client'
 import React from 'react'
 import dynamic from 'next/dynamic'
@@ -6,12 +5,11 @@ import { ThemeProvider } from '@/components/ThemeProvider'
 import Navigation from '@/components/Navigation'
 import ScrollProgress from '@/components/ScrollProgress'
 import AnimatedBackground from '@/components/AnimatedBackground'
-import FloatingIcons from '@/components/FloatingIcons'
 import PerformanceOptimizer from '@/components/PerformanceOptimizer'
 import HeroSection from '@/components/HeroSection'
 import Footer from '@/components/Footer'
 
-// Lazy load heavy components
+// Lazy load section components
 const AboutSection = dynamic(() => import('@/components/AboutSection'))
 const SkillsSection = dynamic(() => import('@/components/SkillsSection'))
 const ProjectsSection = dynamic(() => import('@/components/ProjectsSection'))
@@ -28,7 +26,6 @@ export default function Home() {
       <main className="min-h-screen relative overflow-x-hidden w-full">
         <ScrollProgress />
         <AnimatedBackground />
-        <FloatingIcons />
         <Navigation />
         <MobileNavigation />
 
