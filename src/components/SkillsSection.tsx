@@ -1,188 +1,97 @@
 'use client'
 
-import {
-  SiJavascript, SiTypescript, SiPython, SiPhp,
-  SiReact, SiNextdotjs, SiAngular, SiTailwindcss, SiSass,
-  SiSpringboot, SiNodedotjs, SiDjango, SiFastapi,
-  SiAndroid, SiKotlin, SiFlutter,
-  SiMongodb, SiMysql, SiPostgresql, SiFirebase, SiSupabase,
-  SiAmazonaws, SiDocker, SiJenkins, SiGit, SiGithubactions, SiSonarqube,
-  SiPytorch, SiTensorflow, SiPowerbi,
-  SiJira, SiPostman, SiFigma, SiSwagger
-} from 'react-icons/si'
-import { FaJava } from 'react-icons/fa'
 import { motion } from 'framer-motion'
 
 const SkillsSection = () => {
-  const skillCategories = [
+  const skillGroups = [
     {
-      title: 'Languages',
-      description: 'Core programming languages',
-      skills: [
-        { name: 'Java', icon: FaJava },
-        { name: 'JavaScript', icon: SiJavascript },
-        { name: 'TypeScript', icon: SiTypescript },
-        { name: 'Python', icon: SiPython },
-        { name: 'PHP', icon: SiPhp }
-      ]
+      category: 'Languages',
+      color: 'bg-blue-500',
+      lightBg: 'bg-blue-50 dark:bg-blue-950/20',
+      skills: ['Java', 'JavaScript', 'TypeScript', 'Python', 'PHP']
     },
     {
-      title: 'Frontend',
-      description: 'UI frameworks & styling',
-      skills: [
-        { name: 'React', icon: SiReact },
-        { name: 'Next.js', icon: SiNextdotjs },
-        { name: 'Angular', icon: SiAngular },
-        { name: 'Tailwind', icon: SiTailwindcss },
-        { name: 'SCSS', icon: SiSass }
-      ]
+      category: 'Frontend',
+      color: 'bg-cyan-500',
+      lightBg: 'bg-cyan-50 dark:bg-cyan-950/20',
+      skills: ['React', 'Next.js', 'Angular', 'Tailwind CSS', 'SCSS']
     },
     {
-      title: 'Backend',
-      description: 'Server-side technologies',
-      skills: [
-        { name: 'Spring Boot', icon: SiSpringboot },
-        { name: 'Node.js', icon: SiNodedotjs },
-        { name: 'Django', icon: SiDjango },
-        { name: 'FastAPI', icon: SiFastapi }
-      ]
+      category: 'Backend',
+      color: 'bg-emerald-500',
+      lightBg: 'bg-emerald-50 dark:bg-emerald-950/20',
+      skills: ['Spring Boot', 'Node.js', 'Django', 'FastAPI', 'Express']
     },
     {
-      title: 'Mobile',
-      description: 'Cross-platform development',
-      skills: [
-        { name: 'React Native', icon: SiReact },
-        { name: 'Flutter', icon: SiFlutter },
-        { name: 'Kotlin', icon: SiKotlin },
-        { name: 'Android', icon: SiAndroid }
-      ]
+      category: 'Mobile',
+      color: 'bg-violet-500',
+      lightBg: 'bg-violet-50 dark:bg-violet-950/20',
+      skills: ['React Native', 'Flutter', 'Kotlin', 'Expo']
     },
     {
-      title: 'Databases',
-      description: 'Data storage solutions',
-      skills: [
-        { name: 'PostgreSQL', icon: SiPostgresql },
-        { name: 'MongoDB', icon: SiMongodb },
-        { name: 'MySQL', icon: SiMysql },
-        { name: 'Firebase', icon: SiFirebase },
-        { name: 'Supabase', icon: SiSupabase }
-      ]
+      category: 'Databases',
+      color: 'bg-orange-500',
+      lightBg: 'bg-orange-50 dark:bg-orange-950/20',
+      skills: ['PostgreSQL', 'MongoDB', 'MySQL', 'Firebase', 'Supabase']
     },
     {
-      title: 'DevOps & Cloud',
-      description: 'Infrastructure & deployment',
-      skills: [
-        { name: 'AWS', icon: SiAmazonaws },
-        { name: 'Docker', icon: SiDocker },
-        { name: 'Jenkins', icon: SiJenkins },
-        { name: 'Git', icon: SiGit },
-        { name: 'GitHub Actions', icon: SiGithubactions }
-      ]
-    },
-    {
-      title: 'AI & Data',
-      description: 'Machine learning tools',
-      skills: [
-        { name: 'PyTorch', icon: SiPytorch },
-        { name: 'TensorFlow', icon: SiTensorflow },
-        { name: 'Power BI', icon: SiPowerbi }
-      ]
-    },
-    {
-      title: 'Tools',
-      description: 'Development workflow',
-      skills: [
-        { name: 'Jira', icon: SiJira },
-        { name: 'Postman', icon: SiPostman },
-        { name: 'Figma', icon: SiFigma },
-        { name: 'Swagger', icon: SiSwagger }
-      ]
+      category: 'DevOps & Cloud',
+      color: 'bg-rose-500',
+      lightBg: 'bg-rose-50 dark:bg-rose-950/20',
+      skills: ['AWS', 'Docker', 'Jenkins', 'GitHub Actions', 'Kubernetes']
     }
   ]
 
   return (
-    <section id="skills" className="py-24 px-6 relative overflow-hidden bg-gray-50 dark:bg-gray-900/50">
+    <section id="skills" className="py-16 sm:py-24 px-4 sm:px-6 relative overflow-hidden bg-gray-50 dark:bg-gray-900/50">
       {/* Section Separator */}
       <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-gray-200 dark:via-gray-800 to-transparent" />
 
-      <div className="max-w-6xl mx-auto">
+      <div className="max-w-5xl mx-auto">
         {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
-            Technical Skills
+        <div className="text-center mb-10 sm:mb-14">
+          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 dark:text-white mb-4">
+            Skills & Technologies
           </h2>
           <div className="w-12 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto rounded-full mb-4" />
-          <p className="text-gray-600 dark:text-gray-400 max-w-lg mx-auto">
-            Technologies and tools I use to bring ideas to life
+          <p className="text-sm sm:text-base text-gray-600 dark:text-gray-400 max-w-lg mx-auto">
+            Technologies I work with every day
           </p>
         </div>
 
-        {/* Skills Grid - Bento Layout */}
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-          {skillCategories.map((category, categoryIndex) => (
+        {/* Skills Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {skillGroups.map((group, groupIndex) => (
             <motion.div
-              key={category.title}
-              className={`group p-5 bg-white dark:bg-gray-900 border border-gray-100 dark:border-gray-800 rounded-2xl hover:border-gray-200 dark:hover:border-gray-700 hover:shadow-lg transition-all duration-300 ${categoryIndex === 0 || categoryIndex === 4 ? 'md:col-span-2 lg:col-span-1' : ''
-                }`}
+              key={group.category}
+              className={`p-5 sm:p-6 rounded-2xl ${group.lightBg} border border-gray-100 dark:border-gray-800`}
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
-              transition={{ duration: 0.3, delay: categoryIndex * 0.05 }}
+              transition={{ duration: 0.4, delay: groupIndex * 0.08 }}
             >
               {/* Category Header */}
-              <div className="mb-4">
-                <h3 className="text-base font-semibold text-gray-900 dark:text-white mb-0.5">
-                  {category.title}
+              <div className="flex items-center gap-2.5 mb-4">
+                <div className={`w-2.5 h-2.5 rounded-full ${group.color}`} />
+                <h3 className="text-sm font-bold text-gray-900 dark:text-white uppercase tracking-wide">
+                  {group.category}
                 </h3>
-                <p className="text-xs text-gray-500 dark:text-gray-500">
-                  {category.description}
-                </p>
               </div>
 
-              {/* Skills List */}
-              <div className="space-y-2">
-                {category.skills.map((skill, skillIndex) => (
-                  <div
-                    key={skill.name}
-                    className="flex items-center gap-3 py-1.5 group/skill"
+              {/* Skills */}
+              <div className="flex flex-wrap gap-2">
+                {group.skills.map((skill) => (
+                  <span
+                    key={skill}
+                    className="px-3 py-1.5 text-sm font-medium text-gray-700 dark:text-gray-300 bg-white dark:bg-gray-800 rounded-lg shadow-sm"
                   >
-                    <div className="w-8 h-8 rounded-lg bg-gray-50 dark:bg-gray-800 flex items-center justify-center group-hover/skill:bg-gray-100 dark:group-hover/skill:bg-gray-700 transition-colors">
-                      <skill.icon className="w-4 h-4 text-gray-600 dark:text-gray-400" />
-                    </div>
-                    <span className="text-sm font-medium text-gray-700 dark:text-gray-300">
-                      {skill.name}
-                    </span>
-                  </div>
+                    {skill}
+                  </span>
                 ))}
               </div>
             </motion.div>
           ))}
         </div>
-
-        {/* Summary Stats */}
-        <motion.div
-          className="mt-12 flex flex-wrap items-center justify-center gap-8 md:gap-12"
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.4, delay: 0.3 }}
-        >
-          {[
-            { value: '5+', label: 'Languages' },
-            { value: '8+', label: 'Frameworks' },
-            { value: '5+', label: 'Databases' },
-            { value: '6+', label: 'DevOps Tools' }
-          ].map((stat, index) => (
-            <div key={index} className="text-center">
-              <div className="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">
-                {stat.value}
-              </div>
-              <div className="text-xs text-gray-500 dark:text-gray-500 uppercase tracking-wider">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </motion.div>
       </div>
     </section>
   )

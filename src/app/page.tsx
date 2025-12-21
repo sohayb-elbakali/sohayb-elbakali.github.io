@@ -7,7 +7,6 @@ import ScrollProgress from '@/components/ScrollProgress'
 import AnimatedBackground from '@/components/AnimatedBackground'
 import PerformanceOptimizer from '@/components/PerformanceOptimizer'
 import HeroSection from '@/components/HeroSection'
-import Footer from '@/components/Footer'
 
 // Lazy load section components
 const AboutSection = dynamic(() => import('@/components/AboutSection'))
@@ -37,7 +36,6 @@ export default function Home() {
         <EducationSection />
         <CertificatesSection />
         <ContactSection />
-        <Footer />
       </main>
     </ThemeProvider>
   )
