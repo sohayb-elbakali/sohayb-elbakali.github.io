@@ -100,8 +100,10 @@ export default function ContactSection() {
         <div className="section-underline" />
       </motion.div>
 
-      <div className="grid lg:grid-cols-5 gap-8">
-        <motion.div variants={itemVariants} className="lg:col-span-2 space-y-3">
+      <div className="grid gap-6 lg:gap-8">
+        <motion.div variants={itemVariants} className="space-y-3">
+          {/* Phones only: on desktop the sidebar already shows these details. */}
+          <div className="lg:hidden space-y-3">
           {contactInfo.map((item) => {
             const Wrapper = item.href ? 'a' : 'div'
             return (
@@ -143,6 +145,7 @@ export default function ContactSection() {
               <span className="text-sm font-semibold">LinkedIn</span>
             </a>
           </div>
+          </div>
 
           <div className="p-4 rounded-2xl bg-brand-50 border border-brand-100">
             <p className="text-xs font-bold text-brand-700 uppercase tracking-wider mb-2 flex items-center gap-2">
@@ -155,7 +158,7 @@ export default function ContactSection() {
           </div>
         </motion.div>
 
-        <motion.div variants={itemVariants} className="lg:col-span-3">
+        <motion.div variants={itemVariants}>
           <div className="card p-6">
             <form onSubmit={handleSubmit} className="space-y-5">
               <div className="grid sm:grid-cols-2 gap-5">

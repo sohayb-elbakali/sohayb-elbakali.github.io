@@ -124,6 +124,18 @@ export default function ResumeSection() {
         ] },
     ]
 
+    // Official brand colour for each skill logo; anything missing falls back to the site blue.
+    const skillColors: Record<string, string> = {
+        'Java 17': '#E76F00', JavaScript: '#E5B700', TypeScript: '#3178C6', Python: '#3776AB', PHP: '#777BB4',
+        React: '#149ECA', 'Next.js': '#0F172A', 'Tailwind CSS': '#06B6D4', SCSS: '#CC6699', Redux: '#764ABC', Framer: '#0055FF', WordPress: '#21759B',
+        'Spring Boot': '#6DB33F', 'Node.js': '#5FA04E', FastAPI: '#009688', Express: '#0F172A', GraphQL: '#E10098',
+        'React Native': '#149ECA', Flutter: '#02569B', Expo: '#0F172A',
+        PostgreSQL: '#4169E1', MongoDB: '#47A248', MySQL: '#4479A1', Redis: '#DC382D', Supabase: '#3ECF8E', Prisma: '#2D3748', Mongoose: '#880000',
+        AWS: '#FF9900', Azure: '#0078D4', GCP: '#4285F4', Docker: '#2496ED', Jenkins: '#D24939', 'GitHub Actions': '#2088FF', Kubernetes: '#326CE5', Vercel: '#0F172A',
+        Keycloak: '#4D4D4D', 'JWT/OAuth2': '#D63AFF', RBAC: '#0E6BA8', 'Firebase Auth': '#FFA000',
+        Git: '#F05032', Jira: '#0052CC', SonarQube: '#4E9BCD', Kafka: '#231F20', 'Socket.io': '#0F172A', Postman: '#FF6C37', Figma: '#F24E1E',
+    }
+
     const certificates = [
         {
             title: 'AWS Cloud Technical Essentials',
@@ -286,7 +298,7 @@ export default function ResumeSection() {
                                         key={skill.name}
                                         className="px-2 py-1 bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm rounded-lg text-[11px] font-medium text-slate-700 transition-all flex items-center gap-1.5"
                                     >
-                                        <skill.icon className="w-3.5 h-3.5 text-brand-600" />
+                                        <skill.icon className="w-3.5 h-3.5 text-brand-600" style={{ color: skillColors[skill.name] }} />
                                         {skill.name}
                                     </span>
                                 ))}
