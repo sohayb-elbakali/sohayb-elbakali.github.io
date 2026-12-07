@@ -60,7 +60,7 @@ const projects: Project[] = [
         ],
         tech: ['React', 'Tailwind CSS', 'Python', 'FastAPI', 'Supabase', 'Vector Embeddings', 'AI/ML APIs'],
         featured: true,
-        images: ['/images/talentbrains/talent.webp'],
+        images: ['/images/talentbrains/landing.webp', '/images/talentbrains/dashboard.webp'],
     },
     {
         title: 'SkillSwap',
