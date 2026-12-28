@@ -45,7 +45,7 @@ const projects: Project[] = [
         ],
         tech: ['Next.js', 'React', 'Redux Toolkit', 'Node.js', 'Express.js', 'MongoDB', 'Mongoose', 'Socket.io', 'JWT', 'Tailwind CSS', 'Cloudinary'],
         featured: true,
-        images: ['/images/peertoo/peertoo1.webp', '/images/peertoo/peertoo2.webp'],
+        images: ['/images/peertoo/peertoo1.webp', '/images/peertoo/peertoo2.webp', '/images/peertoo/peertoo3.webp'],
     },
     {
         title: 'TalentBrains',
