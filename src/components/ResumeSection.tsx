@@ -1,337 +1,203 @@
 'use client'
 
-import { motion } from 'framer-motion'
-import { GraduationCap, Briefcase, Award, Code, Code2, Layout, Server, Smartphone, Database, Cloud, ShieldCheck, Wrench, MapPin, Calendar, type LucideIcon } from 'lucide-react'
-import {
-    SiAmazonaws, SiUdemy, SiHp, SiIbm,
-    SiJavascript, SiTypescript, SiPython, SiPhp,
-    SiReact, SiNextdotjs, SiTailwindcss, SiSass, SiRedux, SiFramer, SiWordpress,
-    SiSpringboot, SiNodedotjs, SiFastapi, SiExpress, SiGraphql,
-    SiFlutter, SiExpo,
-    SiPostgresql, SiMongodb, SiMysql, SiRedis, SiSupabase, SiPrisma, SiMongoose,
-    SiDocker, SiJenkins, SiGithubactions, SiKubernetes, SiVercel, SiMicrosoftazure, SiGooglecloud,
-    SiJsonwebtokens, SiFirebase,
-    SiGit, SiJira, SiSonarqube, SiApachekafka, SiSocketdotio, SiPostman, SiFigma
-} from 'react-icons/si'
-import { FaJava, FaKey } from 'react-icons/fa'
-import { tones, type Tone } from './theme'
+import { useState } from 'react'
+import { certificates, education, experience, skillColors, skills } from '@/data/resume'
+import { whereUsed } from '@/data/skillUsage'
+import type { Project } from '@/data/projects'
 
-export default function ResumeSection() {
-    const education = [
-        {
-            degree: 'Engineering Degree',
-            field: 'Information Systems and Digital Transformation',
-            school: 'School of Information Sciences (ESI)',
-            period: '2023 - 2026',
-            location: 'Rabat, Morocco',
-            current: false,
-        },
-        {
-            degree: 'Preparatory Classes (CPGE)',
-            field: 'Mathematics & Physics',
-            school: 'Moulay Alhassan Center',
-            period: '2021 - 2023',
-            location: 'Tangier, Morocco',
-            current: false,
-        },
-    ]
+const views = ['Experience', 'Skills', 'Education'] as const
+type View = (typeof views)[number]
 
-    const experience = [
-        {
-            title: 'End-of-Studies Intern',
-            company: 'BlueTalent Consulting',
-            period: 'Feb - Jul 2026',
-            location: 'Morocco',
-            context: 'Contributed to the development of BluePay, a multi-tenant SaaS Payroll and HRIS platform designed for Moroccan businesses.',
-            current: false,
-            description: [
-                'Built the payroll engine covering salary rules, CNSS/AMO contributions, and Personal Income Tax (IR), fully compliant with Moroccan regulations',
-                'Helped design the secure multi-tenant architecture with strict tenant data isolation and role-based access control',
-                'Ensured quality through TDD, unit testing, code reviews, and SonarQube analysis',
-                'Modeled complex business rules with HR and SAP Payroll consultants in an Agile Scrum team',
-            ],
-            tech: ['Java', 'Spring Boot', 'PostgreSQL', 'Next.js', 'Docker', 'Flyway', 'GitLab CI/CD', 'JUnit', 'Mockito', 'SonarQube'],
-        },
-        {
-            title: 'Full Stack Engineer Intern',
-            company: 'Marketing Confort',
-            period: 'July - Aug 2025',
-            location: 'Fes, Morocco',
-            context: 'Architected a modular Vehicle Rental Microservices Ecosystem designed for high availability and cross-platform accessibility.',
-            current: false,
-            description: [
-                'Built a modular Spring Boot microservices system, secured with Keycloak SSO, RBAC, and JWT/OAuth2',
-                'Delivered web (Next.js) and mobile (React Native) clients for real-time vehicle reservations',
-                'Containerized services with Docker and deployed on AWS (EC2, S3) via Jenkins CI/CD',
-            ],
-            tech: ['Spring Boot', 'Next.js', 'React Native', 'Keycloak', 'PostgreSQL', 'Docker', 'AWS', 'Jenkins'],
-        },
-        {
-            title: 'Backend Development Intern',
-            company: 'Amendis (Veolia Group)',
-            period: 'Aug 2024',
-            location: 'Tétouan, Morocco',
-            context: 'Re-engineered a legacy Complaint Management System into a fully digital, automated workflow.',
-            current: false,
-            description: [
-                'Replaced a manual legacy workflow with a digital system automating client claims from submission to resolution',
-                'Built secure PHP/MySQL backend modules on an MVC structure with normalized schemas and optimized SQL queries',
-                'Added admin dashboards for real-time ticket tracking, cutting manual workload',
-            ],
-            tech: ['PHP', 'MySQL', 'MVC', 'SQL Optimization', 'JavaScript', 'HTML/CSS'],
-        },
-        {
-            title: 'Freelance Developer',
-            company: 'Self-Employed',
-            period: '2023 - 2025',
-            location: 'Remote',
-            context: 'Designed and built e-commerce websites for small businesses and independent sellers, from custom Next.js storefronts to WordPress shops.',
-            current: false,
-            description: [
-                'Built custom e-commerce storefronts with Next.js and React: product catalogs, search and filters, cart, and checkout flows',
-                'Delivered WordPress/WooCommerce shops that clients manage themselves, with custom themes and product management',
-                'Made stores fast, mobile-first, and SEO-friendly to help clients get found and convert visitors into buyers',
-                'Handled each project end to end, from gathering requirements to deployment, hosting, and ongoing maintenance',
-            ],
-            tech: ['Next.js', 'React', 'Tailwind CSS', 'WordPress', 'WooCommerce', 'Vercel'],
-        },
-    ]
+const usage = Object.fromEntries(
+    skills.flatMap((group) => group.items.map((skill) => [skill.name, whereUsed(skill.name)]))
+)
 
-    const skills: { category: string; icon: LucideIcon; tone: Tone; items: { name: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }> }[] }[] = [
-        { category: 'Languages', icon: Code2, tone: 'blue', items: [
-            {name: 'Java 17', icon: FaJava}, {name: 'JavaScript', icon: SiJavascript}, {name: 'TypeScript', icon: SiTypescript}, {name: 'Python', icon: SiPython}, {name: 'PHP', icon: SiPhp}
-        ] },
-        { category: 'Frontend', icon: Layout, tone: 'cyan', items: [
-            {name: 'React', icon: SiReact}, {name: 'Next.js', icon: SiNextdotjs}, {name: 'Tailwind CSS', icon: SiTailwindcss}, {name: 'SCSS', icon: SiSass}, {name: 'Redux', icon: SiRedux}, {name: 'Framer', icon: SiFramer}, {name: 'WordPress', icon: SiWordpress}
-        ] },
-        { category: 'Backend', icon: Server, tone: 'teal', items: [
-            {name: 'Spring Boot', icon: SiSpringboot}, {name: 'Node.js', icon: SiNodedotjs}, {name: 'FastAPI', icon: SiFastapi}, {name: 'Express', icon: SiExpress}, {name: 'GraphQL', icon: SiGraphql}
-        ] },
-        { category: 'Mobile', icon: Smartphone, tone: 'sky', items: [
-            {name: 'React Native', icon: SiReact}, {name: 'Flutter', icon: SiFlutter}, {name: 'Expo', icon: SiExpo}
-        ] },
-        { category: 'Databases & ORMs', icon: Database, tone: 'navy', items: [
-            {name: 'PostgreSQL', icon: SiPostgresql}, {name: 'MongoDB', icon: SiMongodb}, {name: 'MySQL', icon: SiMysql}, {name: 'Redis', icon: SiRedis}, {name: 'Supabase', icon: SiSupabase}, {name: 'Prisma', icon: SiPrisma}, {name: 'Mongoose', icon: SiMongoose}
-        ] },
-        { category: 'DevOps & Cloud', icon: Cloud, tone: 'brand', items: [
-            {name: 'AWS', icon: SiAmazonaws}, {name: 'Azure', icon: SiMicrosoftazure}, {name: 'GCP', icon: SiGooglecloud}, {name: 'Docker', icon: SiDocker}, {name: 'Jenkins', icon: SiJenkins}, {name: 'GitHub Actions', icon: SiGithubactions}, {name: 'Kubernetes', icon: SiKubernetes}, {name: 'Vercel', icon: SiVercel}
-        ] },
-        { category: 'Security', icon: ShieldCheck, tone: 'blue', items: [
-            {name: 'Keycloak', icon: FaKey}, {name: 'JWT/OAuth2', icon: SiJsonwebtokens}, {name: 'RBAC', icon: ShieldCheck}, {name: 'Firebase Auth', icon: SiFirebase}
-        ] },
-        { category: 'Tools', icon: Wrench, tone: 'teal', items: [
-            {name: 'Git', icon: SiGit}, {name: 'Jira', icon: SiJira}, {name: 'SonarQube', icon: SiSonarqube}, {name: 'Kafka', icon: SiApachekafka}, {name: 'Socket.io', icon: SiSocketdotio}, {name: 'Postman', icon: SiPostman}, {name: 'Figma', icon: SiFigma}
-        ] },
-    ]
+export default function ResumeSection({ onOpenProject }: { onOpenProject: (project: Project) => void }) {
+    const [view, setView] = useState<View>('Experience')
+    const [company, setCompany] = useState(experience[0].company)
 
-    // Official brand colour for each skill logo; anything missing falls back to the site blue.
-    const skillColors: Record<string, string> = {
-        'Java 17': '#E76F00', JavaScript: '#E5B700', TypeScript: '#3178C6', Python: '#3776AB', PHP: '#777BB4',
-        React: '#149ECA', 'Next.js': '#0F172A', 'Tailwind CSS': '#06B6D4', SCSS: '#CC6699', Redux: '#764ABC', Framer: '#0055FF', WordPress: '#21759B',
-        'Spring Boot': '#6DB33F', 'Node.js': '#5FA04E', FastAPI: '#009688', Express: '#0F172A', GraphQL: '#E10098',
-        'React Native': '#149ECA', Flutter: '#02569B', Expo: '#0F172A',
-        PostgreSQL: '#4169E1', MongoDB: '#47A248', MySQL: '#4479A1', Redis: '#DC382D', Supabase: '#3ECF8E', Prisma: '#2D3748', Mongoose: '#880000',
-        AWS: '#FF9900', Azure: '#0078D4', GCP: '#4285F4', Docker: '#2496ED', Jenkins: '#D24939', 'GitHub Actions': '#2088FF', Kubernetes: '#326CE5', Vercel: '#0F172A',
-        Keycloak: '#4D4D4D', 'JWT/OAuth2': '#D63AFF', RBAC: '#0E6BA8', 'Firebase Auth': '#FFA000',
-        Git: '#F05032', Jira: '#0052CC', SonarQube: '#4E9BCD', Kafka: '#231F20', 'Socket.io': '#0F172A', Postman: '#FF6C37', Figma: '#F24E1E',
-    }
-
-    const certificates = [
-        {
-            title: 'AWS Cloud Technical Essentials',
-            issuer: 'Amazon Web Services',
-            date: 'Mar 2025',
-            Icon: SiAmazonaws,
-        },
-        {
-            title: 'React & Node.js Full-Stack',
-            issuer: 'Udemy',
-            date: 'Nov 2024',
-            Icon: SiUdemy,
-        },
-        {
-            title: 'Agile Project Management',
-            issuer: 'HP LIFE',
-            date: 'Oct 2024',
-            Icon: SiHp,
-        },
-        {
-            title: 'Python for Data Science & AI',
-            issuer: 'IBM',
-            date: '2024',
-            Icon: SiIbm,
-        },
-    ]
-
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.1 },
-        },
-    }
-
-    const itemVariants = {
-        hidden: { opacity: 0, y: 20 },
-        visible: { opacity: 1, y: 0 },
+    const showJob = (name: string) => {
+        setCompany(name)
+        setView('Experience')
     }
 
     return (
-        <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate="visible"
-        >
-            <motion.div variants={itemVariants} className="mb-6">
-                <h2 className="text-2xl lg:text-3xl font-extrabold text-brand-900 tracking-tight">Resume</h2>
-                <div className="section-underline" />
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="mb-10">
-                <SectionHeading icon={Briefcase} title="Experience" tone="brand" />
-
-                <div className="space-y-4 ml-4 border-l-2 border-brand-100 pl-6">
-                    {experience.map((exp) => (
-                        <div key={exp.company} className="relative card p-4 sm:p-5">
-                            <TimelineDot active={exp.current} />
-
-                            <div className="flex flex-wrap items-start justify-between gap-x-3 gap-y-1">
-                                <div className="min-w-0">
-                                    <h4 className="text-[15px] font-bold text-brand-900">{exp.title}</h4>
-                                    <p className="text-sm font-semibold text-brand-600">{exp.company}</p>
-                                </div>
-                                <div className="flex items-center gap-2">
-                                    {exp.current && <CurrentBadge />}
-                                    <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-xs font-semibold tabular-nums">
-                                        <Calendar className="w-3 h-3" />
-                                        {exp.period}
-                                    </span>
-                                </div>
-                            </div>
-                            <p className="text-xs text-slate-400 mt-1 flex items-center gap-1">
-                                <MapPin className="w-3 h-3" />
-                                {exp.location}
-                            </p>
-
-                            <p className="text-sm text-slate-600 leading-relaxed mt-3">{exp.context}</p>
-
-                            <ul className="mt-2 space-y-1.5">
-                                {exp.description.map((item, i) => (
-                                    <li key={i} className="flex items-start gap-2.5 text-[13px] text-slate-600 leading-relaxed">
-                                        <span className="mt-[7px] w-1.5 h-1.5 rounded-full bg-brand-500 flex-shrink-0" />
-                                        <span>{item}</span>
-                                    </li>
-                                ))}
-                            </ul>
-
-                            <div className="flex flex-wrap gap-1.5 mt-3">
-                                {exp.tech.map((tech) => (
-                                    <span key={tech} className="chip">{tech}</span>
-                                ))}
-                            </div>
-                        </div>
+        <div>
+            <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
+                <div className="flex flex-wrap items-baseline gap-x-5">
+                    <h2 className="rise heading">{view}</h2>
+                    {view === 'Skills' && <p className="text-slate-700">Click an underlined skill to see where I used it.</p>}
+                </div>
+                <div role="group" aria-label="Resume sections" className="flex gap-2">
+                    {views.map((name) => (
+                        <button
+                            key={name}
+                            type="button"
+                            aria-pressed={name === view}
+                            onClick={() => setView(name)}
+                            className="key"
+                        >
+                            {name}
+                        </button>
                     ))}
                 </div>
-            </motion.div>
-
-            <motion.div variants={itemVariants} className="grid grid-cols-1 xl:grid-cols-2 gap-8 mb-10">
-                <div>
-                    <SectionHeading icon={GraduationCap} title="Education" tone="teal" />
-                    <div className="space-y-3 ml-4 border-l-2 border-brand-100 pl-6">
-                        {education.map((edu) => (
-                            <div key={edu.degree} className="relative card p-4">
-                                <TimelineDot active={edu.current} color="bg-teal-500" />
-                                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
-                                    <h4 className="text-[15px] font-bold text-brand-900">{edu.degree}</h4>
-                                    <div className="flex items-center gap-2">
-                                        {edu.current && <CurrentBadge />}
-                                        <span className="px-2 py-0.5 rounded-md bg-brand-50 text-brand-700 text-xs font-semibold tabular-nums">{edu.period}</span>
-                                    </div>
-                                </div>
-                                <p className="text-sm font-semibold text-brand-600 mt-1">{edu.school}</p>
-                                <p className="text-[13px] text-slate-600">{edu.field}</p>
-                                <p className="text-xs text-slate-400 mt-0.5 flex items-center gap-1">
-                                    <MapPin className="w-3 h-3" />
-                                    {edu.location}
-                                </p>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-
-                <div>
-                    <SectionHeading icon={Award} title="Certifications" tone="navy" />
-                    <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-1 gap-2.5">
-                        {certificates.map((cert) => (
-                            <div
-                                key={cert.title}
-                                className="card card-interactive flex items-center gap-3 px-3.5 py-3"
-                            >
-                                <div className={`w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 ${tones.brand}`}>
-                                    <cert.Icon className="w-5 h-5" />
-                                </div>
-                                <div className="min-w-0">
-                                    <h4 className="text-brand-900 text-[13px] font-semibold truncate">{cert.title}</h4>
-                                    <p className="text-slate-500 text-xs">{cert.issuer} · {cert.date}</p>
-                                </div>
-                            </div>
-                        ))}
-                    </div>
-                </div>
-            </motion.div>
-
-            <motion.div variants={itemVariants}>
-                <SectionHeading icon={Code} title="Skills" tone="cyan" />
-
-                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3">
-                    {skills.map((group) => (
-                        <div key={group.category} className="card card-interactive p-4">
-                            <h4 className="text-brand-900 text-[13px] font-bold mb-3 flex items-center gap-2.5">
-                                <span className={`w-8 h-8 rounded-lg flex items-center justify-center ${tones[group.tone]}`}>
-                                    <group.icon className="w-4 h-4" />
-                                </span>
-                                {group.category}
-                            </h4>
-                            <div className="flex flex-wrap gap-1.5">
-                                {group.items.map((skill) => (
-                                    <span
-                                        key={skill.name}
-                                        className="px-2 py-1 bg-white border border-slate-200 hover:border-slate-300 hover:shadow-sm rounded-lg text-[11px] font-medium text-slate-700 transition-all flex items-center gap-1.5"
-                                    >
-                                        <skill.icon className="w-3.5 h-3.5 text-brand-600" style={{ color: skillColors[skill.name] }} />
-                                        {skill.name}
-                                    </span>
-                                ))}
-                            </div>
-                        </div>
-                    ))}
-                </div>
-            </motion.div>
-        </motion.div>
-    )
-}
-
-function SectionHeading({ icon: Icon, title, tone }: { icon: LucideIcon; title: string; tone: Tone }) {
-    return (
-        <div className="flex items-center gap-3 mb-4">
-            <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${tones[tone]}`}>
-                <Icon className="w-5 h-5" />
             </div>
-            <h3 className="text-lg font-bold text-brand-900">{title}</h3>
+
+            <div key={view} className="rise mt-5">
+                {view === 'Experience' && <Experience company={company} onSelect={setCompany} />}
+                {view === 'Skills' && <Skills onOpenProject={onOpenProject} onShowJob={showJob} />}
+                {view === 'Education' && <Education />}
+            </div>
         </div>
     )
 }
 
-function TimelineDot({ active, color = 'bg-brand-500' }: { active: boolean; color?: string }) {
+function Experience({ company, onSelect }: { company: string; onSelect: (company: string) => void }) {
+    const job = experience.find((j) => j.company === company) ?? experience[0]
     return (
-        <div className={`absolute -left-[31px] top-6 w-3 h-3 rounded-full ring-4 ring-white shadow ${active ? 'bg-brand-400' : color}`} />
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <ul className="grid grid-cols-2 gap-1.5 lg:col-span-4 lg:flex lg:flex-col lg:gap-1">
+                {experience.map((j) => {
+                    const active = j.company === job.company
+                    return (
+                        <li key={j.company}>
+                            <button
+                                type="button"
+                                aria-pressed={active}
+                                onClick={() => onSelect(j.company)}
+                                className={`h-full w-full rounded-md px-3.5 py-3 text-left transition-colors ${active ? 'bg-brand-200' : 'bg-brand-50 lg:bg-transparent hover:bg-brand-50'}`}
+                            >
+                                <span className="block font-bold leading-snug">{j.company === 'Self-Employed' ? 'Freelance' : j.company}</span>
+                                <span className={`mt-0.5 block text-sm text-slate-600`}>{j.period}</span>
+                            </button>
+                        </li>
+                    )
+                })}
+            </ul>
+            <article key={job.company} className="rise lg:col-span-8">
+                <h3 className="text-xl font-bold">{job.title}</h3>
+                <p className="mt-0.5 font-medium text-brand-600">{job.company}, {job.location}</p>
+                <p className="mt-4 text-xl font-medium leading-snug">{job.summary}</p>
+                <ul className="mt-4 max-w-[62ch] list-disc space-y-2.5 pl-5 leading-relaxed text-slate-700 marker:text-brand-500">
+                    {job.highlights.map((item) => <li key={item}>{item}</li>)}
+                </ul>
+                <ul className="mt-6 flex flex-wrap gap-1.5">
+                    {job.tech.map((tech) => (
+                        <li key={tech} className="rounded bg-brand-50 px-2 py-1 text-sm font-medium text-brand-800">{tech}</li>
+                    ))}
+                </ul>
+            </article>
+        </div>
     )
 }
 
-function CurrentBadge() {
+const uses = (name: string) => usage[name].projects.length + usage[name].jobs.length
+const mostUsed = skills
+    .flatMap((group) => group.items)
+    .sort((a, b) => uses(b.name) - uses(a.name))
+    .slice(0, 6)
+
+function Skills({ onOpenProject, onShowJob }: { onOpenProject: (project: Project) => void; onShowJob: (company: string) => void }) {
+    const [selected, setSelected] = useState(mostUsed[0].name)
+    const { projects, jobs } = usage[selected]
+
     return (
-        <span className="px-1.5 py-0.5 bg-emerald-50 ring-1 ring-inset ring-emerald-200 rounded-md text-[10px] text-emerald-700 font-bold uppercase tracking-wide">
-            Current
-        </span>
+        <div className="grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-4">
+                <h3 className="font-bold">Most used</h3>
+                <ul className="mt-2 grid grid-cols-3 gap-2">
+                    {mostUsed.map((skill, i) => {
+                        const active = skill.name === selected
+                        return (
+                            <li key={skill.name} className="flip-in" style={{ '--i': i } as React.CSSProperties}>
+                                <button
+                                    type="button"
+                                    aria-pressed={active}
+                                    onClick={() => setSelected(skill.name)}
+                                    className={`flex w-full flex-col items-center gap-1 rounded-md px-0.5 py-3 lg:py-2 transition-colors ${active ? 'bg-brand-200 ring-2 ring-brand-800' : 'bg-brand-50 hover:bg-brand-100'}`}
+                                >
+                                    <skill.icon className="h-9 w-9 lg:h-8 lg:w-8" style={{ color: skillColors[skill.name] }} />
+                                    <span className="mt-1 whitespace-nowrap text-[0.95rem] font-bold leading-tight lg:text-[0.88rem]">{skill.name}</span>
+                                    <span className="text-[0.8rem] leading-tight text-slate-600">Used {uses(skill.name)} times</span>
+                                </button>
+                            </li>
+                        )
+                    })}
+                </ul>
+
+                <div key={selected} aria-live="polite" className="rise mt-3 rounded-md bg-brand-100 px-4 py-3 lg:min-h-[8rem]">
+                    <p><strong className="text-lg">{selected}</strong> used in</p>
+                    <p className="mt-1 flex flex-wrap gap-x-3 gap-y-1 lg:text-[0.92rem] lg:leading-snug">
+                        {projects.map((p) => (
+                            <button key={p.title} type="button" aria-haspopup="dialog" onClick={() => onOpenProject(p)} className="link">{p.title}</button>
+                        ))}
+                        {jobs.map((j) => (
+                            <button key={j.company} type="button" onClick={() => onShowJob(j.company)} className="link">{j.company === 'Self-Employed' ? 'Freelance work' : j.company}</button>
+                        ))}
+                    </p>
+                </div>
+            </div>
+
+            <dl className="lg:col-span-8">
+                {skills.map((group) => (
+                    <div key={group.category} className="border-t border-slate-200 py-2.5 first:border-t-0 first:pt-0 sm:flex sm:gap-4 lg:py-[0.3rem]">
+                        <dt className="font-bold leading-snug sm:w-24 sm:flex-shrink-0 sm:pt-1 lg:text-[0.92rem]">{group.category}</dt>
+                        <dd className="mt-1 flex flex-wrap gap-x-1 sm:mt-0">
+                            {group.items.map((skill) => {
+                                const used = uses(skill.name) > 0
+                                const active = skill.name === selected
+                                const base = 'flex min-h-[40px] items-center gap-1.5 whitespace-nowrap rounded px-1.5 text-[0.95rem] font-medium lg:min-h-[1.75rem] lg:text-sm'
+                                const label = (
+                                    <>
+                                        <skill.icon className="h-[1.15rem] w-[1.15rem] flex-shrink-0" style={{ color: active ? '#fff' : skillColors[skill.name] }} />
+                                        <span className={used && !active ? 'underline decoration-slate-400 decoration-dotted underline-offset-4' : ''}>{skill.name}</span>
+                                    </>
+                                )
+                                return used ? (
+                                    <button key={skill.name} type="button" aria-pressed={active} onClick={() => setSelected(skill.name)} className={`${base} transition-colors ${active ? 'bg-brand-800 text-white' : 'hover:bg-brand-100'}`}>
+                                        {label}
+                                    </button>
+                                ) : (
+                                    <span key={skill.name} className={base}>{label}</span>
+                                )
+                            })}
+                        </dd>
+                    </div>
+                ))}
+            </dl>
+        </div>
+    )
+}
+
+function Education() {
+    return (
+        <div className="grid gap-10 lg:grid-cols-2">
+            <ul className="space-y-7">
+                {education.map((item) => (
+                    <li key={item.degree}>
+                        <h3 className="text-xl font-bold">{item.degree}</h3>
+                        <p className="mt-1 text-slate-700">{item.field}</p>
+                        <p className="mt-1 font-medium text-brand-600">{item.school}</p>
+                        <p className="mt-1 text-sm text-slate-600">{item.period}, {item.location}</p>
+                    </li>
+                ))}
+            </ul>
+            <div>
+                <h3 className="text-xl font-bold">Certifications</h3>
+                <ul className="mt-4 space-y-4">
+                    {certificates.map((cert) => (
+                        <li key={cert.title} className="flex items-center gap-4">
+                            <span className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded bg-brand-100 text-brand-800">
+                                <cert.Icon className="h-6 w-6" />
+                            </span>
+                            <div>
+                                <h4 className="font-bold leading-snug">{cert.title}</h4>
+                                <p className="text-sm text-slate-600">{cert.issuer}, {cert.date}</p>
+                            </div>
+                        </li>
+                    ))}
+                </ul>
+            </div>
+        </div>
     )
 }

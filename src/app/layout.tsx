@@ -1,11 +1,21 @@
 import type { Metadata } from 'next'
+import localFont from 'next/font/local'
 import './globals.css'
+
+// Archivo (SIL Open Font License), bundled so it never depends on Google Fonts.
+const archivo = localFont({
+  src: './fonts/archivo-latin.woff2',
+  weight: '100 900',
+  variable: '--font-archivo',
+  display: 'swap',
+  declarations: [{ prop: 'font-stretch', value: '62% 125%' }],
+})
 
 export const viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#f4fafd',
+  themeColor: '#EDEFF1',
 }
 
 export const metadata: Metadata = {
@@ -71,12 +81,8 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en">
-      <head>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
-      </head>
-      <body className="text-slate-900 min-h-screen">
+    <html lang="en" className={archivo.variable}>
+      <body className="font-sans">
         {children}
       </body>
     </html>

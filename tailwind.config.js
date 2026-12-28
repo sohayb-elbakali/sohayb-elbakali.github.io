@@ -3,6 +3,7 @@ module.exports = {
   content: [
     './src/components/**/*.{ts,tsx}',
     './src/app/**/*.{ts,tsx}',
+    './src/data/**/*.{ts,tsx}',
   ],
   future: {
     // Prevents hover styles from sticking after a tap on touch screens.
@@ -11,22 +12,23 @@ module.exports = {
   theme: {
     extend: {
       colors: {
+        // The palette itself lives in src/app/globals.css (:root).
         brand: {
-          50: '#EDF9FE',
-          100: '#D3F0FC',
-          200: '#A6E1FA',
-          300: '#6CC6EF',
-          400: '#2FA3DB',
-          500: '#1784C7',
-          600: '#0E6BA8',
-          700: '#0B5687',
-          800: '#0A2472',
-          900: '#001C55',
-          950: '#00072D',
+          50: 'rgb(var(--brand-50) / <alpha-value>)',
+          100: 'rgb(var(--brand-100) / <alpha-value>)',
+          200: 'rgb(var(--brand-200) / <alpha-value>)',
+          300: 'rgb(var(--brand-300) / <alpha-value>)',
+          400: 'rgb(var(--brand-400) / <alpha-value>)',
+          500: 'rgb(var(--brand-500) / <alpha-value>)',
+          600: 'rgb(var(--brand-600) / <alpha-value>)',
+          700: 'rgb(var(--brand-700) / <alpha-value>)',
+          800: 'rgb(var(--brand-800) / <alpha-value>)',
+          900: 'rgb(var(--brand-900) / <alpha-value>)',
+          950: 'rgb(var(--brand-950) / <alpha-value>)',
         },
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
+        sans: ['var(--font-archivo)', 'system-ui', 'sans-serif'],
       },
     },
   },
