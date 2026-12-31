@@ -1,4 +1,4 @@
-import { ShieldCheck } from 'lucide-react'
+import { Bot, Brain, ShieldCheck, Workflow } from 'lucide-react'
 import {
     SiAmazonaws, SiUdemy, SiHp, SiIbm,
     SiJavascript, SiTypescript, SiPython, SiPhp,
@@ -6,9 +6,9 @@ import {
     SiSpringboot, SiNodedotjs, SiFastapi, SiExpress, SiGraphql,
     SiFlutter, SiExpo,
     SiPostgresql, SiMongodb, SiMysql, SiRedis, SiSupabase, SiPrisma, SiMongoose,
-    SiDocker, SiJenkins, SiGithubactions, SiKubernetes, SiVercel, SiMicrosoftazure, SiGooglecloud,
+    SiDocker, SiJenkins, SiGithubactions, SiGitlab, SiKubernetes, SiVercel, SiMicrosoftazure, SiGooglecloud,
     SiJsonwebtokens, SiFirebase,
-    SiGit, SiJira, SiSonarqube, SiApachekafka, SiSocketdotio, SiPostman, SiFigma
+    SiGit, SiJira, SiJunit5, SiSonarqube, SiApachekafka, SiSocketdotio, SiPostman, SiFigma
 } from 'react-icons/si'
 import { FaJava, FaKey } from 'react-icons/fa'
 
@@ -41,7 +41,8 @@ export const experience = [
             'Helped design secure multi-tenant data isolation and role-based access',
             'Worked test-first, with code reviews and SonarQube',
         ],
-        period: 'Feb - Jul 2026',
+        period: 'Feb 2026 – Jul 2026',
+        duration: '6 months',
         location: 'Morocco',
         context: 'Contributed to the development of BluePay, a multi-tenant SaaS Payroll and HRIS platform designed for Moroccan businesses.',
         description: [
@@ -59,9 +60,11 @@ export const experience = [
         highlights: [
             'Built the Spring Boot microservices, secured with Keycloak single sign-on',
             'Delivered Next.js and React Native apps for real-time reservations',
+            'Cut API response times by about 30% with faster SQL queries and pagination',
             'Deployed on AWS with Docker and Jenkins',
         ],
-        period: 'July - Aug 2025',
+        period: 'Jul 2025 – Aug 2025',
+        duration: '2 months',
         location: 'Fes, Morocco',
         context: 'Architected a modular Vehicle Rental Microservices Ecosystem designed for high availability and cross-platform accessibility.',
         description: [
@@ -81,6 +84,7 @@ export const experience = [
             'Added dashboards to track tickets in real time',
         ],
         period: 'Aug 2024',
+        duration: '1 month',
         location: 'Tétouan, Morocco',
         context: 'Re-engineered a legacy Complaint Management System into a fully digital, automated workflow.',
         description: [
@@ -99,7 +103,8 @@ export const experience = [
             'Delivered WooCommerce shops that clients manage themselves',
             'Handled every step, from requirements to hosting and maintenance',
         ],
-        period: '2023 - 2025',
+        period: '2023 – 2025',
+        duration: 'Alongside my studies',
         location: 'Remote',
         context: 'Designed and built e-commerce websites for small businesses and independent sellers, from custom Next.js storefronts to WordPress shops.',
         description: [
@@ -113,29 +118,32 @@ export const experience = [
 ]
 
 export const skills: { category: string; items: { name: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }> }[] }[] = [
-    { category: 'Languages', items: [
-        {name: 'Java 17', icon: FaJava}, {name: 'JavaScript', icon: SiJavascript}, {name: 'TypeScript', icon: SiTypescript}, {name: 'Python', icon: SiPython}, {name: 'PHP', icon: SiPhp}
+    { category: 'Backend', items: [
+        { name: 'Java 17', icon: FaJava }, { name: 'Spring Boot', icon: SiSpringboot }, { name: 'Node.js', icon: SiNodedotjs }, { name: 'Express', icon: SiExpress }, { name: 'FastAPI', icon: SiFastapi }, { name: 'GraphQL', icon: SiGraphql }, { name: 'Kafka', icon: SiApachekafka }, { name: 'Socket.io', icon: SiSocketdotio }
     ] },
     { category: 'Frontend', items: [
-        {name: 'React', icon: SiReact}, {name: 'Next.js', icon: SiNextdotjs}, {name: 'Tailwind CSS', icon: SiTailwindcss}, {name: 'SCSS', icon: SiSass}, {name: 'Redux', icon: SiRedux}, {name: 'Framer', icon: SiFramer}, {name: 'WordPress', icon: SiWordpress}
+        { name: 'React', icon: SiReact }, { name: 'Next.js', icon: SiNextdotjs }, { name: 'Tailwind CSS', icon: SiTailwindcss }, { name: 'Redux', icon: SiRedux }, { name: 'SCSS', icon: SiSass }, { name: 'Framer', icon: SiFramer }, { name: 'WordPress', icon: SiWordpress }
     ] },
-    { category: 'Backend', items: [
-        {name: 'Spring Boot', icon: SiSpringboot}, {name: 'Node.js', icon: SiNodedotjs}, {name: 'FastAPI', icon: SiFastapi}, {name: 'Express', icon: SiExpress}, {name: 'GraphQL', icon: SiGraphql}
+    { category: 'AI & Automation', items: [
+        { name: 'AI Agents', icon: Bot }, { name: 'LLM APIs', icon: Brain }, { name: 'n8n', icon: Workflow }
+    ] },
+    { category: 'Cloud & DevOps', items: [
+        { name: 'Docker', icon: SiDocker }, { name: 'AWS', icon: SiAmazonaws }, { name: 'Jenkins', icon: SiJenkins }, { name: 'GitLab CI', icon: SiGitlab }, { name: 'GCP', icon: SiGooglecloud }, { name: 'Azure', icon: SiMicrosoftazure }, { name: 'Kubernetes', icon: SiKubernetes }, { name: 'GitHub Actions', icon: SiGithubactions }, { name: 'Vercel', icon: SiVercel }
+    ] },
+    { category: 'Databases', items: [
+        { name: 'PostgreSQL', icon: SiPostgresql }, { name: 'MongoDB', icon: SiMongodb }, { name: 'MySQL', icon: SiMysql }, { name: 'Redis', icon: SiRedis }, { name: 'Supabase', icon: SiSupabase }, { name: 'Prisma', icon: SiPrisma }, { name: 'Mongoose', icon: SiMongoose }
     ] },
     { category: 'Mobile', items: [
-        {name: 'React Native', icon: SiReact}, {name: 'Flutter', icon: SiFlutter}, {name: 'Expo', icon: SiExpo}
+        { name: 'React Native', icon: SiReact }, { name: 'Flutter', icon: SiFlutter }, { name: 'Expo', icon: SiExpo }
     ] },
-    { category: 'Databases & ORMs', items: [
-        {name: 'PostgreSQL', icon: SiPostgresql}, {name: 'MongoDB', icon: SiMongodb}, {name: 'MySQL', icon: SiMysql}, {name: 'Redis', icon: SiRedis}, {name: 'Supabase', icon: SiSupabase}, {name: 'Prisma', icon: SiPrisma}, {name: 'Mongoose', icon: SiMongoose}
-    ] },
-    { category: 'DevOps & Cloud', items: [
-        {name: 'AWS', icon: SiAmazonaws}, {name: 'Azure', icon: SiMicrosoftazure}, {name: 'GCP', icon: SiGooglecloud}, {name: 'Docker', icon: SiDocker}, {name: 'Jenkins', icon: SiJenkins}, {name: 'GitHub Actions', icon: SiGithubactions}, {name: 'Kubernetes', icon: SiKubernetes}, {name: 'Vercel', icon: SiVercel}
+    { category: 'Languages', items: [
+        { name: 'TypeScript', icon: SiTypescript }, { name: 'JavaScript', icon: SiJavascript }, { name: 'Python', icon: SiPython }, { name: 'PHP', icon: SiPhp }
     ] },
     { category: 'Security', items: [
-        {name: 'Keycloak', icon: FaKey}, {name: 'JWT/OAuth2', icon: SiJsonwebtokens}, {name: 'RBAC', icon: ShieldCheck}, {name: 'Firebase Auth', icon: SiFirebase}
+        { name: 'Keycloak', icon: FaKey }, { name: 'JWT/OAuth2', icon: SiJsonwebtokens }, { name: 'RBAC', icon: ShieldCheck }, { name: 'Firebase Auth', icon: SiFirebase }
     ] },
-    { category: 'Tools', items: [
-        {name: 'Git', icon: SiGit}, {name: 'Jira', icon: SiJira}, {name: 'SonarQube', icon: SiSonarqube}, {name: 'Kafka', icon: SiApachekafka}, {name: 'Socket.io', icon: SiSocketdotio}, {name: 'Postman', icon: SiPostman}, {name: 'Figma', icon: SiFigma}
+    { category: 'Quality & Tools', items: [
+        { name: 'SonarQube', icon: SiSonarqube }, { name: 'JUnit', icon: SiJunit5 }, { name: 'Git', icon: SiGit }, { name: 'Jira', icon: SiJira }, { name: 'Postman', icon: SiPostman }, { name: 'Figma', icon: SiFigma }
     ] },
 ]
 
@@ -147,6 +155,7 @@ export const skillColors: Record<string, string> = {
     'React Native': '#149ECA', Flutter: '#02569B', Expo: '#0F172A',
     PostgreSQL: '#4169E1', MongoDB: '#47A248', MySQL: '#4479A1', Redis: '#DC382D', Supabase: '#3ECF8E', Prisma: '#2D3748', Mongoose: '#880000',
     AWS: '#FF9900', Azure: '#0078D4', GCP: '#4285F4', Docker: '#2496ED', Jenkins: '#D24939', 'GitHub Actions': '#2088FF', Kubernetes: '#326CE5', Vercel: '#0F172A',
+    'AI Agents': '#7C3AED', 'LLM APIs': '#D9468F', n8n: '#EA4B71', 'GitLab CI': '#FC6D26', JUnit: '#25A162',
     Keycloak: '#4D4D4D', 'JWT/OAuth2': '#D63AFF', RBAC: '#0E6BA8', 'Firebase Auth': '#FFA000',
     Git: '#F05032', Jira: '#0052CC', SonarQube: '#4E9BCD', Kafka: '#231F20', 'Socket.io': '#0F172A', Postman: '#FF6C37', Figma: '#F24E1E',
 }

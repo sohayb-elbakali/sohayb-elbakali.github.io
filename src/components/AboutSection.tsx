@@ -38,8 +38,8 @@ export default function AboutSection({ onShowProjects, onContact }: Props) {
                 <div className="rise text-center lg:col-span-5" style={order(3)}>
                     <ChessBoard3D />
                     <p className="display mt-4 text-xl leading-snug sm:text-[1.35rem]">
-                        <span className="block text-slate-600">Motivation makes the first move.</span>
-                        <span className="block">Discipline wins the game.</span>
+                        <span className="block text-slate-600">Think three moves ahead.</span>
+                        <span className="block">Ship one move at a time.</span>
                     </p>
                 </div>
             </div>
